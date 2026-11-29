@@ -66,7 +66,7 @@
       outcomeLabel: 'Live Interactive Samples',
       outcomeText: 'Explore storefront-to-dashboard demos built for real daily operations.',
       href: 'https://business.acesintelligence.xyz',
-      cta: 'Visit ACES Business ↗',
+      cta: 'Visit ACES Business',
     },
     {
       name: 'ACES Agents',
@@ -75,7 +75,7 @@
       outcomeLabel: 'Interactive Studio & 6 Agents',
       outcomeText: 'Test booking, quotes, order resolution, stock reorders, shifts & campaigns live.',
       href: 'https://agents.acesintelligence.xyz',
-      cta: 'Visit ACES Agents ↗',
+      cta: 'Visit ACES Agents',
     },
     {
       name: 'ACES Careers',
@@ -84,7 +84,7 @@
       outcomeLabel: 'Live Role Board & Talent Pool',
       outcomeText: 'Apply in one click with transparent PHP & USD rates or join our specialist bench.',
       href: 'https://careers.acesintelligence.xyz',
-      cta: 'Visit ACES Careers ↗',
+      cta: 'Visit ACES Careers',
     },
   ];
 
