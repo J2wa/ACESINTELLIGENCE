@@ -99,4 +99,24 @@
   panels.slice(1).forEach((panel) => { panel.hidden = true; });
   tabsRoot.classList.add('is-interactive');
   tablist.hidden = false;
+
+  const benchMarquee = document.querySelector('[data-bench-marquee]');
+  const benchBelt = benchMarquee?.querySelector('[data-bench-belt]');
+  const benchTrack = benchMarquee?.querySelector('[data-bench-track]');
+  const benchToggle = document.querySelector('[data-bench-toggle]');
+  if (benchMarquee && benchBelt && benchTrack && !reduce) {
+    const clone = benchTrack.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.removeAttribute('data-bench-track');
+    benchBelt.appendChild(clone);
+    benchMarquee.classList.add('is-scrolling');
+    if (benchToggle) {
+      benchToggle.hidden = false;
+      benchToggle.addEventListener('click', () => {
+        const paused = benchMarquee.classList.toggle('is-paused');
+        benchToggle.setAttribute('aria-pressed', String(paused));
+        benchToggle.textContent = paused ? 'Play' : 'Pause';
+      });
+    }
+  }
 })();

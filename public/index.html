@@ -448,82 +448,101 @@
 
     <div class="bench-wrap reveal">
       <div class="bench-head">
-        <h3>Inside the ACES Specialist Bench</h3>
-        <span>Anonymized profiles</span>
+        <div class="bench-head-left">
+          <h3>Inside the ACES Specialist Bench</h3>
+          <span>12 anonymized profiles</span>
+        </div>
+        <button class="bench-toggle" type="button" data-bench-toggle aria-pressed="false" hidden>Pause</button>
       </div>
-      <div class="bench-grid">
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Language &amp; AI Delivery Lead</strong>
-            <span class="bench-badge">AI Delivery</span>
+      <div class="bench-marquee" data-bench-marquee role="region" aria-label="ACES Specialist Bench anonymized profiles">
+        <div class="bench-belt" data-bench-belt>
+          <div class="bench-track" data-bench-track>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">AI Delivery</span><span class="bench-num">01</span></div>
+              <h4 class="bench-title">Language &amp; AI Delivery Lead</h4>
+              <p class="bench-cred">Language Lead · PM Specialist · Forward Deployed Engineer</p>
+              <p class="bench-focus">Multilingual rubric design, annotator calibration, project management, and client AI workflow deployment.</p>
+              <p class="bench-meta">Claude Certified Architect · OpenAI platform expertise</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">QA &amp; ML Eng</span><span class="bench-num">02</span></div>
+              <h4 class="bench-title">Senior Software Engineer</h4>
+              <p class="bench-cred">QA &amp; Automation · AI Prompt Engineer · ML Engineer</p>
+              <p class="bench-focus">API &amp; E2E test automation, CI/CD quality checks, prompt regression testing, and ML model evaluation.</p>
+              <p class="bench-meta">ISTQB AI &amp; Automation Testing · MLOps engineering standards</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Clinical Data</span><span class="bench-num">03</span></div>
+              <h4 class="bench-title">Clinical Data Annotation Specialist</h4>
+              <p class="bench-cred">PRC-Licensed Registered Nurse · Medical Data Annotator</p>
+              <p class="bench-focus">Clinical note and chart annotation, symptom and medication tagging, and safety-critical case escalation.</p>
+              <p class="bench-meta">AHIMA coding · Patient privacy, de-identification &amp; CITI GCP</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Rehab &amp; Video</span><span class="bench-num">04</span></div>
+              <h4 class="bench-title">Physical Therapy Specialist</h4>
+              <p class="bench-cred">PRC-Licensed PT · Doctor of Physical Therapy · 6 yrs practice</p>
+              <p class="bench-focus">Rehabilitation note review, movement video annotation, therapeutic exercise classification, and mobility assessment.</p>
+              <p class="bench-meta">Clinical rehabilitation &amp; movement QA specialist</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Medical QA</span><span class="bench-num">05</span></div>
+              <h4 class="bench-title">Clinical Evaluation Specialist</h4>
+              <p class="bench-cred">PRC-Licensed Physician (MD, Internal Medicine) · 7+ yrs practice</p>
+              <p class="bench-focus">Clinical triage QA, medical VLM reasoning, and unsupported-claim audits for AI-generated clinical notes.</p>
+              <p class="bench-meta">Passed blind clinical rubric scoring &amp; safety calibration</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Legal QA</span><span class="bench-num">06</span></div>
+              <h4 class="bench-title">Legal &amp; Policy Evaluator</h4>
+              <p class="bench-cred">Juris Doctor (JD) · Bar-Admitted Attorney · 6+ yrs practice</p>
+              <p class="bench-focus">Contract redlining, legal citation verification, and source-grounded corporate &amp; regulatory compliance review.</p>
+              <p class="bench-meta">Passed legal reasoning &amp; hallucination detection exam</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Languages</span><span class="bench-num">07</span></div>
+              <h4 class="bench-title">Multilingual &amp; Code-Switching Lead</h4>
+              <p class="bench-cred">MA Linguistics · Native Tagalog &amp; Cebuano · C2 English</p>
+              <p class="bench-focus">SEA &amp; APAC localization, code-switching voice QA, cultural grounding, and multilingual OCR review.</p>
+              <p class="bench-meta">Senior rubric author &amp; regional language QA lead</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">VLM &amp; Ops</span><span class="bench-num">08</span></div>
+              <h4 class="bench-title">Multimodal &amp; VLM QA Lead</h4>
+              <p class="bench-cred">BS Computer Science · AI QA Specialist · 5+ yrs data ops</p>
+              <p class="bench-focus">VLM grounding for dense charts and PDFs, GUI agent trajectory review, and audiovisual alignment.</p>
+              <p class="bench-meta">Gold-set adjudicator &amp; inter-annotator agreement (IAA) lead</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Speech &amp; Voice</span><span class="bench-num">09</span></div>
+              <h4 class="bench-title">Speech &amp; Voice AI Evaluation Specialist</h4>
+              <p class="bench-cred">TTS &amp; Voice Cloning · Prosody &amp; Pronunciation QA</p>
+              <p class="bench-focus">Multilingual pronunciation, prosody, naturalness, and speaker similarity evaluation across voice models.</p>
+              <p class="bench-meta">MOS/CMOS listening tests, timestamped flags &amp; rationale checks</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Music &amp; Audio</span><span class="bench-num">10</span></div>
+              <h4 class="bench-title">Music &amp; Generative Audio Annotation Specialist</h4>
+              <p class="bench-cred">Song Structure · Instrumentation &amp; Prompt Adherence</p>
+              <p class="bench-focus">Evaluating song structure, instrumentation, rhythm, vocal phrasing, and prompt adherence in AI music.</p>
+              <p class="bench-meta">Section boundaries, playing technique, tempo &amp; mood notes</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">Robotics &amp; CV</span><span class="bench-num">11</span></div>
+              <h4 class="bench-title">Robotics &amp; Computer Vision Data Specialist</h4>
+              <p class="bench-cred">Frame-Accurate Video · Object Tracking &amp; Demonstrations</p>
+              <p class="bench-focus">Object tracking, human–object interactions, and robot task demonstration labeling across occluded frames.</p>
+              <p class="bench-meta">Grasp/move/release action labels &amp; occlusion review flags</p>
+            </article>
+            <article class="bench-card">
+              <div class="bench-top"><span class="bench-badge">LLM &amp; RLHF</span><span class="bench-num">12</span></div>
+              <h4 class="bench-title">LLM Evaluation &amp; Human Feedback Specialist</h4>
+              <p class="bench-cred">Rubric Design · Factual Grounding · RLHF &amp; SFT</p>
+              <p class="bench-focus">Response ranking, factual grounding, instruction following, and high-signal training data for RLHF and SFT.</p>
+              <p class="bench-meta">Pairwise comparisons, source claim tracing &amp; SFT rewrites</p>
+            </article>
           </div>
-          <p class="bench-cred">Language Lead · Project Management Specialist · Forward Deployed Engineer</p>
-          <p class="bench-focus">Focus: Multilingual rubric design, annotator calibration, project management, and deployment of client AI workflows.</p>
-          <p class="bench-vet">✓ Claude Certified Architect · OpenAI platform expertise</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Senior Software Engineer</strong>
-            <span class="bench-badge">QA &amp; ML Eng</span>
-          </div>
-          <p class="bench-cred">QA &amp; Automation Specialist · AI Prompt Engineer · Machine Learning Engineer</p>
-          <p class="bench-focus">Focus: API and end-to-end test automation, CI/CD quality checks, prompt regression testing, and ML model evaluation.</p>
-          <p class="bench-vet">✓ ISTQB (Foundation, Test Automation, AI &amp; Generative AI Testing) &amp; Microsoft MLOps standards</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Clinical Data Annotation Specialist</strong>
-            <span class="bench-badge">Clinical Data</span>
-          </div>
-          <p class="bench-cred">PRC-Licensed Registered Nurse · Medical Data Annotator</p>
-          <p class="bench-focus">Focus: Clinical note and chart annotation, symptom and medication tagging, and escalation of ambiguous or safety-critical cases.</p>
-          <p class="bench-vet">✓ Aligned with AHIMA coding, clinical privacy &amp; de-identification, and CITI GCP standards</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Physical Therapy Specialist</strong>
-            <span class="bench-badge">Rehab &amp; Video</span>
-          </div>
-          <p class="bench-cred">PRC-Licensed Physical Therapist · Doctor of Physical Therapy (DPT) · 6 yrs clinical practice</p>
-          <p class="bench-focus">Focus: Rehabilitation note review, movement video annotation, therapeutic exercise classification, and functional mobility assessment.</p>
-          <p class="bench-vet">✓ Licensed clinical rehabilitation &amp; movement QA specialist</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Clinical Evaluation Specialist</strong>
-            <span class="bench-badge">Medical QA</span>
-          </div>
-          <p class="bench-cred">PRC-Licensed Physician (MD, Internal Medicine) · 7+ yrs clinical practice</p>
-          <p class="bench-focus">Focus: Clinical triage QA, medical vision-language model reasoning, and audits for unsupported claims in AI-generated clinical notes.</p>
-          <p class="bench-vet">✓ Passed blind clinical rubric scoring and safety calibration</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Legal &amp; Policy Evaluator</strong>
-            <span class="bench-badge">Legal QA</span>
-          </div>
-          <p class="bench-cred">Juris Doctor (JD) · Bar-Admitted Attorney · 6+ yrs corporate &amp; regulatory practice</p>
-          <p class="bench-focus">Focus: Contract redlining, legal citation verification, and source-grounded compliance review.</p>
-          <p class="bench-vet">✓ Passed a legal reasoning and hallucination detection exam</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Multilingual &amp; Code-Switching Lead</strong>
-            <span class="bench-badge">Languages</span>
-          </div>
-          <p class="bench-cred">MA in Linguistics · Native Tagalog &amp; Cebuano · C2 English proficiency</p>
-          <p class="bench-focus">Focus: Southeast Asia and Asia-Pacific localization, code-switching voice QA, cultural grounding, and OCR review.</p>
-          <p class="bench-vet">✓ Senior rubric author and regional language QA lead</p>
-        </article>
-        <article class="bench-card">
-          <div class="bench-top">
-            <strong>Multimodal &amp; VLM QA Lead</strong>
-            <span class="bench-badge">VLM &amp; Ops</span>
-          </div>
-          <p class="bench-cred">BS in Computer Science · AI QA Specialist · 5+ yrs multimodal data ops</p>
-          <p class="bench-focus">Focus: Vision-language model grounding for dense charts and PDFs, review of GUI agent trajectories, and audiovisual alignment.</p>
-          <p class="bench-vet">✓ Gold-set adjudicator and inter-annotator agreement (IAA) lead</p>
-        </article>
+        </div>
       </div>
     </div>
 
