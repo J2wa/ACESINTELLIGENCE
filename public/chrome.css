@@ -42,7 +42,7 @@
 
 /* ---------- Responsive ---------- */
 @media(max-width:1080px){.aces-navigation>a{padding:8px 10px;font-size:13px}.aces-navigation .aces-workzone{margin-left:4px}}
-@media(max-width:900px){
+@media(max-width:960px){
   .aces-bar{min-height:68px}
   .aces-header:not(.is-enhanced){position:relative}
   .aces-header:not(.is-enhanced) .aces-bar{flex-wrap:wrap;gap:8px}
