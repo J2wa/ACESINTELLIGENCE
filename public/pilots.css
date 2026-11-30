@@ -162,13 +162,17 @@
 }
 .callout small{display:block;margin-bottom:3px;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
 
-/* ---------- Speech prosody compare ---------- */
+/* ---------- Speech prosody compare & playable audio ---------- */
+.cmos-score{display:inline-flex;flex-direction:column;gap:2px}
+.cmos-scale{font:500 10.5px/1.3 var(--mono);color:var(--muted-2);white-space:normal}
 .prosody-strip{
   display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;
 }
-.prosody-card{padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
-.prosody-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font:500 11px/1 var(--mono);color:var(--muted)}
-.wave-bars{display:flex;align-items:flex-end;gap:3px;height:28px}
+.prosody-card{padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.prosody-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font:500 11px/1.2 var(--mono);color:var(--muted)}
+.speech-audio{display:block;width:100%;height:34px;margin:8px 0 6px}
+.prosody-caption{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.wave-bars{display:flex;align-items:flex-end;gap:3px;height:24px}
 .wave-bars span{flex:1;border-radius:2px;background:#c9d8f8;height:var(--h)}
 .wave-bars span.break{background:#f3b562}
 .wave-bars span.smooth{background:var(--blue)}
@@ -318,8 +322,34 @@
 }
 .pilot-submit-btn:hover{background:var(--blue-deep)}
 
+.wb-cta-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wb-sec-link{font-size:13.5px;font-weight:700;color:var(--blue);padding:6px 2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+.wb-sec-link:hover{background-size:100% 1px}
+
+/* ---------- Service page sections (/services/speech-ai-evaluation) ---------- */
+.svc-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.svc-btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);
+  background:#fff;color:var(--navy);font-size:13.5px;font-weight:700;
+  transition:border-color .2s,color .2s;
+}
+.svc-btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.svc-block{margin-top:clamp(32px,4.5vw,52px)}
+.svc-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc-card{padding:22px 24px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.svc-card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em;color:var(--navy)}
+.svc-card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.lang-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.lang-pills li{padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:500 12.5px/1.2 var(--mono);color:var(--navy)}
+.rubric-table-wrap{margin-top:14px;overflow-x:auto}
+.scale-banner{
+  margin-top:10px;padding:10px 14px;border-radius:10px;
+  background:#eef3ff;border:1px solid #c9dafd;font:500 12.5px/1.45 var(--mono);color:var(--navy);
+}
+
 @media(max-width:960px){
-  .pilots-hero-grid,.pilot-box{grid-template-columns:1fr}
+  .pilots-hero-grid,.pilot-box,.svc-grid-2{grid-template-columns:1fr}
   .pilots-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cadence-grid{grid-template-columns:1fr}
   .image-split,.rubric,.prosody-strip{grid-template-columns:1fr}

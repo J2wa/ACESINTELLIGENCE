@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { handleJobs, parseCareersHtml } from '../lib/jobs.js';
+import { handleSubmission } from '../lib/submissions.js';
 
 const ORIGIN = 'https://careers.acesintelligence.xyz';
 
@@ -185,7 +186,7 @@ test('handleJobs returns 503 with careersUrl fallback when upstream is unreachab
 });
 
 test('all ACES Intelligence HTML pages use the new vector logo, favicon, and Ecosystem navigation', () => {
-  const pages = ['index.html', 'pilots.html', 'ecosystem.html', 'careers.html', 'inquiry.html'];
+  const pages = ['index.html', 'pilots.html', 'services/speech-ai-evaluation.html', 'ecosystem.html', 'careers.html', 'inquiry.html'];
   for (const page of pages) {
     const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
     assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, `${page} includes favicon.svg`);
@@ -209,4 +210,64 @@ test('all ACES Intelligence HTML pages use the new vector logo, favicon, and Eco
   const careersCss = readFileSync(new URL('../public/careers.css', import.meta.url), 'utf8');
   assert.doesNotMatch(careersHtml, /careers-outbound/, 'careers.html footer links match shared chrome styling');
   assert.doesNotMatch(careersCss, /careers-outbound/, 'careers.css does not override shared footer link styling');
+});
+
+test('speech demo uses consistent -1 CMOS convention, Clip C vs Clip D label, and playable audio assets', () => {
+  const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
+  const speechHtml = readFileSync(new URL('../public/services/speech-ai-evaluation.html', import.meta.url), 'utf8');
+  const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
+
+  for (const [name, html] of [['pilots.html', pilotsHtml], ['services/speech-ai-evaluation.html', speechHtml]]) {
+    assert.match(html, /Clip C vs Clip D/, `${name} labels pair as Clip C vs Clip D`);
+    assert.match(html, /−1 CMOS/, `${name} displays -1 CMOS when Clip D is preferred`);
+    assert.doesNotMatch(html, /\+1 CMOS/, `${name} does not invert CMOS sign`);
+    assert.match(html, /\/audio\/speech-clip-c\.wav/, `${name} embeds playable Clip C audio`);
+    assert.match(html, /\/audio\/speech-clip-d\.wav/, `${name} embeds playable Clip D audio`);
+    assert.match(html, /Speech &amp; Voice AI Evaluation/, `${name} includes Speech & Voice AI Evaluation focus area`);
+  }
+  assert.match(pilotsJs, /cmos:\s*-1/, 'pilots.js JSONL records cmos: -1');
+  assert.match(pilotsJs, /speech:\s*'Speech & Voice AI Evaluation'/, 'pilots.js maps speech CTA to Speech & Voice AI Evaluation');
+  assert.equal(existsSync(new URL('../public/audio/speech-clip-c.wav', import.meta.url)), true, 'speech-clip-c.wav exists');
+  assert.equal(existsSync(new URL('../public/audio/speech-clip-d.wav', import.meta.url)), true, 'speech-clip-d.wav exists');
+});
+
+test('handleSubmission preserves selected workflow, campaign, and sourcePage in inquiry email', async () => {
+  const formData = new FormData();
+  formData.set('kind', 'inquiry');
+  formData.set('name', 'Alex Rivera');
+  formData.set('email', 'alex@voicelab.ai');
+  formData.set('service', 'Speech & Voice AI Evaluation');
+  formData.set('workflow', 'Speech & Voice AI Evaluation');
+  formData.set('campaign', 'linkedin / social / speech-q4');
+  formData.set('sourcePage', '/services/speech-ai-evaluation');
+  formData.set('message', 'We need MOS and CMOS scoring for 50 English TTS clips.');
+  formData.set('consent', 'yes');
+  formData.set('submissionId', '11111111-2222-4333-8444-555555555555');
+  formData.set('startedAt', String(Date.now() - 5000));
+
+  let sentPayload = null;
+  const req = new Request('https://acesintelligence.xyz/api/submit', {
+    method: 'POST',
+    headers: { origin: 'https://acesintelligence.xyz' },
+    body: formData,
+  });
+
+  const res = await handleSubmission(req, {
+    env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' },
+    send: async (_url, opts) => {
+      sentPayload = JSON.parse(opts.body);
+      return Response.json({ id: 'email_123' }, { status: 200 });
+    },
+  });
+
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.workflow, 'Speech & Voice AI Evaluation');
+  assert.equal(body.campaign, 'linkedin / social / speech-q4');
+  assert.match(sentPayload.subject, /Speech & Voice AI Evaluation/);
+  assert.match(sentPayload.text, /Focus Area: Speech & Voice AI Evaluation/);
+  assert.match(sentPayload.text, /Selected Workflow: Speech & Voice AI Evaluation/);
+  assert.match(sentPayload.text, /Campaign: linkedin \/ social \/ speech-q4/);
+  assert.match(sentPayload.text, /Source Page: \/services\/speech-ai-evaluation/);
 });

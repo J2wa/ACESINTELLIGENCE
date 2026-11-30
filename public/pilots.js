@@ -9,7 +9,7 @@
       qa_tier: '2-pass_adjudicated',
       iaa_status: 'calibrated',
       turnaround_sla: '3_business_days',
-      human_catch: 'Clip C prosody break at 0:01.8; Clip D preferred (+1 CMOS)',
+      human_catch: 'Clip C prosody break at 0:01.8; Clip D preferred (−1 CMOS; + favors first clip, − favors second clip)',
       deliverable: {
         clips: [
           { id: 'clip_a', mos: 4.4, status: 'verified', note: 'Natural pause before "Friday"; slight sibilance on "scheduled."' },
@@ -17,7 +17,8 @@
         ],
         ab_comparison: {
           pair: ['clip_c', 'clip_d'],
-          cmos: 1,
+          cmos: -1,
+          cmos_scale: '+ favors first clip, - favors second clip',
           preferred: 'clip_d',
           timestamp_flag: '0:01.8',
           rationale: 'Clip D flows as one phrase; Clip C breaks at 0:01.8.'
@@ -127,13 +128,23 @@
   };
 
   const SERVICE_MAP = {
-    speech: 'Multilingual & Code-Switching Evaluation',
+    speech: 'Speech & Voice AI Evaluation',
     video: 'VLM & Multimodal Data Annotation',
     music: 'VLM & Multimodal Data Annotation',
     image: 'VLM & Multimodal Data Annotation',
     eval: 'RLHF / Preference & Reasoning Data',
     medical: 'Medical AI Evaluation',
     legal: 'Legal AI Evaluation'
+  };
+
+  const WORKFLOW_LABELS = {
+    speech: 'Speech & Voice AI Evaluation',
+    video: 'Video & Robotics Action Boundaries',
+    music: 'Music & Generative Audio Structure',
+    image: 'Image & VLM Bounding-Box QA',
+    eval: 'LLM Rubric Evaluation & SFT Rewrites',
+    medical: 'Medical AI Clinical Claim Audit',
+    legal: 'Legal Contract & Clause Grounding'
   };
 
   const BRIEF_MAP = {
@@ -146,21 +157,60 @@
     legal: 'Interested in a 50-sample, 3-day Legal AI Evaluation pilot (attorney-led contract and clause grounding).'
   };
 
+  // Exclusive playback for side-by-side speech listening clips
+  const speechAudios = [...document.querySelectorAll('[data-speech-audio]')];
+  speechAudios.forEach((audio) => {
+    audio.addEventListener('play', () => {
+      speechAudios.forEach((other) => {
+        if (other !== audio && !other.paused) other.pause();
+      });
+    });
+  });
+
+  // Hydrate any JSONL code blocks and copy/download controls (shared with service pages)
+  document.querySelectorAll('[data-jsonl-key]').forEach((scope) => {
+    const key = scope.dataset.jsonlKey;
+    const sample = JSONL_SAMPLES[key];
+    if (!sample) return;
+    const pre = scope.querySelector('[data-jsonl-code]');
+    if (pre) pre.textContent = JSON.stringify(sample, null, 2);
+
+    const copyBtn = scope.querySelector('[data-copy-jsonl]');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(sample));
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+        } catch {
+          copyBtn.textContent = 'Copy unavailable';
+        }
+      });
+    }
+
+    const downloadBtn = scope.querySelector('[data-download-jsonl]');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        const blob = new Blob([`${JSON.stringify(sample)}\n`], { type: 'application/x-ndjson' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `aces-pilot-sample-${key}.jsonl`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+  });
+
   const tablist = document.querySelector('[data-pilot-tabs]');
   if (!tablist) return;
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('[data-pilot-panel]')];
   const copyLinkBtn = document.querySelector('[data-copy-link]');
   let activeKey = 'speech';
-
-  // Hydrate JSONL code blocks once
-  panels.forEach((panel) => {
-    const key = panel.dataset.pilotPanel;
-    const pre = panel.querySelector('[data-jsonl-code]');
-    if (pre && JSONL_SAMPLES[key]) {
-      pre.textContent = JSON.stringify(JSONL_SAMPLES[key], null, 2);
-    }
-  });
 
   function setPanelView(panel, mode) {
     const humanView = panel.querySelector('[data-human-view]');
@@ -193,6 +243,11 @@
       panel.hidden = !selected;
     });
 
+    const workflowInput = document.querySelector('#aces-form input[name="workflow"]');
+    const sourcePageInput = document.querySelector('#aces-form input[name="sourcePage"]');
+    if (workflowInput) workflowInput.value = WORKFLOW_LABELS[normalized] || normalized;
+    if (sourcePageInput) sourcePageInput.value = `${location.pathname}#${normalized}`;
+
     if (updateHash && window.location.hash !== `#${normalized}`) {
       history.replaceState(null, '', `#${normalized}`);
     }
@@ -212,50 +267,28 @@
     });
   });
 
-  // View switches (Human Review <-> JSONL Deliverable) + Copy/Download JSONL
+  // View switches (Human Review <-> JSONL Deliverable) + workflow CTA
   panels.forEach((panel) => {
     const key = panel.dataset.pilotPanel;
     panel.querySelectorAll('[data-view-btn]').forEach((btn) => {
       btn.addEventListener('click', () => setPanelView(panel, btn.dataset.viewBtn));
     });
 
-    const copyBtn = panel.querySelector('[data-copy-jsonl]');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const line = JSON.stringify(JSONL_SAMPLES[key]);
-        try {
-          await navigator.clipboard.writeText(line);
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = 'Copied';
-          setTimeout(() => { copyBtn.textContent = prev; }, 1600);
-        } catch {
-          copyBtn.textContent = 'Copy unavailable';
-        }
-      });
-    }
-
-    const downloadBtn = panel.querySelector('[data-download-jsonl]');
-    if (downloadBtn) {
-      downloadBtn.addEventListener('click', () => {
-        const blob = new Blob([`${JSON.stringify(JSONL_SAMPLES[key])}\n`], { type: 'application/x-ndjson' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `aces-pilot-sample-${key}.jsonl`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-      });
-    }
-
     const ctaBtn = panel.querySelector('[data-pilot-cta]');
     if (ctaBtn) {
       ctaBtn.addEventListener('click', () => {
         const serviceSelect = document.getElementById('service');
         const messageField = document.getElementById('message');
+        const workflowInput = document.querySelector('#aces-form input[name="workflow"]');
+        const sourcePageInput = document.querySelector('#aces-form input[name="sourcePage"]');
         if (serviceSelect && SERVICE_MAP[key]) {
           serviceSelect.value = SERVICE_MAP[key];
+        }
+        if (workflowInput) {
+          workflowInput.value = WORKFLOW_LABELS[key] || key;
+        }
+        if (sourcePageInput) {
+          sourcePageInput.value = `${location.pathname}#${key}`;
         }
         if (messageField && !messageField.value.trim() && BRIEF_MAP[key]) {
           messageField.value = BRIEF_MAP[key];

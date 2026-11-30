@@ -6,14 +6,68 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 if (form && status) {
   const button = form.querySelector('button[type=submit]');
   const originalButton = button.innerHTML;
+  const params = new URLSearchParams(location.search);
   let submissionId = crypto.randomUUID();
   let startedAt = Date.now();
+
+  const SERVICE_ALIASES = {
+    speech: 'Speech & Voice AI Evaluation',
+    voice: 'Speech & Voice AI Evaluation',
+    video: 'VLM & Multimodal Data Annotation',
+    music: 'VLM & Multimodal Data Annotation',
+    image: 'VLM & Multimodal Data Annotation',
+    eval: 'RLHF / Preference & Reasoning Data',
+    medical: 'Medical AI Evaluation',
+    legal: 'Legal AI Evaluation',
+    multilingual: 'Multilingual & Code-Switching Evaluation',
+    business: 'Business AI Systems & Agents'
+  };
+
+  function getCampaign() {
+    const parts = [
+      params.get('utm_source'),
+      params.get('utm_medium'),
+      params.get('utm_campaign') || params.get('campaign')
+    ].filter(Boolean);
+    return parts.join(' / ').slice(0, 150);
+  }
+
+  const campaignInput = form.elements.campaign;
+  const workflowInput = form.elements.workflow;
+  const sourcePageInput = form.elements.sourcePage;
+  const detectedCampaign = getCampaign();
+  if (campaignInput && detectedCampaign && !campaignInput.value) {
+    campaignInput.value = detectedCampaign;
+  }
+  if (sourcePageInput && !sourcePageInput.value) {
+    sourcePageInput.value = `${location.pathname}${location.hash}`.slice(0, 150);
+  }
+
+  const requestedKey = (params.get('workflow') || params.get('service') || '').toLowerCase();
+  if (form.elements.service && SERVICE_ALIASES[requestedKey]) {
+    form.elements.service.value = SERVICE_ALIASES[requestedKey];
+  }
+  if (workflowInput && requestedKey && !workflowInput.value) {
+    workflowInput.value = requestedKey;
+  }
+
   form.addEventListener('input', () => { submissionId = crypto.randomUUID(); });
+
   function show(message, type) {
     status.textContent = message;
     status.className = `status ${type}`;
     status.focus();
   }
+
+  function trackSubmission(detail) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'aces_pilot_submitted', ...detail });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', detail);
+    }
+    window.dispatchEvent(new CustomEvent('aces:submission_success', { detail }));
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -28,6 +82,14 @@ if (form && status) {
       const expertise = String(data.get('specialty') || '').trim();
       data.set('specialty', 'Project: Multimodal data annotation' + (expertise ? '; Expertise: ' + expertise : ''));
     }
+    if (form.dataset.kind === 'inquiry') {
+      const workflow = String(data.get('workflow') || form.dataset.workflow || '').trim();
+      const campaign = String(data.get('campaign') || detectedCampaign || '').trim();
+      const sourcePage = String(data.get('sourcePage') || `${location.pathname}${location.hash}`).trim().slice(0, 150);
+      if (workflow) data.set('workflow', workflow);
+      if (campaign) data.set('campaign', campaign);
+      if (sourcePage) data.set('sourcePage', sourcePage);
+    }
     data.set('submissionId', submissionId);
     data.set('startedAt', String(startedAt));
     button.disabled = true;
@@ -39,7 +101,16 @@ if (form && status) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'We couldn’t send your submission. Please try again shortly.');
       show(form.dataset.kind === 'application' ? 'Thank you. Your application and résumé have been sent to ACES Careers. The team will contact you if there’s a suitable opportunity.' : 'Thank you. Your pilot request has been sent to ACES Partnerships (partners@acesintelligence.xyz). Our team will reply to your work email shortly.', 'success');
+      trackSubmission({
+        kind: form.dataset.kind || 'inquiry',
+        workflow: String(data.get('workflow') || 'general'),
+        service: String(data.get('service') || ''),
+        campaign: String(data.get('campaign') || 'direct'),
+        source_page: String(data.get('sourcePage') || location.pathname)
+      });
       form.reset();
+      if (campaignInput && detectedCampaign) campaignInput.value = detectedCampaign;
+      if (sourcePageInput) sourcePageInput.value = `${location.pathname}${location.hash}`.slice(0, 150);
       submissionId = crypto.randomUUID();
       startedAt = Date.now();
     } catch (error) {
@@ -49,8 +120,4 @@ if (form && status) {
       button.innerHTML = originalButton;
     }
   });
-
-  if (form.elements.service && new URLSearchParams(location.search).get('service') === 'business') {
-    form.elements.service.value = 'Business AI Systems & Agents';
-  }
 }

@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ACES Intelligence — Pilot Samples</title>
+  <title>Pilot Samples — ACES Intelligence — AI Data Annotation &amp; Model Evaluation</title>
   <meta name="description" content="Inspect interactive 50-sample, 3-business-day AI data annotation and model evaluation pilot deliverables from ACES Intelligence across Speech, Video, Music, Image, LLM, Medical, and Legal workflows.">
   <meta name="theme-color" content="#1548ed">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://acesintelligence.xyz/pilots">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ACES Intelligence">
+  <meta property="og:site_name" content="ACES Intelligence — AI Data Annotation &amp; Model Evaluation">
   <meta property="og:url" content="https://acesintelligence.xyz/pilots">
-  <meta property="og:title" content="ACES Intelligence — Pilot Samples">
+  <meta property="og:title" content="Pilot Samples — ACES Intelligence — AI Data Annotation &amp; Model Evaluation">
   <meta property="og:description" content="Inspect interactive 3-business-day pilot deliverables, specialist QA catches, and pipeline-ready JSONL outputs across 7 AI modalities.">
   <meta property="og:image" content="https://acesintelligence.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ACES Intelligence — Pilot Samples">
+  <meta name="twitter:title" content="Pilot Samples — ACES Intelligence — AI Data Annotation &amp; Model Evaluation">
   <meta name="twitter:description" content="Inspect interactive 3-business-day pilot deliverables, specialist QA catches, and pipeline-ready JSONL outputs across 7 AI modalities.">
   <meta name="twitter:image" content="https://acesintelligence.xyz/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ACES Intelligence — AI Data Annotation & Model Evaluation","alternateName":"ACES Intelligence","url":"https://acesintelligence.xyz","sameAs":["https://www.linkedin.com/company/aces-intelligence"]}</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +75,7 @@
 
     <section class="shell" id="pilot-workbench" aria-label="Interactive pilot workflow samples">
       <!-- 01 SPEECH -->
-      <article class="workbench" id="ppanel-speech" role="tabpanel" aria-labelledby="ptab-speech" data-pilot-panel="speech">
+      <article class="workbench" id="ppanel-speech" role="tabpanel" aria-labelledby="ptab-speech" data-pilot-panel="speech" data-jsonl-key="speech">
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>Speech &amp; Voice AI Specialist · Multilingual Lead</span></span>
@@ -96,25 +97,29 @@
         </div>
         <div class="wb-stage">
           <div class="human-view" data-human-view>
-            <div class="wb-stage-head"><span>MOS &amp; CMOS Listening Audit</span><em>Illustrative voice synthesis batch</em></div>
+            <div class="wb-stage-head"><span>MOS &amp; CMOS Listening Audit</span><em>Rights-cleared CMU Flite voice synthesis pair</em></div>
             <div class="ptable-wrap">
               <table class="ptable">
                 <thead><tr><th>Sample</th><th>Score</th><th>Timestamped listening note</th><th>Decision</th></tr></thead>
                 <tbody>
                   <tr><td class="mono">Clip A</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4 MOS</span></td><td>Natural pause before “Friday”; slight sibilance on “scheduled.”</td><td><span class="pill ok">Verified</span></td></tr>
                   <tr><td class="mono">Clip B</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%"></i></span>3.0 MOS</span></td><td>Final syllable of “Friday” carries unnatural pitch stress.</td><td><span class="pill fix">Flagged</span></td></tr>
-                  <tr><td class="mono">A/B · C vs D</td><td class="mono">+1 CMOS (D)</td><td>Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td><span class="pill ok">D preferred</span></td></tr>
+                  <tr><td class="mono">Clip C vs Clip D</td><td><div class="cmos-score"><span class="mono">−1 CMOS</span><span class="cmos-scale">+ favors first clip, − favors second clip</span></div></td><td>Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td><span class="pill ok">D preferred</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="prosody-strip" aria-label="Prosody contour comparison between Clip C and Clip D">
+            <div class="prosody-strip" aria-label="Playable audio comparison between Clip C and Clip D">
               <div class="prosody-card">
                 <div class="prosody-top"><span>Clip C · Break at 0:01.8</span><span class="pill fix">Unnatural pause</span></div>
                 <div class="wave-bars" aria-hidden="true"><span style="--h:42%"></span><span style="--h:76%"></span><span style="--h:68%"></span><span style="--h:88%"></span><span style="--h:52%"></span><span class="break" style="--h:14%"></span><span class="break" style="--h:12%"></span><span style="--h:74%"></span><span style="--h:84%"></span><span style="--h:62%"></span><span style="--h:40%"></span><span style="--h:28%"></span></div>
+                <audio class="speech-audio" controls preload="metadata" data-speech-audio src="/audio/speech-clip-c.wav">Your browser does not support audio playback.</audio>
+                <p class="prosody-caption">Listen at <strong>0:01.8</strong> for the mid-phrase break before “is scheduled.”</p>
               </div>
               <div class="prosody-card">
-                <div class="prosody-top"><span>Clip D · Continuous phrase</span><span class="pill ok">D preferred</span></div>
+                <div class="prosody-top"><span>Clip D · Continuous phrase</span><span class="pill ok">D preferred (−1 CMOS)</span></div>
                 <div class="wave-bars" aria-hidden="true"><span class="smooth" style="--h:46%"></span><span class="smooth" style="--h:72%"></span><span class="smooth" style="--h:80%"></span><span class="smooth" style="--h:76%"></span><span class="smooth" style="--h:68%"></span><span class="smooth" style="--h:64%"></span><span class="smooth" style="--h:70%"></span><span class="smooth" style="--h:78%"></span><span class="smooth" style="--h:64%"></span><span class="smooth" style="--h:52%"></span><span class="smooth" style="--h:38%"></span><span class="smooth" style="--h:24%"></span></div>
+                <audio class="speech-audio" controls preload="metadata" data-speech-audio src="/audio/speech-clip-d.wav">Your browser does not support audio playback.</audio>
+                <p class="prosody-caption">Natural continuous delivery across the full sentence.</p>
               </div>
             </div>
           </div>
@@ -130,13 +135,16 @@
           </div>
         </div>
         <div class="wb-footer">
-          <div class="wb-catch"><strong>Human catch:</strong> Pinpointed the 0:01.8 prosody break and verified score-to-rationale alignment.<span class="wb-format">JSONL · CSV · IAA report</span></div>
-          <button class="wb-cta" type="button" data-pilot-cta>Start a 3-day Speech pilot</button>
+          <div class="wb-catch"><strong>Human catch:</strong> Scored Clip C vs Clip D at <strong>−1 CMOS</strong> (D preferred) and flagged the 0:01.8 prosody break.<span class="wb-format">JSONL · CSV · IAA report</span></div>
+          <div class="wb-cta-group">
+            <a class="wb-sec-link" href="/services/speech-ai-evaluation">Speech evaluation rubric &amp; languages</a>
+            <button class="wb-cta" type="button" data-pilot-cta>Start a 3-day Speech pilot</button>
+          </div>
         </div>
       </article>
 
       <!-- 02 VIDEO -->
-      <article class="workbench" id="ppanel-video" role="tabpanel" aria-labelledby="ptab-video" data-pilot-panel="video" hidden>
+      <article class="workbench" id="ppanel-video" role="tabpanel" aria-labelledby="ptab-video" data-pilot-panel="video" data-jsonl-key="video" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>Robotics &amp; CV Data Specialist · Movement Reviewer</span></span>
@@ -194,7 +202,7 @@
       </article>
 
       <!-- 03 MUSIC -->
-      <article class="workbench" id="ppanel-music" role="tabpanel" aria-labelledby="ptab-music" data-pilot-panel="music" hidden>
+      <article class="workbench" id="ppanel-music" role="tabpanel" aria-labelledby="ptab-music" data-pilot-panel="music" data-jsonl-key="music" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>Music &amp; Generative Audio Annotation Specialist</span></span>
@@ -252,7 +260,7 @@
       </article>
 
       <!-- 04 IMAGE -->
-      <article class="workbench" id="ppanel-image" role="tabpanel" aria-labelledby="ptab-image" data-pilot-panel="image" hidden>
+      <article class="workbench" id="ppanel-image" role="tabpanel" aria-labelledby="ptab-image" data-pilot-panel="image" data-jsonl-key="image" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>Multimodal &amp; VLM QA Lead · CV Specialist</span></span>
@@ -325,7 +333,7 @@
       </article>
 
       <!-- 05 MODEL EVALUATION -->
-      <article class="workbench" id="ppanel-eval" role="tabpanel" aria-labelledby="ptab-eval" data-pilot-panel="eval" hidden>
+      <article class="workbench" id="ppanel-eval" role="tabpanel" aria-labelledby="ptab-eval" data-pilot-panel="eval" data-jsonl-key="eval" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>LLM &amp; RLHF Specialist · Senior ML Engineer</span></span>
@@ -384,7 +392,7 @@
       </article>
 
       <!-- 06 MEDICAL -->
-      <article class="workbench" id="ppanel-medical" role="tabpanel" aria-labelledby="ptab-medical" data-pilot-panel="medical" hidden>
+      <article class="workbench" id="ppanel-medical" role="tabpanel" aria-labelledby="ptab-medical" data-pilot-panel="medical" data-jsonl-key="medical" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>PRC-Licensed Physician (MD) · Registered Nurse (RN)</span></span>
@@ -441,7 +449,7 @@
       </article>
 
       <!-- 07 LEGAL -->
-      <article class="workbench" id="ppanel-legal" role="tabpanel" aria-labelledby="ptab-legal" data-pilot-panel="legal" hidden>
+      <article class="workbench" id="ppanel-legal" role="tabpanel" aria-labelledby="ptab-legal" data-pilot-panel="legal" data-jsonl-key="legal" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
             <span class="wb-spec-item"><b>Specialist</b><span>Juris Doctor (JD) · Bar-Admitted Attorney</span></span>
@@ -536,6 +544,9 @@
         <div>
           <form id="aces-form" data-kind="inquiry" action="/api/submit" method="post" enctype="multipart/form-data">
             <input type="hidden" name="kind" value="inquiry">
+            <input type="hidden" name="workflow" value="Speech &amp; Voice AI Evaluation">
+            <input type="hidden" name="campaign" value="">
+            <input type="hidden" name="sourcePage" value="/pilots">
             <div class="trap" aria-hidden="true">
               <label for="website">Leave this field empty</label>
               <input id="website" name="website" tabindex="-1" autocomplete="off">
@@ -553,6 +564,7 @@
                 <label for="service">Focus Area</label>
                 <select id="service" name="service" required>
                   <option value="">Select a focus area</option>
+                  <option>Speech &amp; Voice AI Evaluation</option>
                   <option>VLM &amp; Multimodal Data Annotation</option>
                   <option>Multilingual &amp; Code-Switching Evaluation</option>
                   <option>Medical AI Evaluation</option>
@@ -579,6 +591,6 @@
     </section>
   </main>
 
-  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>Human expertise. Better AI.<br>Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/#professionals">Domain Experts</a><a href="/pilots">Pilot Samples</a><a href="/#pilot-inquiry">Request a Pilot</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling available upon request (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence. All rights reserved.</span><span>Philippines · Working globally</span></div></div></footer>
+  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — AI Data Annotation &amp; Model Evaluation<br>Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/services/speech-ai-evaluation">Speech AI Evaluation</a><a href="/pilots">Pilot Samples</a><a href="/#professionals">Domain Experts</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling available upon request (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — AI Data Annotation &amp; Model Evaluation.</span><span>Philippines · Working globally</span></div></div></footer>
 </body>
 </html>
