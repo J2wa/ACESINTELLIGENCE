@@ -39,67 +39,6 @@
     showSteps();
   }
 
-  const tabsRoot = document.querySelector('[data-tabs]');
-  const tablist = tabsRoot.querySelector('[role="tablist"]');
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-  const mobile = window.matchMedia('(max-width: 860px)');
-
-  function select(index, focus = false) {
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      const panel = panels[position];
-      panel.hidden = !selected;
-      panel.classList.toggle('is-entering', selected);
-    });
-
-    if (focus) tabs[index].focus();
-  }
-
-  tabs.forEach((tab, index) => {
-    const panel = panels[index];
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
-    tab.addEventListener('click', () => select(index));
-    tab.addEventListener('keydown', (event) => {
-      const next = mobile.matches ? 'ArrowRight' : 'ArrowDown';
-      const previous = mobile.matches ? 'ArrowLeft' : 'ArrowUp';
-      let destination;
-
-      switch (event.key) {
-        case next:
-          destination = (index + 1) % tabs.length;
-          break;
-        case previous:
-          destination = (index - 1 + tabs.length) % tabs.length;
-          break;
-        case 'Home':
-          destination = 0;
-          break;
-        case 'End':
-          destination = tabs.length - 1;
-          break;
-        default:
-          return;
-      }
-
-      event.preventDefault();
-      select(destination, true);
-    });
-  });
-
-  const updateOrientation = () => {
-    tablist.setAttribute('aria-orientation', mobile.matches ? 'horizontal' : 'vertical');
-  };
-  mobile.addEventListener('change', updateOrientation);
-  updateOrientation();
-  panels.slice(1).forEach((panel) => { panel.hidden = true; });
-  tabsRoot.classList.add('is-interactive');
-  tablist.hidden = false;
-
   const benchMarquee = document.querySelector('[data-bench-marquee]');
   const benchBelt = benchMarquee?.querySelector('[data-bench-belt]');
   const benchTrack = benchMarquee?.querySelector('[data-bench-track]');

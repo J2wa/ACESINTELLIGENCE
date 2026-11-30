@@ -174,217 +174,60 @@
     <div class="section-head">
       <div>
         <p class="kicker reveal"><span class="idx">02</span> Sample workflows</p>
-        <h2 id="samples-heading" class="h-section reveal" style="--delay:.06s">See what a pilot <span class="serif">delivers.</span></h2>
+        <h2 id="samples-heading" class="h-section reveal" style="--delay:.06s">See what a 3-day pilot <span class="serif">delivers.</span></h2>
       </div>
-      <p class="lede reveal" style="--delay:.12s">Explore how reviewers check a draft, record their decisions, and turn those decisions into pilot deliverables.</p>
+      <p class="lede reveal" style="--delay:.12s">Every 50-sample pilot returns human-verified labels, QA rationales, and pipeline-ready JSONL within 3 business days. Pick a workflow to open its interactive sample.</p>
     </div>
 
-    <div class="tabs reveal" data-tabs>
-      <div class="tablist" role="tablist" aria-label="Sample workflows" hidden>
-        <button class="tab" type="button" role="tab" id="tab-speech" aria-controls="panel-speech" aria-selected="true">
-          <strong>Speech</strong><span class="tdesc">Naturalness ratings and A/B listening tests, with reasons for every preference</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1">
-          <strong>Video</strong><span class="tdesc">Action labels with frame-accurate, double-checked timestamps</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1">
-          <strong>Music</strong><span class="tdesc">Section boundaries, instrument tags, and mood and tempo notes</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">
-          <strong>Image</strong><span class="tdesc">Object labels and tight bounding boxes, with flagged edge cases for review</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-eval" aria-controls="panel-eval" aria-selected="false" tabindex="-1">
-          <strong>Model evaluation</strong><span class="tdesc">Rubric scoring, response rankings, and rewritten answers that fix what the model got wrong</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-medical" aria-controls="panel-medical" aria-selected="false" tabindex="-1">
-          <strong>Medical evaluation</strong><span class="tdesc">Clinical-text accuracy review, with every claim traced to a source</span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-legal" aria-controls="panel-legal" aria-selected="false" tabindex="-1">
-          <strong>Legal evaluation</strong><span class="tdesc">Contract claim review, with each finding tied to the exact clause</span>
-        </button>
-      </div>
-
-      <div class="panels">
-        <!-- Speech -->
-        <div class="panel" id="panel-speech">
-          <div class="panel-copy">
-            <h3>Speech</h3>
-            <p>Rate naturalness using Mean Opinion Score (MOS) and compare A/B pairs with clear audible rationales for every preference.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>illustrative</em></div>
-            <div class="output-scroll" role="region" aria-label="Speech MOS and A/B ratings" tabindex="0">
-              <table class="dtable" role="table">
-                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Sample</th><th scope="col" role="columnheader">Score</th><th scope="col" role="columnheader">Listening note</th><th scope="col" role="columnheader">Status</th></tr></thead>
-                <tbody role="rowgroup">
-                  <tr role="row"><td class="mono" role="cell" data-label="Sample"><div>Clip A</div></td><td role="cell" data-label="Score"><div><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4</span></div></td><td role="cell" data-label="Listening note"><div>Natural pause before “Friday”; slight sibilance on “scheduled.”</div></td><td role="cell" data-label="Status"><div><span class="pill ok">Verified</span></div></td></tr>
-                  <tr role="row"><td class="mono" role="cell" data-label="Sample"><div>Clip B</div></td><td role="cell" data-label="Score"><div><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%;--d:.1s"></i></span>3.0</span></div></td><td role="cell" data-label="Listening note"><div>Final syllable of “Friday” carries unnatural stress.</div></td><td role="cell" data-label="Status"><div><span class="pill fix">Flagged</span></div></td></tr>
-                  <tr role="row"><td class="mono" role="cell" data-label="Sample"><div>A/B · C vs D</div></td><td class="mono" role="cell" data-label="Score"><div>−1 CMOS</div></td><td role="cell" data-label="Listening note"><div>Clip D flows as one phrase; Clip C breaks at 0:01.8.</div></td><td role="cell" data-label="Status"><div><span class="pill ok">B preferred</span></div></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="output-note"><b>Delivered:</b> per-clip MOS scores, A/B comparison scores, and timestamped listening notes.</p>
-          </div>
-        </div>
-        <!-- Video -->
-        <div class="panel" id="panel-video">
-          <div class="panel-copy">
-            <h3>Video</h3>
-            <p>Verify AI-suggested action labels frame by frame, tighten start and end boundaries, and flag obscured interactions.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>10s clip · 30 fps</em></div>
-            <p class="sample-note timeline-hint">Scroll the timeline to see all frames.</p>
-            <div class="output-scroll" role="region" aria-label="Draft and reviewed action timeline" tabindex="0">
-              <div class="timeline">
-                <div class="tl-ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span></div>
-                <div class="tl-body">
-                  <div class="tl-row"><span>AI draft</span><div class="tl-track"><span class="seg ai" style="--s:11%;--w:22%">Pick up</span><span class="seg ai" style="--s:40.33%;--w:19%">Pour</span><span class="seg ai" style="--s:67%;--w:16%">Place</span></div></div>
-                  <div class="tl-row"><span>Verified</span><div class="tl-track"><span class="seg" style="--s:12%;--w:20%">Pick up</span><span class="seg" style="--s:42%;--w:16%">Pour</span><span class="seg" style="--s:68%;--w:14%">Place</span></div></div>
-                  <div class="tl-row"><span>Flags</span><div class="tl-track"><span class="seg flag" style="--s:52.33%;--w:4%" role="img" aria-label="Grip hidden at frames 157 to 165"></span></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="tl-legend"><span><i class="ai" aria-hidden="true"></i>AI draft</span><span><i aria-hidden="true"></i>Verified frames</span><span><i class="flag" aria-hidden="true"></i>Grip occluded (157–165)</span></div>
-            <div class="rationale"><small>Second-pass frame check</small>Pick up <strong>36–95</strong> · Pour <strong>126–173</strong> · Place <strong>204–245</strong>. Visible stream still supports the pour label during occlusion.</div>
-            <p class="output-note"><b>Delivered:</b> action labels, verified frame ranges and timecodes, and visibility flags.</p>
-          </div>
-        </div>
-        <!-- Music -->
-        <div class="panel" id="panel-music">
-          <div class="panel-copy">
-            <h3>Music</h3>
-            <p>Mark section boundaries by ear, verify audible instrument tags, and log how mood and tempo evolve across the track.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>50.4s indie-pop excerpt</em></div>
-            <div class="output-scroll" role="region" aria-label="Music section annotations" tabindex="0">
-              <table class="dtable" role="table">
-                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Section</th><th scope="col" role="columnheader">Time range</th><th scope="col" role="columnheader">Instruments</th><th scope="col" role="columnheader">Mood &amp; tempo</th></tr></thead>
-                <tbody role="rowgroup">
-                  <tr role="row"><td role="cell" data-label="Section"><div>Verse</div></td><td class="mono" role="cell" data-label="Time range"><div>0:00.0–0:12.0</div></td><td role="cell" data-label="Instruments"><div>Clean guitar, bass, light drums</div></td><td role="cell" data-label="Mood &amp; tempo"><div>Reflective · 100 BPM</div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Section"><div>Chorus</div></td><td class="mono" role="cell" data-label="Time range"><div>0:12.0–0:31.2</div></td><td role="cell" data-label="Instruments"><div>Layered guitars, bass, full kit</div></td><td role="cell" data-label="Mood &amp; tempo"><div>Upbeat · 100 BPM</div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Section"><div>Bridge</div></td><td class="mono" role="cell" data-label="Time range"><div>0:31.2–0:50.4</div></td><td role="cell" data-label="Instruments"><div>Synth pad, bass, sparse drums</div></td><td role="cell" data-label="Mood &amp; tempo"><div>Subdued · half-time feel</div></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="rationale"><small>Boundary correction</small>Bridge shifted from 0:32.0 to <strong>0:31.2</strong> where the synth pad enters and the drum pattern opens up.</div>
-            <p class="output-note"><b>Delivered:</b> timestamped section map, verified instrument tags, and mood/tempo notes.</p>
-          </div>
-        </div>
-        <!-- Image -->
-        <div class="panel" id="panel-image">
-          <div class="panel-copy">
-            <h3>Image</h3>
-            <p>Confirm object labels, tighten bounding boxes to visible edges, and escalate partly hidden objects for review.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>1,000 × 600 px</em></div>
-            <div class="image-split">
-              <figure class="image-example">
-                <div class="image-scene" aria-hidden="true">
-                  <span class="image-parcel"></span>
-                  <span class="image-obstruction"></span>
-                  <span class="image-unknown"></span>
-                  <span class="image-box image-box-draft"></span>
-                  <span class="image-box image-box-verified"></span>
-                  <span class="image-box image-box-flag"></span>
-                </div>
-                <figcaption class="tl-legend">
-                  <span><i class="ai" aria-hidden="true"></i>Draft</span>
-                  <span><i aria-hidden="true"></i>Corrected</span>
-                  <span><i class="flag" aria-hidden="true"></i>Uncertain</span>
-                </figcaption>
-              </figure>
-              <ul class="image-list" role="list">
-                <li>
-                  <div class="image-list-head"><strong>Parcel</strong><span class="pill ok">Verified</span></div>
-                  <div class="mono">(160, 120)–(460, 480)</div>
-                  Tightened from draft to exclude empty counter space.
-                </li>
-                <li>
-                  <div class="image-list-head"><strong>Uncertain object</strong><span class="pill fix">Flagged</span></div>
-                  <div class="mono">(680, 330)–(840, 450)</div>
-                  Only top visible; class withheld for second review.
-                </li>
-              </ul>
-            </div>
-            <p class="output-note"><b>Delivered:</b> verified labels, tight pixel coordinates, and an exception queue for edge cases.</p>
-          </div>
-        </div>
-        <!-- Model evaluation -->
-        <div class="panel" id="panel-eval">
-          <div class="panel-copy">
-            <h3>Model evaluation</h3>
-            <p>Score candidate answers against a rubric, rank pairs with rationale, and rewrite responses grounded in source docs.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>illustrative</em></div>
-            <div class="rubric">
-              <div class="resp win">
-                <div class="resp-head">Candidate A <span class="tag">Rank 1</span></div>
-                <p class="sample-answer">“You can download the report as CSV from Reports.”</p>
-                <div class="metric">Grounding<span class="bar" aria-hidden="true"><i style="--w:100%"></i></span><b>5</b></div>
-                <div class="metric">Completeness<span class="bar" aria-hidden="true"><i style="--w:80%"></i></span><b>4</b></div>
-                <div class="metric">Clarity<span class="bar" aria-hidden="true"><i style="--w:100%"></i></span><b>5</b></div>
-              </div>
-              <div class="resp">
-                <div class="resp-head">Candidate B <span class="tag muted">Rank 2</span></div>
-                <p class="sample-answer">“Go to Settings to export a CSV or PDF.”</p>
-                <div class="metric">Grounding<span class="bar" aria-hidden="true"><i style="--w:40%"></i></span><b>2</b></div>
-                <div class="metric">Completeness<span class="bar" aria-hidden="true"><i style="--w:40%"></i></span><b>2</b></div>
-                <div class="metric">Clarity<span class="bar" aria-hidden="true"><i style="--w:80%"></i></span><b>4</b></div>
-              </div>
-            </div>
-            <div class="rationale"><small>Rationale &amp; rewrite</small>B invents PDF export and the wrong page. <strong>Rewritten:</strong> “CSV is the only supported format. Open Reports, select Export, then choose CSV.”</div>
-            <p class="output-note"><b>Delivered:</b> criterion-level scores, ranked pairs with rationale, and corrected SFT answers.</p>
-          </div>
-        </div>
-        <!-- Medical evaluation -->
-        <div class="panel" id="panel-medical">
-          <div class="panel-copy">
-            <h3>Medical evaluation</h3>
-            <p>Audit clinical text claim by claim, trace every fact to its source line, and remove contradicted or unsupported details.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>fictional visit note</em></div>
-            <div class="output-scroll" role="region" aria-label="Medical claim audit" tabindex="0">
-              <table class="dtable" role="table">
-                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Draft claim</th><th scope="col" role="columnheader">Source</th><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Status</th></tr></thead>
-                <tbody role="rowgroup">
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>Pain after walking</div></td><td class="mono" role="cell" data-label="Source"><div>L1</div></td><td role="cell" data-label="Finding"><div>Matches reported symptom.</div></td><td role="cell" data-label="Status"><div><span class="pill ok">Supported</span></div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>Right knee &amp; swelling</div></td><td class="mono" role="cell" data-label="Source"><div>L1–L2</div></td><td role="cell" data-label="Finding"><div>Change to left knee; no swelling observed.</div></td><td role="cell" data-label="Status"><div><span class="pill fix">Corrected</span></div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>Unable to climb stairs</div></td><td class="mono" role="cell" data-label="Source"><div>None</div></td><td role="cell" data-label="Finding"><div>Not mentioned in supplied note.</div></td><td role="cell" data-label="Status"><div><span class="pill fix">Removed</span></div></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="rationale"><small>Corrected summary</small>“The patient reported left knee pain after walking [L1]. No swelling was observed [L2].”</div>
-            <p class="output-note"><b>Delivered:</b> corrected clinical summary, line-level citations, and contradiction log.</p>
-          </div>
-        </div>
-        <!-- Legal evaluation -->
-        <div class="panel" id="panel-legal">
-          <div class="panel-copy">
-            <h3>Legal evaluation</h3>
-            <p>Check contract summaries against the agreement, cite exact clauses for every finding, and restore omitted conditions.</p>
-          </div>
-          <div class="output">
-            <div class="output-head">Sample output <em>fictional agreement</em></div>
-            <div class="output-scroll" role="region" aria-label="Clause-level legal findings" tabindex="0">
-              <table class="dtable" role="table">
-                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Draft claim</th><th scope="col" role="columnheader">Clause</th><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Status</th></tr></thead>
-                <tbody role="rowgroup">
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>Either party may terminate</div></td><td class="mono" role="cell" data-label="Clause"><div>§ 8.1</div></td><td role="cell" data-label="Finding"><div>Preserve mutual termination right.</div></td><td role="cell" data-label="Status"><div><span class="pill ok">Supported</span></div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>60 days’ notice</div></td><td class="mono" role="cell" data-label="Clause"><div>§ 8.1</div></td><td role="cell" data-label="Finding"><div>Correct to 30 days’ written notice.</div></td><td role="cell" data-label="Status"><div><span class="pill fix">Corrected</span></div></td></tr>
-                  <tr role="row"><td role="cell" data-label="Draft claim"><div>Notice by email</div></td><td class="mono" role="cell" data-label="Clause"><div>§ 11.2</div></td><td role="cell" data-label="Finding"><div>Must use tracked mail to Schedule A address.</div></td><td role="cell" data-label="Status"><div><span class="pill fix">Corrected</span></div></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="rationale"><small>Cited rewrite</small>“Either party may terminate on 30 days’ written notice (§ 8.1) via tracked mail to the Schedule A address (§ 11.2).”</div>
-            <p class="output-note"><b>Delivered:</b> claim-by-claim review, exact clause citations, and corrected contract summary.</p>
-          </div>
-        </div>
-      </div>
+    <div class="pilot-preview-grid reveal">
+      <a class="pcard" href="/pilots#speech">
+        <div class="pcard-top"><span class="pcard-num">01</span><span class="pcard-role">Voice Specialist</span></div>
+        <h3>Speech</h3>
+        <p>MOS naturalness scores, A/B CMOS preferences, and timestamped prosody breaks.</p>
+        <span class="pcard-fmt">MOS · CMOS · JSONL</span>
+      </a>
+      <a class="pcard" href="/pilots#video">
+        <div class="pcard-top"><span class="pcard-num">02</span><span class="pcard-role">Robotics &amp; CV</span></div>
+        <h3>Video</h3>
+        <p>Frame-tightened action boundaries and escalated hand–object occlusion spans.</p>
+        <span class="pcard-fmt">30 fps · Timecodes · JSONL</span>
+      </a>
+      <a class="pcard" href="/pilots#music">
+        <div class="pcard-top"><span class="pcard-num">03</span><span class="pcard-role">Audio Specialist</span></div>
+        <h3>Music</h3>
+        <p>Ear-verified section boundaries, audible instrument tags, and tempo/mood shifts.</p>
+        <span class="pcard-fmt">Sections · Tags · JSONL</span>
+      </a>
+      <a class="pcard" href="/pilots#image">
+        <div class="pcard-top"><span class="pcard-num">04</span><span class="pcard-role">VLM QA Lead</span></div>
+        <h3>Image</h3>
+        <p>Pixel-tight bounding boxes corrected from AI drafts plus quarantined edge cases.</p>
+        <span class="pcard-fmt">COCO JSON · Queue</span>
+      </a>
+      <a class="pcard" href="/pilots#eval">
+        <div class="pcard-top"><span class="pcard-num">05</span><span class="pcard-role">LLM &amp; RLHF</span></div>
+        <h3>Model evaluation</h3>
+        <p>Criterion rubric scoring, pairwise rankings, and source-grounded SFT rewrites.</p>
+        <span class="pcard-fmt">Rubrics · SFT · JSONL</span>
+      </a>
+      <a class="pcard" href="/pilots#medical">
+        <div class="pcard-top"><span class="pcard-num">06</span><span class="pcard-role">Licensed MD &amp; RN</span></div>
+        <h3>Medical evaluation</h3>
+        <p>Claim-by-claim clinical audits with line citations and hallucination removal.</p>
+        <span class="pcard-fmt">Line-cited · Audit JSONL</span>
+      </a>
+      <a class="pcard" href="/pilots#legal">
+        <div class="pcard-top"><span class="pcard-num">07</span><span class="pcard-role">Bar Attorney (JD)</span></div>
+        <h3>Legal evaluation</h3>
+        <p>Contract summary verification tied to exact governing clauses and redlines.</p>
+        <span class="pcard-fmt">Clause-cited · JSONL</span>
+      </a>
+      <a class="pcard pcard-cta" href="/pilots">
+        <div class="pcard-top"><span class="pcard-num">LAB</span><span class="pcard-role">50 samples · 3 days</span></div>
+        <h3>Interactive Pilot Samples</h3>
+        <p>Inspect Human Review side-by-side with downloadable JSONL deliverables across all 7 workflows.</p>
+        <span class="pcard-btn">Open Pilot Samples</span>
+      </a>
     </div>
   </div>
 </section>
@@ -708,7 +551,7 @@
       <div>
         <p class="kicker"><span class="idx">05</span> Start a pilot</p>
         <h2 id="pilot-title">Test our quality on <span class="serif">50 samples first.</span></h2>
-        <p class="pilot-lede">Send us a small multimodal, multilingual, or domain evaluation task. Within 5 business days, we’ll return gold-annotated outputs, rubric feedback, and QA metrics.</p>
+        <p class="pilot-lede">Send us a small multimodal, multilingual, or domain evaluation task. Within 3 business days, we’ll return gold-annotated outputs, rubric feedback, and QA metrics.</p>
         <ul class="pilot-emails" aria-label="Direct ACES email contacts">
           <li>
             <small>Pilots &amp; Partnerships</small>
