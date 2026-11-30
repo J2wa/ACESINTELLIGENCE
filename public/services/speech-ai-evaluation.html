@@ -87,9 +87,9 @@
             <table class="ptable">
               <thead><tr><th>Sample</th><th>Score</th><th>Timestamped listening note</th><th>Decision</th></tr></thead>
               <tbody>
-                <tr><td class="mono">Clip A</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4 MOS</span></td><td>Natural pause before “Friday”; slight sibilance on “scheduled.”</td><td><span class="pill ok">Verified</span></td></tr>
-                <tr><td class="mono">Clip B</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%"></i></span>3.0 MOS</span></td><td>Final syllable of “Friday” carries unnatural pitch stress.</td><td><span class="pill fix">Flagged</span></td></tr>
-                <tr><td class="mono">Clip C vs Clip D</td><td><div class="cmos-score"><span class="mono">−1 CMOS</span><span class="cmos-scale">+ favors first clip, − favors second clip</span></div></td><td>Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td><span class="pill ok">D preferred</span></td></tr>
+                <tr><td class="mono" data-label="Sample">Clip A</td><td data-label="Score"><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4 MOS</span></td><td data-label="Timestamped listening note" data-full="true">Natural pause before “Friday”; slight sibilance on “scheduled.”</td><td data-label="Decision"><span class="pill ok">Verified</span></td></tr>
+                <tr><td class="mono" data-label="Sample">Clip B</td><td data-label="Score"><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%"></i></span>3.0 MOS</span></td><td data-label="Timestamped listening note" data-full="true">Final syllable of “Friday” carries unnatural pitch stress.</td><td data-label="Decision"><span class="pill fix">Flagged</span></td></tr>
+                <tr><td class="mono" data-label="Sample">Clip C vs Clip D</td><td data-label="Score"><div class="cmos-score"><span class="mono">−1 CMOS</span><span class="cmos-scale">+ favors first clip, − favors second clip</span></div></td><td data-label="Timestamped listening note" data-full="true">Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td data-label="Decision"><span class="pill ok">D preferred</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -130,11 +130,11 @@
             <table class="ptable">
               <thead><tr><th>Dimension</th><th>Scale / Artifact</th><th>What specialists check</th></tr></thead>
               <tbody>
-                <tr><td><strong>Naturalness (MOS)</strong></td><td class="mono">1.0 – 5.0</td><td>Human likeness, pacing, breathing, and robotic artifacts.</td></tr>
-                <tr><td><strong>Preference (CMOS)</strong></td><td class="mono">−3 to +3</td><td>Ordered A vs B preference (+ favors first, − favors second).</td></tr>
-                <tr><td><strong>Prosody &amp; phrasing</strong></td><td class="mono">Timestamped</td><td>Unnatural pauses, broken clauses, and misplaced emphasis.</td></tr>
-                <tr><td><strong>Pronunciation</strong></td><td class="mono">Word + time</td><td>Mispronounced names, acronyms, numbers, and loanwords.</td></tr>
-                <tr><td><strong>Speaker similarity</strong></td><td class="mono">1.0 – 5.0</td><td>Timbre and cadence match for voice cloning targets.</td></tr>
+                <tr><td data-label="Dimension"><strong>Naturalness (MOS)</strong></td><td class="mono" data-label="Scale / Artifact">1.0 – 5.0</td><td data-label="What specialists check" data-full="true">Human likeness, pacing, breathing, and robotic artifacts.</td></tr>
+                <tr><td data-label="Dimension"><strong>Preference (CMOS)</strong></td><td class="mono" data-label="Scale / Artifact">−3 to +3</td><td data-label="What specialists check" data-full="true">Ordered A vs B preference (+ favors first, − favors second).</td></tr>
+                <tr><td data-label="Dimension"><strong>Prosody &amp; phrasing</strong></td><td class="mono" data-label="Scale / Artifact">Timestamped</td><td data-label="What specialists check" data-full="true">Unnatural pauses, broken clauses, and misplaced emphasis.</td></tr>
+                <tr><td data-label="Dimension"><strong>Pronunciation</strong></td><td class="mono" data-label="Scale / Artifact">Word + time</td><td data-label="What specialists check" data-full="true">Mispronounced names, acronyms, numbers, and loanwords.</td></tr>
+                <tr><td data-label="Dimension"><strong>Speaker similarity</strong></td><td class="mono" data-label="Scale / Artifact">1.0 – 5.0</td><td data-label="What specialists check" data-full="true">Timbre and cadence match for voice cloning targets.</td></tr>
               </tbody>
             </table>
           </div>

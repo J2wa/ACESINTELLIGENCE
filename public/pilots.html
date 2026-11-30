@@ -102,9 +102,9 @@
               <table class="ptable">
                 <thead><tr><th>Sample</th><th>Score</th><th>Timestamped listening note</th><th>Decision</th></tr></thead>
                 <tbody>
-                  <tr><td class="mono">Clip A</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4 MOS</span></td><td>Natural pause before “Friday”; slight sibilance on “scheduled.”</td><td><span class="pill ok">Verified</span></td></tr>
-                  <tr><td class="mono">Clip B</td><td><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%"></i></span>3.0 MOS</span></td><td>Final syllable of “Friday” carries unnatural pitch stress.</td><td><span class="pill fix">Flagged</span></td></tr>
-                  <tr><td class="mono">Clip C vs Clip D</td><td><div class="cmos-score"><span class="mono">−1 CMOS</span><span class="cmos-scale">+ favors first clip, − favors second clip</span></div></td><td>Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td><span class="pill ok">D preferred</span></td></tr>
+                  <tr><td class="mono" data-label="Sample">Clip A</td><td data-label="Score"><span class="score"><span class="bar" aria-hidden="true"><i style="--w:88%"></i></span>4.4 MOS</span></td><td data-label="Timestamped listening note" data-full="true">Natural pause before “Friday”; slight sibilance on “scheduled.”</td><td data-label="Decision"><span class="pill ok">Verified</span></td></tr>
+                  <tr><td class="mono" data-label="Sample">Clip B</td><td data-label="Score"><span class="score"><span class="bar" aria-hidden="true"><i style="--w:60%"></i></span>3.0 MOS</span></td><td data-label="Timestamped listening note" data-full="true">Final syllable of “Friday” carries unnatural pitch stress.</td><td data-label="Decision"><span class="pill fix">Flagged</span></td></tr>
+                  <tr><td class="mono" data-label="Sample">Clip C vs Clip D</td><td data-label="Score"><div class="cmos-score"><span class="mono">−1 CMOS</span><span class="cmos-scale">+ favors first clip, − favors second clip</span></div></td><td data-label="Timestamped listening note" data-full="true">Clip D flows as one phrase; Clip C breaks at <strong>0:01.8</strong>.</td><td data-label="Decision"><span class="pill ok">D preferred</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -234,9 +234,9 @@
               <table class="ptable">
                 <thead><tr><th>Section</th><th>Time range</th><th>Audible instruments</th><th>Mood &amp; tempo</th></tr></thead>
                 <tbody>
-                  <tr><td>Verse</td><td class="mono">0:00.0–0:12.0</td><td>Clean guitar, bass, light drums</td><td>Reflective · 100 BPM</td></tr>
-                  <tr><td>Chorus</td><td class="mono">0:12.0–0:31.2</td><td>Layered guitars, bass, full kit</td><td>Upbeat · 100 BPM</td></tr>
-                  <tr><td>Bridge</td><td class="mono">0:31.2–0:50.4</td><td>Synth pad, bass, sparse drums</td><td>Subdued · half-time feel</td></tr>
+                  <tr><td data-label="Section">Verse</td><td class="mono" data-label="Time range">0:00.0–0:12.0</td><td data-label="Audible instruments" data-full="true">Clean guitar, bass, light drums</td><td data-label="Mood &amp; tempo">Reflective · 100 BPM</td></tr>
+                  <tr><td data-label="Section">Chorus</td><td class="mono" data-label="Time range">0:12.0–0:31.2</td><td data-label="Audible instruments" data-full="true">Layered guitars, bass, full kit</td><td data-label="Mood &amp; tempo">Upbeat · 100 BPM</td></tr>
+                  <tr><td data-label="Section">Bridge</td><td class="mono" data-label="Time range">0:31.2–0:50.4</td><td data-label="Audible instruments" data-full="true">Synth pad, bass, sparse drums</td><td data-label="Mood &amp; tempo">Subdued · half-time feel</td></tr>
                 </tbody>
               </table>
             </div>
@@ -423,9 +423,9 @@
               <table class="ptable">
                 <thead><tr><th>AI draft claim</th><th>Source</th><th>Clinician finding</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr data-cite-rows="L1"><td>Pain after walking</td><td class="mono">L1</td><td>Matches reported symptom accurately.</td><td><span class="pill ok">Supported</span></td></tr>
-                  <tr data-cite-rows="L1,L2"><td>Right knee &amp; swelling</td><td class="mono">L1–L2</td><td>Fix laterality to left knee; no swelling observed.</td><td><span class="pill fix">Corrected</span></td></tr>
-                  <tr data-cite-rows=""><td>Unable to climb stairs</td><td class="mono">None</td><td>Not mentioned anywhere in supplied note.</td><td><span class="pill fix">Removed</span></td></tr>
+                  <tr data-cite-rows="L1"><td data-label="AI draft claim">Pain after walking</td><td class="mono" data-label="Source">L1</td><td data-label="Clinician finding" data-full="true">Matches reported symptom accurately.</td><td data-label="Status"><span class="pill ok">Supported</span></td></tr>
+                  <tr data-cite-rows="L1,L2"><td data-label="AI draft claim">Right knee &amp; swelling</td><td class="mono" data-label="Source">L1–L2</td><td data-label="Clinician finding" data-full="true">Fix laterality to left knee; no swelling observed.</td><td data-label="Status"><span class="pill fix">Corrected</span></td></tr>
+                  <tr data-cite-rows=""><td data-label="AI draft claim">Unable to climb stairs</td><td class="mono" data-label="Source">None</td><td data-label="Clinician finding" data-full="true">Not mentioned anywhere in supplied note.</td><td data-label="Status"><span class="pill fix">Removed</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -480,9 +480,9 @@
               <table class="ptable">
                 <thead><tr><th>AI draft claim</th><th>Clause</th><th>Attorney finding</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr data-cite-rows="8.1"><td>Either party may terminate</td><td class="mono">§ 8.1</td><td>Preserves mutual termination right accurately.</td><td><span class="pill ok">Supported</span></td></tr>
-                  <tr data-cite-rows="8.1"><td>60 days’ notice</td><td class="mono">§ 8.1</td><td>Correct notice period to 30 days’ written notice.</td><td><span class="pill fix">Corrected</span></td></tr>
-                  <tr data-cite-rows="11.2"><td>Notice by email</td><td class="mono">§ 11.2</td><td>Must use tracked mail to Schedule A address.</td><td><span class="pill fix">Corrected</span></td></tr>
+                  <tr data-cite-rows="8.1"><td data-label="AI draft claim">Either party may terminate</td><td class="mono" data-label="Clause">§ 8.1</td><td data-label="Attorney finding" data-full="true">Preserves mutual termination right accurately.</td><td data-label="Status"><span class="pill ok">Supported</span></td></tr>
+                  <tr data-cite-rows="8.1"><td data-label="AI draft claim">60 days’ notice</td><td class="mono" data-label="Clause">§ 8.1</td><td data-label="Attorney finding" data-full="true">Correct notice period to 30 days’ written notice.</td><td data-label="Status"><span class="pill fix">Corrected</span></td></tr>
+                  <tr data-cite-rows="11.2"><td data-label="AI draft claim">Notice by email</td><td class="mono" data-label="Clause">§ 11.2</td><td data-label="Attorney finding" data-full="true">Must use tracked mail to Schedule A address.</td><td data-label="Status"><span class="pill fix">Corrected</span></td></tr>
                 </tbody>
               </table>
             </div>
