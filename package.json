@@ -1,1 +1,1 @@
-{"name":"aces-intelligence","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"test":"node --test tests/*.test.js"}}
+{"name":"aces-intelligence","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"test":"node --test tests/*.test.js"},"dependencies":{"@vercel/analytics":"^2.0.1"}}
