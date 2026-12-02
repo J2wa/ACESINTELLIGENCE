@@ -186,7 +186,7 @@ test('handleJobs returns 503 with careersUrl fallback when upstream is unreachab
 });
 
 test('all ACES Intelligence HTML pages use the new vector logo, favicon, and Ecosystem navigation', () => {
-  const pages = ['index.html', 'pilots.html', 'services/speech-ai-evaluation.html', 'ecosystem.html', 'careers.html', 'inquiry.html'];
+  const pages = ['index.html', 'pilots.html', 'services/speech-ai-evaluation.html', 'services/vlm-evaluation.html', 'ecosystem.html', 'careers.html', 'inquiry.html'];
   for (const page of pages) {
     const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
     assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, `${page} includes favicon.svg`);
@@ -229,6 +229,24 @@ test('speech demo uses consistent -1 CMOS convention, Clip C vs Clip D label, an
   assert.match(pilotsJs, /speech:\s*'Speech & Voice AI Evaluation'/, 'pilots.js maps speech CTA to Speech & Voice AI Evaluation');
   assert.equal(existsSync(new URL('../public/audio/speech-clip-c.wav', import.meta.url)), true, 'speech-clip-c.wav exists');
   assert.equal(existsSync(new URL('../public/audio/speech-clip-d.wav', import.meta.url)), true, 'speech-clip-d.wav exists');
+});
+
+test('dedicated VLM service page includes grounding workbench, JSONL sample, sitemap entry, and cross-links', () => {
+  const vlmHtml = readFileSync(new URL('../public/services/vlm-evaluation.html', import.meta.url), 'utf8');
+  const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
+  const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
+
+  assert.match(vlmHtml, /<link rel="canonical" href="https:\/\/acesintelligence\.xyz\/services\/vlm-evaluation">/, 'canonical URL set');
+  assert.match(vlmHtml, /data-box-scope/, 'interactive bounding-box scope present');
+  assert.match(vlmHtml, /data-jsonl-key="vlm"/, 'VLM JSONL export bound');
+  assert.match(vlmHtml, /<option selected>VLM &amp; Multimodal Data Annotation<\/option>/, 'VLM focus area preselected');
+  assert.match(vlmHtml, /name="sourcePage" value="\/services\/vlm-evaluation"/, 'sourcePage tracked');
+  assert.match(pilotsJs, /task_id:\s*'pilot-vlm-038'/, 'pilots.js defines VLM JSONL sample');
+  assert.match(sitemapXml, /https:\/\/acesintelligence\.xyz\/services\/vlm-evaluation/, 'sitemap includes VLM service page');
+  assert.match(indexHtml, /href="\/services\/vlm-evaluation"/, 'homepage links to VLM service page');
+  assert.match(pilotsHtml, /href="\/services\/vlm-evaluation"/, 'pilots page links to VLM service page');
 });
 
 test('handleSubmission preserves selected workflow, campaign, and sourcePage in inquiry email', async () => {

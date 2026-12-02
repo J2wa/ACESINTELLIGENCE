@@ -76,6 +76,35 @@
         ]
       }
     },
+    vlm: {
+      task_id: 'pilot-vlm-038',
+      modality: 'vlm_grounding_and_reasoning',
+      specialist_role: 'Multimodal & VLM QA Lead',
+      qa_tier: '2-pass_gold_adjudicated',
+      iaa_status: 'calibrated',
+      turnaround_sla: '3_business_days',
+      human_catch: 'Caught chart reference-line conflation (84% -> 68%), tightened parcel IoU (0.61 -> 0.96), and flagged invalid GUI step',
+      deliverable: {
+        spatial_grounding: {
+          resolution: [1000, 600],
+          objects: [
+            { label: 'parcel', status: 'verified', bbox_xyxy: [160, 120, 460, 480], draft_bbox_xyxy: [120, 90, 540, 510], iou_after_fix: 0.96 },
+            { label: 'unknown_occluded', status: 'quarantined', bbox_xyxy: [680, 330, 840, 450], note: 'Occluded behind foreground bin; class withheld.' }
+          ]
+        },
+        chart_vqa_audit: {
+          ai_draft_answer: 'Q3 fulfillment reached 84%.',
+          failure_taxonomy: 'visual_hallucination.reference_line_conflation',
+          verified_values: { Q1: '54%', Q2: '62%', Q3: '68%', target_line: '84%' },
+          grounded_sft_rewrite: 'Q3 fulfillment reached 68%, up from 62% in Q2 and 54% in Q1, remaining 16 points below the 84% dashed target line.'
+        },
+        gui_trajectory_check: {
+          ai_draft_action: 'click("Export PDF")',
+          status: 'flagged_disabled_control',
+          verified_action_path: ['Reports', 'Export', 'CSV']
+        }
+      }
+    },
     eval: {
       task_id: 'pilot-llm-027',
       modality: 'llm_rubric_rlhf_sft',
@@ -205,6 +234,18 @@
     }
   });
 
+  // Interactive bounding-box layer toggles (shared across /pilots#image and /services/vlm-evaluation)
+  document.querySelectorAll('[data-box-scope], [data-pilot-panel="image"]').forEach((boxScope) => {
+    boxScope.querySelectorAll('[data-box-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.classList.toggle('is-active');
+        btn.setAttribute('aria-pressed', String(isActive));
+        const box = boxScope.querySelector(`[data-box="${btn.dataset.boxToggle}"]`);
+        if (box) box.classList.toggle('is-hidden', !isActive);
+      });
+    });
+  });
+
   const tablist = document.querySelector('[data-pilot-tabs]');
   if (!tablist) return;
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -328,20 +369,6 @@
           const match = target === 'all' || row.dataset.layerRow === target;
           row.classList.toggle('is-dimmed', !match);
         });
-      });
-    });
-  }
-
-  // Interactive Image box toggles
-  const imagePanel = document.querySelector('[data-pilot-panel="image"]');
-  if (imagePanel) {
-    const toggles = imagePanel.querySelectorAll('[data-box-toggle]');
-    toggles.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isActive = btn.classList.toggle('is-active');
-        btn.setAttribute('aria-pressed', String(isActive));
-        const box = imagePanel.querySelector(`[data-box="${btn.dataset.boxToggle}"]`);
-        if (box) box.classList.toggle('is-hidden', !isActive);
       });
     });
   }
