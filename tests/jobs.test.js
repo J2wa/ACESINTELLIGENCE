@@ -289,3 +289,32 @@ test('handleSubmission preserves selected workflow, campaign, and sourcePage in 
   assert.match(sentPayload.text, /Campaign: linkedin \/ social \/ speech-q4/);
   assert.match(sentPayload.text, /Source Page: \/services\/speech-ai-evaluation/);
 });
+
+test('egocentric VLA glimpse workbench includes 12s clips, QA overlay toggles, 5 workloads, and lightweight assets', () => {
+  const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
+  const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
+  const pilotsCss = readFileSync(new URL('../public/pilots.css', import.meta.url), 'utf8');
+
+  assert.match(pilotsHtml, /Video &amp; Ego VLA/, 'Tab 02 updated to Video & Ego VLA');
+  assert.match(pilotsHtml, /data-ego-clip="packing"/, 'includes Clip A packing glimpse');
+  assert.match(pilotsHtml, /data-ego-clip="disassembly"/, 'includes Clip B disassembly glimpse');
+  assert.match(pilotsHtml, /data-ego-overlay="verified"/, 'includes ACES Verified overlay toggle');
+  assert.match(pilotsHtml, /data-ego-overlay="ai_draft"/, 'includes AI Draft Catch overlay toggle');
+  assert.match(pilotsHtml, /data-ego-overlay="clean"/, 'includes Clean Video overlay toggle');
+  for (const w of ['vla', 'vlm', 'qa', 'audio', 'planning']) {
+    assert.match(pilotsHtml, new RegExp(`data-ego-workload="${w}"`), `includes egocentric workload card: ${w}`);
+  }
+  assert.match(pilotsHtml, /<option>Egocentric Video &amp; Robotics \(VLA\)<\/option>/, 'includes Ego VLA option in pilot form');
+  assert.match(pilotsJs, /EGO_CLIPS/, 'pilots.js defines EGO_CLIPS');
+  assert.match(pilotsJs, /EGO_WORKLOADS/, 'pilots.js defines EGO_WORKLOADS');
+  assert.match(pilotsJs, /video:\s*'Egocentric Video & Robotics \(VLA\)'/, 'pilots.js routes video CTA to Egocentric Video & Robotics (VLA)');
+  assert.match(pilotsCss, /\.ego-video-shell/, 'pilots.css defines egocentric video styles');
+
+  for (const asset of ['ego-packing-glimpse.mp4', 'ego-packing-poster.webp', 'ego-disassembly-glimpse.mp4', 'ego-disassembly-poster.webp']) {
+    const assetUrl = new URL(`../public/video/${asset}`, import.meta.url);
+    assert.equal(existsSync(assetUrl), true, `public/video/${asset} exists`);
+    const bytes = readFileSync(assetUrl).byteLength;
+    assert.ok(bytes > 1000 && bytes < 3 * 1024 * 1024, `public/video/${asset} is web-optimized (< 3 MB, got ${bytes})`);
+  }
+});
+
