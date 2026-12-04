@@ -62,7 +62,7 @@
       <div class="shell modality-bar">
         <div class="modality-tabs" role="tablist" aria-label="Pilot workflow modalities" data-pilot-tabs>
           <button class="mtab" type="button" role="tab" id="ptab-speech" data-key="speech" aria-controls="ppanel-speech" aria-selected="true"><span>01</span> Speech</button>
-          <button class="mtab" type="button" role="tab" id="ptab-video" data-key="video" aria-controls="ppanel-video" aria-selected="false" tabindex="-1"><span>02</span> Video</button>
+          <button class="mtab" type="button" role="tab" id="ptab-video" data-key="video" aria-controls="ppanel-video" aria-selected="false" tabindex="-1"><span>02</span> Video &amp; Ego VLA</button>
           <button class="mtab" type="button" role="tab" id="ptab-music" data-key="music" aria-controls="ppanel-music" aria-selected="false" tabindex="-1"><span>03</span> Music</button>
           <button class="mtab" type="button" role="tab" id="ptab-image" data-key="image" aria-controls="ppanel-image" aria-selected="false" tabindex="-1"><span>04</span> Image</button>
           <button class="mtab" type="button" role="tab" id="ptab-eval" data-key="eval" aria-controls="ppanel-eval" aria-selected="false" tabindex="-1"><span>05</span> Model eval</button>
@@ -143,19 +143,19 @@
         </div>
       </article>
 
-      <!-- 02 VIDEO -->
+      <!-- 02 VIDEO & EGOCENTRIC VLA -->
       <article class="workbench" id="ppanel-video" role="tabpanel" aria-labelledby="ptab-video" data-pilot-panel="video" data-jsonl-key="video" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
-            <span class="wb-spec-item"><b>Specialist</b><span>Robotics &amp; CV Data Specialist · Movement Reviewer</span></span>
-            <span class="wb-spec-item"><b>QA layer</b><span>2-pass frame check + occlusion escalation</span></span>
+            <span class="wb-spec-item"><b>Specialist</b><span>Robotics &amp; Egocentric VLA Specialist · CV Lead</span></span>
+            <span class="wb-spec-item"><b>QA layer</b><span>2-pass bimanual frame audit + detector hallucination purge</span></span>
           </div>
-          <span class="wb-sla">50 samples · 3 business days</span>
+          <span class="wb-sla">50 clips · 3 business days</span>
         </div>
         <div class="wb-header">
           <div>
-            <h2>Video &amp; Robotics Action Boundaries</h2>
-            <p>Audit AI-suggested action spans frame by frame, tighten start and end boundaries, and isolate occluded hand–object interactions.</p>
+            <h2>Egocentric Video, VLA &amp; Robotics Data</h2>
+            <p>Inspect two 12-second glimpses from a 40-minute egocentric capture—compare raw AI pre-label failures against ACES-verified bimanual VLA ground truth, and explore 5 AI datasets built from the same capture.</p>
           </div>
           <div class="wb-controls">
             <div class="view-switch" role="group" aria-label="Output view mode">
@@ -167,26 +167,125 @@
         <div class="wb-stage">
           <div class="human-view" data-human-view>
             <div class="wb-stage-head">
-              <span>10s Manipulation Clip · 30 fps</span>
-              <div class="wb-subcontrols" role="group" aria-label="Filter timeline layers">
-                <button class="chip-btn is-active" type="button" data-video-layer="all">All layers</button>
-                <button class="chip-btn" type="button" data-video-layer="ai">AI draft</button>
-                <button class="chip-btn" type="button" data-video-layer="verified">Verified</button>
-                <button class="chip-btn" type="button" data-video-layer="flags">Flags</button>
+              <div class="wb-subcontrols" role="group" aria-label="Select 12-second egocentric glimpse clip">
+                <button class="chip-btn is-active" type="button" data-ego-clip="packing" aria-pressed="true">Clip A · Bimanual Packing (12s)</button>
+                <button class="chip-btn" type="button" data-ego-clip="disassembly" aria-pressed="false">Clip B · Tool Disassembly (12s)</button>
+              </div>
+              <div class="wb-subcontrols" role="group" aria-label="Toggle video annotation overlay mode">
+                <button class="chip-btn is-active" type="button" data-ego-overlay="verified" aria-pressed="true">ACES Verified</button>
+                <button class="chip-btn" type="button" data-ego-overlay="ai_draft" aria-pressed="false">AI Draft Catch</button>
+                <button class="chip-btn" type="button" data-ego-overlay="clean" aria-pressed="false">Clean Video</button>
               </div>
             </div>
-            <div class="timeline">
-              <div class="tl-ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span></div>
-              <div class="tl-row" data-layer-row="ai"><span>AI draft</span><div class="tl-track"><span class="seg ai" style="--s:11%;--w:22%">Pick up</span><span class="seg ai" style="--s:40.33%;--w:19%">Pour</span><span class="seg ai" style="--s:67%;--w:16%">Place</span></div></div>
-              <div class="tl-row" data-layer-row="verified"><span>Verified</span><div class="tl-track"><span class="seg" style="--s:12%;--w:20%">Pick up</span><span class="seg" style="--s:42%;--w:16%">Pour</span><span class="seg" style="--s:68%;--w:14%">Place</span></div></div>
-              <div class="tl-row" data-layer-row="flags"><span>Flags</span><div class="tl-track"><span class="seg flag" style="--s:52.33%;--w:4%" role="img" aria-label="Grip occluded at frames 157 to 165"></span></div></div>
+
+            <div class="ego-grid">
+              <!-- Video + Live SVG Overlay -->
+              <div class="ego-player-col">
+                <div class="ego-video-shell">
+                  <video class="ego-video" data-ego-video controls muted playsinline loop preload="metadata" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4">
+                    Your browser does not support HTML5 video playback.
+                  </video>
+                  <svg class="ego-svg-overlay" data-ego-svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+                  <span class="ego-preview-badge" data-ego-badge>12s Glimpse · 00:26–00:38</span>
+                </div>
+                <div class="ego-video-bar">
+                  <div class="ego-video-meta">
+                    <span class="mono" data-ego-clock>00:00 / 00:12</span>
+                    <span class="pill ok" data-ego-skill>bag_insert</span>
+                    <span class="pill" data-ego-coord>bimanual_asymmetric_support</span>
+                  </div>
+                  <button class="chip-btn" type="button" data-ego-mute aria-pressed="true">Unmute narration</button>
+                </div>
+              </div>
+
+              <!-- Live Synced VLA Telemetry -->
+              <div class="ego-telemetry" data-ego-telemetry>
+                <div class="ego-tel-head">
+                  <span class="ego-tel-label">Live Bimanual VLA Ground Truth</span>
+                  <span class="pill ok" data-ego-qa-pill>QA Verified</span>
+                </div>
+                <p class="ego-action-text" data-ego-action>Pick three amber spray bottles from shelf 2 and insert them one by one into the open blue plastic bag.</p>
+                <div class="ego-hands-grid">
+                  <div class="ego-hand-card is-left">
+                    <small>Left Hand</small>
+                    <strong data-ego-lh-verb>hold_open · blue_plastic_bag</strong>
+                    <span class="mono" data-ego-lh-meta>grasping · precision_pinch</span>
+                  </div>
+                  <div class="ego-hand-card is-right">
+                    <small>Right Hand</small>
+                    <strong data-ego-rh-verb>pick_and_insert · amber_spray_bottle</strong>
+                    <span class="mono" data-ego-rh-meta>grasping · power_wrap</span>
+                  </div>
+                </div>
+                <div class="ego-flow-box">
+                  <div class="ego-flow-row"><small>State Flow</small><span class="mono" data-ego-flow>white_metal_rack_shelf_2 → blue_plastic_bag</span></div>
+                  <div class="ego-flow-row"><small>Affordances</small><span data-ego-affordances>graspable_bottle_body · flexible_bag_opening</span></div>
+                  <div class="ego-flow-row"><small>Narration (ASR)</small><em data-ego-narration>“...put the spray bottle here inside the plastic...”</em></div>
+                </div>
+                <div class="ego-qa-note" data-ego-qa-note>
+                  <strong>QA adjudication:</strong> Purged raw COCO false positives (<code>knife 0.39</code>, <code>toothbrush 0.31</code>) and fixed swapped egocentric L/R hand labels.
+                </div>
+              </div>
             </div>
-            <div class="tl-legend"><span><i class="ai" aria-hidden="true"></i>AI draft span</span><span><i aria-hidden="true"></i>Human-tightened frames</span><span><i class="flag" aria-hidden="true"></i>Grip occluded (frames 157–165)</span></div>
-            <div class="callout"><small>Second-pass frame adjudication</small>Pick up <strong>36–95</strong> · Pour <strong>126–173</strong> · Place <strong>204–245</strong>. Visible liquid stream still confirms the pour action while the gripper is briefly occluded.</div>
+
+            <!-- Synced 12s Bimanual Micro-Timeline -->
+            <div class="timeline ego-timeline" aria-label="12-second synced bimanual action timeline">
+              <div class="tl-ruler"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span></div>
+              <div class="ego-tracks" data-ego-tracks>
+                <div class="tl-row"><span>Left hand</span><div class="tl-track" data-ego-track="left"></div></div>
+                <div class="tl-row"><span>Right hand</span><div class="tl-track" data-ego-track="right"></div></div>
+                <div class="tl-row"><span>Narration</span><div class="tl-track" data-ego-track="audio"></div></div>
+                <div class="ego-playhead" data-ego-playhead aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- 5 Downstream Egocentric Workloads From One Sample -->
+            <div class="ego-workloads-wrap">
+              <div class="wb-stage-head">
+                <span>5 Egocentric AI Workloads Built From One Capture</span>
+                <em>Click a project to inspect its deliverable schema &amp; tailor your pilot</em>
+              </div>
+              <div class="ego-workloads" role="group" aria-label="Egocentric project workloads">
+                <button class="ego-wcard is-active" type="button" data-ego-workload="vla" aria-pressed="true">
+                  <span class="ego-wnum">01</span>
+                  <strong>Robotics &amp; VLA Policies</strong>
+                  <span>Bimanual skills, grasps, counter-torque &amp; pre/post state</span>
+                </button>
+                <button class="ego-wcard" type="button" data-ego-workload="vlm" aria-pressed="false">
+                  <span class="ego-wnum">02</span>
+                  <strong>VLM Grounding &amp; VQA</strong>
+                  <span>Dense captions, pre→post reasoning &amp; next-action pairs</span>
+                </button>
+                <button class="ego-wcard" type="button" data-ego-workload="qa" aria-pressed="false">
+                  <span class="ego-wnum">03</span>
+                  <strong>CV Detector QA</strong>
+                  <span>Purge COCO hallucinations &amp; fix egocentric L/R hand flips</span>
+                </button>
+                <button class="ego-wcard" type="button" data-ego-workload="audio" aria-pressed="false">
+                  <span class="ego-wnum">04</span>
+                  <strong>Ego Speech + Acoustics</strong>
+                  <span>Accent-normalized ASR synced to clinks &amp; bag rustling</span>
+                </button>
+                <button class="ego-wcard" type="button" data-ego-workload="planning" aria-pressed="false">
+                  <span class="ego-wnum">05</span>
+                  <strong>Long-Horizon SOPs</strong>
+                  <span>20-min hierarchical tasks &amp; persistent object state graphs</span>
+                </button>
+              </div>
+              <div class="ego-workload-bar">
+                <p data-ego-workload-desc><strong>Robotics &amp; VLA Policies:</strong> Frame-grounded bimanual manipulation primitives, left/right hand verbs, grasp taxonomy, affordances, and pre/post conditions formatted for LeRobot, RLDS, or custom policy training.</p>
+                <button class="chip-btn" type="button" data-ego-open-jsonl>Inspect JSONL schema →</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <small>Glimpse scope · Full corpus gated</small>
+              Previewing <strong>24 seconds</strong> from a <strong>40-minute, 315-segment, 1,419-VLM-pair</strong> bimanual egocentric corpus (0 schema errors). Request a 3-day pilot to access full episode deliverables and custom annotation rubrics.
+            </div>
           </div>
           <div class="jsonl-view" data-jsonl-view hidden>
             <div class="wb-stage-head">
-              <span>Pipeline-Ready JSONL Record</span>
+              <span data-ego-jsonl-title>Pipeline-Ready JSONL Record · Robotics &amp; VLA Policy</span>
               <div class="jsonl-actions">
                 <button class="chip-btn" type="button" data-copy-jsonl>Copy JSONL</button>
                 <button class="chip-btn" type="button" data-download-jsonl>Download .jsonl</button>
@@ -196,8 +295,11 @@
           </div>
         </div>
         <div class="wb-footer">
-          <div class="wb-catch"><strong>Human catch:</strong> Trimmed 3 sloppy AI boundary spans and isolated occlusion frames 157–165.<span class="wb-format">JSONL · Timecodes · QA log</span></div>
-          <button class="wb-cta" type="button" data-pilot-cta>Start a 3-day Video pilot</button>
+          <div class="wb-catch"><strong>Human catch:</strong> Purged 575 COCO false positives (incl. <code>"knife 0.39"</code> on spray bottles), fixed swapped L/R hands, and verified bimanual counter-torque.<span class="wb-format">JSONL · CSV · COCO · LeRobot</span></div>
+          <div class="wb-cta-group">
+            <a class="wb-sec-link" href="/services/vlm-evaluation">VLM &amp; multimodal rubrics</a>
+            <button class="wb-cta" type="button" data-pilot-cta>Start a 3-day Ego / VLA pilot</button>
+          </div>
         </div>
       </article>
 
@@ -568,6 +670,7 @@
                 <select id="service" name="service" required>
                   <option value="">Select a focus area</option>
                   <option>Speech &amp; Voice AI Evaluation</option>
+                  <option>Egocentric Video &amp; Robotics (VLA)</option>
                   <option>VLM &amp; Multimodal Data Annotation</option>
                   <option>Multilingual &amp; Code-Switching Evaluation</option>
                   <option>Medical AI Evaluation</option>
