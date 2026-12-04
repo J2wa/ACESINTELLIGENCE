@@ -86,6 +86,15 @@
       href: 'https://careers.acesintelligence.xyz',
       cta: 'Visit ACES Careers',
     },
+    {
+      name: 'ACES News',
+      domain: 'news.acesintelligence.xyz',
+      summary: 'Official newsroom, founder’s notes, AI evaluation research, and partnership dispatches.',
+      outcomeLabel: 'Editorials, Research & RSS',
+      outcomeText: 'Read open methodology notes, founder letters, and ecosystem announcements.',
+      href: 'https://news.acesintelligence.xyz',
+      cta: 'Visit ACES News',
+    },
   ];
 
   const explorer = document.getElementById('ecoExplorer');

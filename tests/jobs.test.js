@@ -199,12 +199,15 @@ test('all ACES Intelligence HTML pages use the new vector logo, favicon, and Eco
     assert.match(html, /\/ecosystem/, `${page} links to the dedicated Ecosystem page`);
     assert.match(html, /https:\/\/business\.acesintelligence\.xyz/, `${page} links to ACES Business`);
     assert.match(html, /https:\/\/agents\.acesintelligence\.xyz/, `${page} links to ACES Agents`);
+    assert.match(html, /https:\/\/news\.acesintelligence\.xyz/, `${page} links to ACES News`);
   }
   const ecosystemHtml = readFileSync(new URL('../public/ecosystem.html', import.meta.url), 'utf8');
   assert.match(ecosystemHtml, /ACES Business/, 'ecosystem.html showcases ACES Business');
   assert.match(ecosystemHtml, /ACES Agents/, 'ecosystem.html showcases ACES Agents');
   assert.match(ecosystemHtml, /ACES Careers/, 'ecosystem.html showcases ACES Careers');
+  assert.match(ecosystemHtml, /ACES News/, 'ecosystem.html showcases ACES News');
   assert.match(ecosystemHtml, /https:\/\/careers\.acesintelligence\.xyz/, 'ecosystem.html links to careers.acesintelligence.xyz');
+  assert.match(ecosystemHtml, /https:\/\/news\.acesintelligence\.xyz/, 'ecosystem.html links to news.acesintelligence.xyz');
   assert.match(ecosystemHtml, /Main Homepage/i, 'ecosystem.html clearly presents ACES Intelligence as the main homepage');
   const careersHtml = readFileSync(new URL('../public/careers.html', import.meta.url), 'utf8');
   const careersCss = readFileSync(new URL('../public/careers.css', import.meta.url), 'utf8');
