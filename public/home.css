@@ -336,6 +336,21 @@ img,svg{display:block;max-width:100%}
 @keyframes panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* =========================================================
+   Latest from ACES News
+   ========================================================= */
+.news-section{padding-top:0}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.news-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:2px solid var(--navy);border-radius:18px;padding:26px 26px 24px;transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
+.news-card:hover{transform:translateY(-3px);border-top-color:var(--blue);box-shadow:0 22px 44px -26px rgba(10,20,48,.22)}
+.news-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.news-card-cat{color:var(--blue);font-weight:700}
+.news-card h3{margin:14px 0 10px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.12;letter-spacing:-.015em;color:var(--navy)}
+.news-card p{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--muted);flex:1}
+.news-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--blue)}
+.news-card-foot small{font:500 11.5px/1.3 var(--mono);color:var(--muted);font-weight:500}
+@media(max-width:960px){.news-grid{grid-template-columns:1fr}}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media(max-width:1100px){

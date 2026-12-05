@@ -292,3 +292,49 @@ test('handleSubmission preserves selected workflow, campaign, and sourcePage in 
   assert.match(sentPayload.text, /Campaign: linkedin \/ social \/ speech-q4/);
   assert.match(sentPayload.text, /Source Page: \/services\/speech-ai-evaluation/);
 });
+
+test('handleSubmission forwards inquiry leads to ACES Leads webhook without blocking email success', async () => {
+  const formData = new FormData();
+  formData.set('kind', 'inquiry');
+  formData.set('name', 'Maya Santos');
+  formData.set('company', 'Horizon Labs');
+  formData.set('email', 'maya@horizonlabs.ai');
+  formData.set('service', 'VLM & Multimodal Data Annotation');
+  formData.set('sourcePage', '/services/vlm-evaluation');
+  formData.set('message', 'Looking for a 50-sample VLM grounding pilot with rubric feedback.');
+  formData.set('consent', 'yes');
+  formData.set('submissionId', '22222222-3333-4444-8555-666666666666');
+  formData.set('startedAt', String(Date.now() - 5000));
+
+  let crmCall = null;
+  const req = new Request('https://acesintelligence.xyz/api/submit', {
+    method: 'POST',
+    headers: { origin: 'https://acesintelligence.xyz' },
+    body: formData,
+  });
+
+  const res = await handleSubmission(req, {
+    env: {
+      RESEND_API_KEY: 're_test_key',
+      RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz',
+      ACES_LEADS_WEBHOOK_URL: 'https://leads.acesintelligence.xyz/api/inbound-lead',
+      ACES_INBOUND_LEAD_SECRET: 'test-webhook-secret',
+    },
+    send: async (url, opts) => {
+      if (url.includes('api.resend.com')) {
+        return Response.json({ id: 'email_456' }, { status: 200 });
+      }
+      crmCall = { url, headers: opts.headers, body: JSON.parse(opts.body) };
+      return Response.json({ ok: true, companyId: 'comp_1' }, { status: 201 });
+    },
+  });
+
+  assert.equal(res.status, 200);
+  assert.ok(crmCall, 'CRM webhook was called');
+  assert.equal(crmCall.url, 'https://leads.acesintelligence.xyz/api/inbound-lead');
+  assert.equal(crmCall.headers.Authorization, 'Bearer test-webhook-secret');
+  assert.equal(crmCall.body.sourceSite, 'acesintelligence.xyz');
+  assert.equal(crmCall.body.companyName, 'Horizon Labs');
+  assert.equal(crmCall.body.email, 'maya@horizonlabs.ai');
+});
+
