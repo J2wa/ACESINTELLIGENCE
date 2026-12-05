@@ -119,7 +119,7 @@ if (form && status) {
       show(error.message === 'Failed to fetch' ? 'Connection interrupted. Your entries are still here. Please retry; duplicate sends are prevented.' : error.message, 'error');
     } finally {
       button.disabled = false;
-      button.innerHTML = originalButton;
+      button.innerHTML = button.dataset.label || originalButton;
     }
   });
 }

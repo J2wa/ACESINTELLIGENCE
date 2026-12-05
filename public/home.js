@@ -58,4 +58,74 @@
       });
     }
   }
+
+  // Dual-path inquiry switcher (Annotation & Evaluation vs AI Systems for Business)
+  const pathBtns = document.querySelectorAll('[data-inquiry-path]');
+  const serviceSelect = document.getElementById('pilot-service');
+  const messageLabel = document.getElementById('pilot-message-label');
+  const messageInput = document.getElementById('pilot-message');
+  const submitBtn = document.getElementById('pilot-submit-btn');
+  const workflowHidden = document.querySelector('#aces-form input[name="workflow"]');
+
+  if (pathBtns.length && serviceSelect && messageLabel && messageInput && submitBtn) {
+    const PATHS = {
+      eval: {
+        label: 'What would you like us to label or evaluate?',
+        placeholder: 'Modality, target volume, language or domain needs, and timeline.',
+        button: 'Request Pilot Scope',
+        workflow: 'Annotation & Evaluation Pilot',
+        options: [
+          'Speech & Voice AI Evaluation',
+          'VLM & Multimodal Data Annotation',
+          'Multilingual & Code-Switching Evaluation',
+          'Medical AI Evaluation',
+          'Legal AI Evaluation',
+          'RLHF / Preference & Reasoning Data'
+        ]
+      },
+      business: {
+        label: 'Which workflow would you like to improve?',
+        placeholder: 'Describe the inquiries, bookings, or follow-ups your team wants to streamline.',
+        button: 'Discuss my workflow',
+        workflow: 'AI Systems for Business',
+        options: [
+          'Customer Inquiry & Social Automation',
+          'Booking & Scheduling System',
+          'Lead Capture & CRM Pipeline',
+          'Retail POS, Inventory & Payroll',
+          'Custom AI Employee / Agent'
+        ]
+      }
+    };
+
+    const setPath = (key) => {
+      const cfg = PATHS[key] || PATHS.eval;
+      pathBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-inquiry-path') === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      messageLabel.textContent = cfg.label;
+      messageInput.placeholder = cfg.placeholder;
+      submitBtn.textContent = cfg.button;
+      submitBtn.dataset.label = cfg.button;
+      if (workflowHidden) workflowHidden.value = cfg.workflow;
+      serviceSelect.innerHTML = `<option value="">Select a focus area</option>${cfg.options
+        .map((opt) => `<option>${opt}</option>`)
+        .join('')}`;
+    };
+
+    pathBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setPath(btn.getAttribute('data-inquiry-path')));
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const reqPath = (urlParams.get('path') || urlParams.get('service') || '').toLowerCase();
+    if (reqPath === 'business') {
+      setPath('business');
+    } else {
+      submitBtn.dataset.label = PATHS.eval.button;
+    }
+  }
 })();
+

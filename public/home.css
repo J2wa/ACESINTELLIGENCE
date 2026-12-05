@@ -336,6 +336,58 @@ img,svg{display:block;max-width:100%}
 @keyframes panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* =========================================================
+   Refined Hero Lockup, Reviewer Note & Sample Review Proof
+   ========================================================= */
+.hero-break{display:block;margin-top:.04em}
+.hero-biz-link{margin:20px 0 0;font-size:14.5px;color:var(--muted);line-height:1.5}
+.hero-biz-link a{display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-weight:700;color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(21,72,237,.28);padding-bottom:1px;transition:border-color .2s,color .2s}
+.hero-biz-link a:hover{color:var(--blue-deep);border-bottom-color:var(--blue-deep)}
+
+.console-note{margin:12px 0 0;padding:11px 13px;border-radius:11px;background:#f4f7ff;border:1px solid #d7e3ff;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.console-note strong{display:inline-block;margin-right:6px;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+
+/* Sample Review — Financial Chart Showcase */
+.sample-proof{padding:clamp(44px,6vw,76px) 0 clamp(24px,3.5vw,44px)}
+.sample-proof-card{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,46px);box-shadow:0 2px 4px rgba(10,20,48,.03),0 26px 56px -28px rgba(10,20,48,.16)}
+.sample-proof-copy h2{margin:12px 0 14px;font-family:var(--display);font-weight:700;font-size:clamp(28px,3.1vw,40px);letter-spacing:-.035em;line-height:1.08;color:var(--navy);text-wrap:balance}
+.sample-proof-copy h2 .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-.01em}
+.sample-proof-copy>p{margin:0 0 22px;font-size:16px;line-height:1.65;color:var(--muted)}
+
+.proof-diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.proof-box{padding:14px 15px;border-radius:14px;font-size:13.5px;line-height:1.5}
+.proof-box small{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.proof-box.miss{background:#fff6f7;border:1px solid #f6cfd5;color:#5a1e28}
+.proof-box.miss small{color:#a82438}
+.proof-box.fix{background:#f3f7ff;border:1px solid #c9dbff;color:var(--ink-2)}
+.proof-box.fix small{color:var(--blue)}
+
+.proof-chart-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px 18px}
+.proof-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.proof-chart-title{font:700 13.5px/1.3 var(--display);color:var(--navy)}
+.proof-chart-legend{display:flex;align-items:center;gap:14px;font:500 11px/1 var(--mono);color:var(--muted)}
+.proof-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.proof-chart-legend i{display:inline-block;width:16px;height:2.5px;border-radius:2px}
+.proof-chart-legend .l-cloud i{background:#1548ed}
+.proof-chart-legend .l-services i{background:repeating-linear-gradient(90deg,#64748b 0 4px,transparent 4px 7px)}
+.proof-chart-svg{width:100%;height:auto;display:block}
+.proof-chart-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.proof-chart-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#e8eeff;color:var(--blue);font-weight:600}
+
+/* Domain Expert Editorial Principle & Judgment Examples */
+.pro-manifesto{margin:0;padding:18px 22px;border-left:3px solid var(--blue);border-radius:0 14px 14px 0;background:#f4f7ff;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:var(--navy)}
+.pro-manifesto span{display:block;margin-top:6px;font-family:var(--body);font-style:normal;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.domain-judgment{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line-2);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.domain-judgment strong{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-right:6px}
+.bench-judgment{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#f5f8ff;border:1px solid #dce6ff;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.bench-judgment strong{display:block;margin-bottom:2px;font:600 10px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+
+/* Dual-Path Inquiry Switcher */
+.inquiry-paths{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin-bottom:18px}
+.inquiry-path-btn{padding:10px 12px;border:0;border-radius:10px;background:transparent;font:700 13px/1.25 var(--display);color:var(--muted);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.inquiry-path-btn:hover{color:var(--navy)}
+.inquiry-path-btn.is-active{background:#fff;color:var(--navy);box-shadow:0 2px 8px -2px rgba(10,20,48,.14)}
+
+/* =========================================================
    Latest from ACES News
    ========================================================= */
 .news-section{padding-top:0}
@@ -348,7 +400,9 @@ img,svg{display:block;max-width:100%}
 .news-card p{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--muted);flex:1}
 .news-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--blue)}
 .news-card-foot small{font:500 11.5px/1.3 var(--mono);color:var(--muted);font-weight:500}
+@media(max-width:1024px){.sample-proof-card{grid-template-columns:1fr}}
 @media(max-width:960px){.news-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.proof-diff,.inquiry-paths{grid-template-columns:1fr}.hero-biz-link a{margin-left:0;margin-top:4px;display:inline-flex}}
 
 /* =========================================================
    Responsive
