@@ -59,7 +59,7 @@
     }
   }
 
-  // Dual-path inquiry switcher (Annotation & Evaluation vs AI Systems for Business)
+  // Dual-path inquiry switcher (50-Sample Pilot / Dataset Sprint vs Managed Eval Retainer / Expert Pod)
   const pathBtns = document.querySelectorAll('[data-inquiry-path]');
   const serviceSelect = document.getElementById('pilot-service');
   const messageLabel = document.getElementById('pilot-message-label');
@@ -69,39 +69,41 @@
 
   if (pathBtns.length && serviceSelect && messageLabel && messageInput && submitBtn) {
     const PATHS = {
-      eval: {
-        label: 'What would you like us to label or evaluate?',
-        placeholder: 'Modality, target volume, language or domain needs, and timeline.',
-        button: 'Request Pilot Scope',
-        workflow: 'Annotation & Evaluation Pilot',
+      pilot: {
+        label: 'What dataset or 50-sample pilot should we scope?',
+        placeholder: 'Modality, sample/unit volume, capture or annotation schema (JSONL/COCO), and target timeline.',
+        button: 'Request Pilot / Sprint Scope',
+        workflow: '50-Sample Pilot / Dataset Sprint',
         options: [
-          'Speech & Voice AI Evaluation',
-          'VLM & Multimodal Data Annotation',
-          'Multilingual & Code-Switching Evaluation',
-          'Medical AI Evaluation',
-          'Legal AI Evaluation',
-          'RLHF / Preference & Reasoning Data'
+          'LLM / VLM & Documents (Annotation & Grounding)',
+          'Speech & Voice AI (Capture & MOS/CMOS)',
+          'Clinical & Legal QA (Domain Verification)',
+          'Egocentric Video & VLA Demonstrations',
+          'Data Collection & Adversarial Seeds',
+          'RLHF / Preference & SFT Rewrites'
         ]
       },
-      business: {
-        label: 'Which workflow would you like to improve?',
-        placeholder: 'Describe the inquiries, bookings, or follow-ups your team wants to streamline.',
-        button: 'Discuss my workflow',
-        workflow: 'AI Systems for Business',
+      retainer: {
+        label: 'Which eval cadence or credentialed specialist pod do you need?',
+        placeholder: 'Release cadence (<24h Manila overnight SLA), modality, regulated credentials (MD/RN/PT/JD), and monthly volume.',
+        button: 'Request Retainer / Pod Scope',
+        workflow: 'Managed Eval Retainer / Expert Pod',
         options: [
-          'Customer Inquiry & Social Automation',
-          'Booking & Scheduling System',
-          'Lead Capture & CRM Pipeline',
-          'Retail POS, Inventory & Payroll',
-          'Custom AI Employee / Agent'
+          'Managed Pre-Release Eval Retainer (<24h SLA)',
+          'LLM / VLM & Documents Continuous Regression QA',
+          'Speech & Voice AI Continuous MOS/CMOS QA',
+          'Dedicated Clinical & Legal QA Pod (MD/RN/PT/JD)',
+          'Dedicated Egocentric Video & VLA QA Pod',
+          'Finance / Reasoning & Multimodal Specialist Pod'
         ]
       }
     };
 
     const setPath = (key) => {
-      const cfg = PATHS[key] || PATHS.eval;
+      const normalized = key === 'retainer' || key === 'pod' ? 'retainer' : 'pilot';
+      const cfg = PATHS[normalized];
       pathBtns.forEach((btn) => {
-        const active = btn.getAttribute('data-inquiry-path') === key;
+        const active = btn.getAttribute('data-inquiry-path') === normalized;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
@@ -119,12 +121,19 @@
       btn.addEventListener('click', () => setPath(btn.getAttribute('data-inquiry-path')));
     });
 
+    document.querySelectorAll('[data-select-path]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const targetPath = trigger.getAttribute('data-select-path');
+        if (targetPath) setPath(targetPath);
+      });
+    });
+
     const urlParams = new URLSearchParams(window.location.search);
-    const reqPath = (urlParams.get('path') || urlParams.get('service') || '').toLowerCase();
-    if (reqPath === 'business') {
-      setPath('business');
+    const reqPath = (urlParams.get('path') || urlParams.get('engagement') || '').toLowerCase();
+    if (reqPath === 'retainer' || reqPath === 'pod') {
+      setPath('retainer');
     } else {
-      submitBtn.dataset.label = PATHS.eval.button;
+      submitBtn.dataset.label = PATHS.pilot.button;
     }
   }
 })();

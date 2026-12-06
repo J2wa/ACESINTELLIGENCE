@@ -15,14 +15,16 @@ if (form && status) {
     voice: 'Speech & Voice AI Evaluation',
     vlm: 'VLM & Multimodal Data Annotation',
     multimodal: 'VLM & Multimodal Data Annotation',
-    video: 'VLM & Multimodal Data Annotation',
+    video: 'Egocentric Video & Robotics (VLA)',
+    ego: 'Egocentric Video & Robotics (VLA)',
+    vla: 'Egocentric Video & Robotics (VLA)',
     music: 'VLM & Multimodal Data Annotation',
     image: 'VLM & Multimodal Data Annotation',
     eval: 'RLHF / Preference & Reasoning Data',
     medical: 'Medical AI Evaluation',
     legal: 'Legal AI Evaluation',
     multilingual: 'Multilingual & Code-Switching Evaluation',
-    business: 'Business AI Systems & Agents'
+    retainer: 'Managed Pre-Release Eval Retainer (<24h SLA)'
   };
 
   function getCampaign() {

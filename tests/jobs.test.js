@@ -366,4 +366,154 @@ test('egocentric VLA glimpse workbench includes 12s clips, QA overlay toggles, 5
   }
 });
 
+test('strict brand separation removes For Business and AI Agents from all top headers while preserving them in footers and Ecosystem studio grouping', () => {
+  const pages = [
+    'index.html',
+    'pilots.html',
+    'ecosystem.html',
+    'careers.html',
+    'inquiry.html',
+    'services/vlm-evaluation.html',
+    'services/speech-ai-evaluation.html',
+  ];
+
+  for (const page of pages) {
+    const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    const headerMatch = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
+    const footerMatch = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+
+    assert.ok(headerMatch, `${page} has a <header>`);
+    assert.ok(footerMatch, `${page} has a <footer>`);
+
+    const header = headerMatch[0];
+    const footer = footerMatch[0];
+
+    assert.doesNotMatch(header, /business\.acesintelligence\.xyz/i, `${page} header omits ACES Business URL`);
+    assert.doesNotMatch(header, /agents\.acesintelligence\.xyz/i, `${page} header omits ACES Agents URL`);
+    assert.doesNotMatch(header, />For Business</i, `${page} header omits For Business link`);
+    assert.doesNotMatch(header, />AI Agents</i, `${page} header omits AI Agents link`);
+
+    const ecoNavMatch = footer.match(/<nav\b[^>]*class="aces-footer-ecosystem"[^>]*>[\s\S]*?<\/nav>/i);
+    assert.ok(ecoNavMatch, `${page} footer includes aces-footer-ecosystem nav`);
+    assert.match(ecoNavMatch[0], /https:\/\/business\.acesintelligence\.xyz/, `${page} footer retains ACES Business`);
+    assert.match(ecoNavMatch[0], /https:\/\/agents\.acesintelligence\.xyz/, `${page} footer retains ACES Agents`);
+  }
+
+  const ecosystemHtml = readFileSync(new URL('../public/ecosystem.html', import.meta.url), 'utf8');
+  assert.match(ecosystemHtml, /Business Software &amp; Agents Studio/, 'ecosystem.html groups Business & Agents under Business Software & Agents Studio');
+  assert.match(ecosystemHtml, /data-eco-group="studio"/, 'ecosystem.html has dedicated studio group container');
+  assert.match(ecosystemHtml, /data-eco-group="core"/, 'ecosystem.html has dedicated core AI group container');
+});
+
+test('homepage showcases all 4 AI Pillars, Outcome Engagement Models / SLAs, updated dual-path inquiry form, and llms.txt alignment', () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const homeJs = readFileSync(new URL('../public/home.js', import.meta.url), 'utf8');
+  const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+
+  // 4 AI Pillars
+  for (const pillar of [
+    'Data Collection',
+    'AI-Assisted Annotation',
+    'Managed Model Evaluation',
+    'Credentialed Domain Expert Pods',
+  ]) {
+    assert.match(indexHtml, new RegExp(`<h3>${pillar}</h3>`), `index.html services section includes pillar: ${pillar}`);
+    assert.match(llmsTxt, new RegExp(pillar), `llms.txt includes pillar: ${pillar}`);
+  }
+  assert.doesNotMatch(indexHtml, /<h3>AI Systems for Business<\/h3>/, 'index.html removes AI Systems for Business card from services');
+
+  // Outcome Engagement Models / SLAs
+  assert.match(indexHtml, /id="engagement-models"/, 'index.html includes engagement-models SLA band');
+  for (const model of [
+    '50-Sample Proof Before Scale',
+    'Gold Dataset &amp; Collection Packs',
+    'Managed Pre-Release Eval Retainer',
+    'Dedicated Regulated Specialist Pod',
+  ]) {
+    assert.match(indexHtml, new RegExp(model), `index.html includes Outcome SLA model: ${model}`);
+  }
+  assert.match(indexHtml, /&lt;24h Manila overnight/, 'index.html highlights <24h Manila overnight SLA');
+  assert.match(llmsTxt, /Sell the outcome, not annotator hours/i, 'llms.txt includes outcome positioning');
+  assert.match(llmsTxt, /Business Software & Agents Studio/, 'llms.txt separates Business Software & Agents Studio');
+
+  // Dual-path inquiry switcher (50-Sample Pilot / Dataset Sprint vs Managed Eval Retainer / Expert Pod)
+  assert.match(indexHtml, /data-inquiry-path="pilot"[^>]*>50-Sample Pilot \/ Dataset Sprint</, 'index.html includes 50-Sample Pilot / Dataset Sprint tab');
+  assert.match(indexHtml, /data-inquiry-path="retainer"[^>]*>Managed Eval Retainer \/ Expert Pod</, 'index.html includes Managed Eval Retainer / Expert Pod tab');
+  assert.doesNotMatch(indexHtml, /data-inquiry-path="business"/, 'index.html removes old business inquiry tab');
+  assert.match(homeJs, /workflow:\s*'50-Sample Pilot \/ Dataset Sprint'/, 'home.js configures pilot workflow');
+  assert.match(homeJs, /workflow:\s*'Managed Eval Retainer \/ Expert Pod'/, 'home.js configures retainer workflow');
+  assert.doesNotMatch(homeJs, /AI Systems for Business/, 'home.js removes old AI Systems for Business form path');
+});
+
+test('handleSubmission accepts new Managed Eval Retainer / Expert Pod inquiry workflow cleanly', async () => {
+  const formData = new FormData();
+  formData.set('kind', 'inquiry');
+  formData.set('name', 'Jordan Lee');
+  formData.set('email', 'jordan@frontierlab.ai');
+  formData.set('service', 'Managed Pre-Release Eval Retainer (<24h SLA)');
+  formData.set('workflow', 'Managed Eval Retainer / Expert Pod');
+  formData.set('sourcePage', '/');
+  formData.set('message', 'We push nightly VLM and speech checkpoints and need <24h Manila overnight regression scorecards.');
+  formData.set('consent', 'yes');
+  formData.set('submissionId', '33333333-4444-4555-8666-777777777777');
+  formData.set('startedAt', String(Date.now() - 5000));
+
+  let sentPayload = null;
+  const req = new Request('https://acesintelligence.xyz/api/submit', {
+    method: 'POST',
+    headers: { origin: 'https://acesintelligence.xyz' },
+    body: formData,
+  });
+
+  const res = await handleSubmission(req, {
+    env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' },
+    send: async (_url, opts) => {
+      sentPayload = JSON.parse(opts.body);
+      return Response.json({ id: 'email_789' }, { status: 200 });
+    },
+  });
+
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.workflow, 'Managed Eval Retainer / Expert Pod');
+  assert.match(sentPayload.subject, /Managed Eval Retainer \/ Expert Pod/);
+  assert.match(sentPayload.text, /Focus Area: Managed Pre-Release Eval Retainer \(<24h SLA\)/);
+});
+
+test('all HTML pages have valid document structure and zero broken internal anchor links', () => {
+  const pages = [
+    'index.html',
+    'pilots.html',
+    'ecosystem.html',
+    'careers.html',
+    'inquiry.html',
+    'services/vlm-evaluation.html',
+    'services/speech-ai-evaluation.html',
+  ];
+
+  const extractIds = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const indexIds = extractIds(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'));
+
+  for (const page of pages) {
+    const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    assert.match(html, /^<!doctype html>/i, `${page} starts with <!doctype html>`);
+    assert.match(html, /<\/html>\s*$/i, `${page} closes </html>`);
+    assert.match(html, /<main\b[^>]*>[\s\S]*<\/main>/i, `${page} has balanced <main>`);
+
+    const pageIds = extractIds(html);
+    for (const match of html.matchAll(/\bhref="(#[^"]+|\/#[^"]+)"/g)) {
+      const href = match[1];
+      if (href.startsWith('/#')) {
+        const target = href.slice(2);
+        assert.ok(indexIds.has(target), `${page} link "${href}" resolves to id="${target}" on index.html`);
+      } else {
+        const target = href.slice(1);
+        assert.ok(pageIds.has(target), `${page} link "${href}" resolves to id="${target}" on ${page}`);
+      }
+    }
+  }
+});
+
+
 
