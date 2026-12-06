@@ -3,10 +3,12 @@
    ========================================================= */
 :root{
   --blue:#1548ed;--blue-deep:#0e36c2;--blue-soft:#e8eeff;--blue-tint:#f3f6ff;
-  --ink:#0a1430;--ink-2:#101e40;--muted:#5a6680;--muted-2:#62708a;
+  --ink:#0a1430;--navy:#0a1430;--ink-2:#101e40;--muted:#5a6680;--muted-2:#62708a;
   --paper:#f6f8fc;--line:#e3e9f5;--line-2:#d3dcee;
   --ok:#0f9d6b;--warn:#c27c0e;
   --sans:'Satoshi',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Satoshi',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Satoshi',system-ui,-apple-system,'Segoe UI',sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --r-sm:10px;--r-md:16px;--r-lg:24px;
@@ -126,22 +128,51 @@ img,svg{display:block;max-width:100%}
 .modality-list li{font-size:17px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2)}
 
 /* =========================================================
-   SERVICES
+   SERVICES (4 AI Pillars)
    ========================================================= */
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .service{position:relative;display:flex;flex-direction:column;padding:32px 30px 30px;border-radius:var(--r-lg);background:linear-gradient(180deg,#fff,#fafbfe);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
 .service:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#d5def0}
-.service-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.service-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .service-num{font:500 13px/1 var(--mono);color:var(--muted-2)}
 .service-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);transition:background .3s,color .3s,transform .4s var(--ease)}
 .service-icon svg{width:24px;height:24px}
 .service:hover .service-icon{background:var(--blue);color:#fff;transform:rotate(-6deg)}
 .service h3{margin:0 0 12px;font-size:clamp(24px,2vw,28px);line-height:1.15;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
-.service p{margin:0 0 26px;font-size:16px;line-height:1.6;color:var(--muted)}
+.service p{margin:0 0 24px;font-size:16px;line-height:1.6;color:var(--muted)}
 .ticks{margin:auto 0 0;padding:20px 0 0;list-style:none;border-top:1px solid var(--line)}
 .ticks li{position:relative;padding:7px 0 7px 28px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .ticks li:before{content:'';position:absolute;left:0;top:10px;width:17px;height:17px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231548ed' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
 .service-link{margin-top:20px;align-self:flex-start}
+.service-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:20px}
+
+/* =========================================================
+   OUTCOME ENGAGEMENT MODELS & SLAs
+   ========================================================= */
+.sla-section{padding:clamp(76px,9vw,124px) 0;background:linear-gradient(180deg,#0a1430 0%,#0f1d45 100%);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.sla-section:before{content:'';position:absolute;z-index:-1;right:-10vw;top:-14vw;width:min(58vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(21,72,237,.42),transparent 65%);filter:blur(40px);pointer-events:none}
+.sla-section:after{content:'';position:absolute;inset:0;z-index:-1;background-image:var(--noise);opacity:.07;pointer-events:none}
+.sla-section .kicker{color:#9ab8ff}
+.sla-section .kicker .idx{color:#6f8cd6}
+.sla-section .h-section{color:#fff}
+.sla-section .h-section .serif{color:#8fb0ff}
+.sla-section .lede{color:#b7c5e4}
+.sla-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sla-card{display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s var(--ease),border-color .25s ease,background .25s ease}
+.sla-card:hover{transform:translateY(-4px);border-color:rgba(143,176,255,.45);background:rgba(255,255,255,.08)}
+.sla-card.is-featured{background:linear-gradient(160deg,rgba(21,72,237,.32) 0%,rgba(255,255,255,.07) 100%);border-color:rgba(130,168,255,.52)}
+.sla-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.sla-num{font:500 11.5px/1 var(--mono);letter-spacing:.1em;color:#8fb0ff}
+.sla-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(143,176,255,.14);border:1px solid rgba(143,176,255,.26);font:500 10.5px/1.2 var(--mono);letter-spacing:.04em;color:#dbe6ff;white-space:nowrap}
+.sla-card.is-featured .sla-badge{background:var(--blue);border-color:#5b86ff;color:#fff}
+.sla-card h3{margin:0 0 8px;font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.sla-term{margin:0 0 14px;font:500 12px/1.4 var(--mono);color:#9ab8ff}
+.sla-desc{margin:0 0 20px;font-size:14.5px;line-height:1.58;color:#c2cfe9}
+.sla-list{list-style:none;margin:auto 0 22px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:9px}
+.sla-list li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.45;color:#e5ecfb}
+.sla-list li:before{content:'';position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:rgba(143,176,255,.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ab8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/8px no-repeat}
+.sla-cta{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#9ab8ff;transition:color .2s,gap .2s}
+.sla-cta:hover{color:#fff;gap:10px}
 
 /* =========================================================
    SAMPLE WORKFLOWS (simplified preview grid -> /pilots)
@@ -412,8 +443,8 @@ img,svg{display:block;max-width:100%}
   .hero-copy{max-width:720px}
   .console-wrap{max-width:640px;margin:0 auto;width:100%}
   .float-audio{left:-12px}.float-label{right:-8px}
-  .services-grid{grid-template-columns:1fr 1fr}
-  .services-grid .service:last-child{grid-column:1/-1}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sla-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pilot-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .domain-grid{grid-template-columns:1fr 1fr}
   .domain:not(:nth-child(3n+1)){padding-left:0;border-left:0}
@@ -426,6 +457,7 @@ img,svg{display:block;max-width:100%}
 @media(max-width:860px){
   .section-head,.approach-head{grid-template-columns:1fr;gap:20px}
   .section-head .lede,.approach-head .right{justify-self:start}
+  .services-grid{grid-template-columns:1fr}
   .catches-grid{grid-template-columns:1fr}
   .contact-card{grid-template-columns:1fr;align-items:start}
   .modalities .shell{flex-wrap:wrap;gap:0;padding-top:16px}
@@ -444,9 +476,10 @@ img,svg{display:block;max-width:100%}
   .responses .resp:not(.win){display:none}
   .float-card{display:none}
   .services-grid{grid-template-columns:1fr}
-  .services-grid .service:last-child{grid-column:auto}
+  .sla-grid{grid-template-columns:1fr}
   .service{padding:26px 22px}
   .service-top{margin-bottom:28px}
+  .sla-card{padding:22px 20px}
   .pilot-preview-grid{grid-template-columns:1fr}
   .domain-grid{grid-template-columns:1fr}
   .domain,.domain:nth-child(even){padding:28px 0 30px;border-left:0}

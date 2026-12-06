@@ -60,40 +60,40 @@
   /* ---------- 3. Interactive Ecosystem Hub-and-Spoke Explorer ---------- */
   const SITES = [
     {
-      name: 'ACES Business',
-      domain: 'business.acesintelligence.xyz',
-      summary: 'Operational websites, booking platforms, retail POS, payroll & wholesale B2B systems.',
-      outcomeLabel: 'Live Interactive Samples',
-      outcomeText: 'Explore storefront-to-dashboard demos built for real daily operations.',
-      href: 'https://business.acesintelligence.xyz',
-      cta: 'Visit ACES Business',
-    },
-    {
-      name: 'ACES Agents',
-      domain: 'agents.acesintelligence.xyz',
-      summary: 'Hire practical AI employees tailored to daily workflows with your choice of AI provider.',
-      outcomeLabel: 'Interactive Studio & 6 Agents',
-      outcomeText: 'Test booking, quotes, order resolution, stock reorders, shifts & campaigns live.',
-      href: 'https://agents.acesintelligence.xyz',
-      cta: 'Visit ACES Agents',
-    },
-    {
       name: 'ACES Careers',
       domain: 'careers.acesintelligence.xyz',
-      summary: 'Remote specialist openings across AI annotation, model evaluation, QA & engineering.',
-      outcomeLabel: 'Live Role Board & Talent Pool',
-      outcomeText: 'Apply in one click with transparent PHP & USD rates or join our specialist bench.',
+      summary: 'Remote specialist openings across AI data collection, annotation, evaluation, QA & domain verification.',
+      outcomeLabel: 'Core AI Talent & Bench',
+      outcomeText: 'Apply in one click with transparent PHP & USD rates or join our vetted specialist pods.',
       href: 'https://careers.acesintelligence.xyz',
       cta: 'Visit ACES Careers',
     },
     {
       name: 'ACES News',
       domain: 'news.acesintelligence.xyz',
-      summary: 'Official newsroom, founder’s notes, AI evaluation research, and partnership dispatches.',
-      outcomeLabel: 'Editorials, Research & RSS',
-      outcomeText: 'Read open methodology notes, founder letters, and ecosystem announcements.',
+      summary: 'Official newsroom, founder’s notes, open AI evaluation methodology research, and announcements.',
+      outcomeLabel: 'Open Research & Editorial',
+      outcomeText: 'Read VLM, speech, and adjudication technical notes, founder letters, and press updates.',
       href: 'https://news.acesintelligence.xyz',
       cta: 'Visit ACES News',
+    },
+    {
+      name: 'ACES Business',
+      domain: 'business.acesintelligence.xyz',
+      summary: 'Separate Business Software Studio: operational websites, booking platforms, retail POS, payroll & wholesale B2B.',
+      outcomeLabel: 'Business Software & Agents Studio',
+      outcomeText: 'Explore storefront-to-dashboard demos built separately from ACES enterprise AI data services.',
+      href: 'https://business.acesintelligence.xyz',
+      cta: 'Visit ACES Business',
+    },
+    {
+      name: 'ACES Agents',
+      domain: 'agents.acesintelligence.xyz',
+      summary: 'Separate AI Agents Studio: practical AI employees for SMB workflows with selectable AI/API providers.',
+      outcomeLabel: 'Business Software & Agents Studio',
+      outcomeText: 'Test 8 dedicated business agents live—operated separately from ACES enterprise model evaluation.',
+      href: 'https://agents.acesintelligence.xyz',
+      cta: 'Visit ACES Agents',
     },
   ];
 
@@ -194,6 +194,7 @@
   const filterSlider = document.getElementById('ecoFilterSlider');
   const filterBtns = document.querySelectorAll('.eco-filter-btn');
   const siteCards = document.querySelectorAll('#ecoGrid .site-card');
+  const ecoGroups = document.querySelectorAll('#ecoGrid .eco-group');
 
   function positionSlider(btn) {
     if (!filterSlider || !btn || !filterWrap) return;
@@ -229,6 +230,11 @@
             card.style.animationDelay = `${i * 55}ms`;
             card.classList.add('is-filtering-in');
           }
+        });
+
+        ecoGroups.forEach((group) => {
+          const groupCat = group.getAttribute('data-eco-group') || '';
+          group.classList.toggle('is-hidden', cat !== 'all' && groupCat !== cat);
         });
       });
     });
