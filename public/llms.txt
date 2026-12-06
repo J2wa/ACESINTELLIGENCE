@@ -1,0 +1,32 @@
+# ACES Intelligence
+
+> Human expertise, built into AI. Expert data annotation, AI model evaluation, and custom AI tools for business operations. Founded in the Philippines, serving AI labs and enterprises globally.
+
+## Core Practices
+- **Data Annotation**: Text, images, audio, video, and complex documents labeled with co-designed criteria (frame-accurate video action bounds, OCR, VLM grounding, multilingual speech and music tagging).
+- **AI Model Evaluation**: Pairwise comparisons, RLHF preference data, SFT rewrites, speech MOS/CMOS prosody reviews, clinical safety audits (PRC-licensed MDs, RNs, PTs), legal clause citation checks (Bar-admitted attorneys), and senior disagreement adjudication.
+- **AI Systems for Business**: Custom operational software and AI employees built around real team workflows (social media inquiry & CRM automation, booking systems, retail POS, payroll, wholesale B2B, and guardrailed AI agents).
+
+## Proof Before Scale
+- 50-sample evaluation and annotation pilots delivered within 3 business days with written rationales, rubric revision notes, and pipeline-ready JSONL.
+- NDA and confidential data handling available upon request (`admin@acesintelligence.xyz`).
+
+## Key Pages
+- [Homepage](https://acesintelligence.xyz/): Overview, sample financial-chart evaluation review, services, specialist bench, and pilot/workflow inquiry.
+- [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video, Music, Image/VLM, LLM/RLHF, Medical, and Legal workflows with JSONL deliverables.
+- [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, chart/OCR hallucination audits, bounding boxes, and GUI trajectory evaluation.
+- [Speech & Voice AI Evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation): Playable audio pairs, MOS naturalness, signed CMOS preference, and Tagalog/Taglish/multilingual code-switching QA.
+- [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory of all live ACES websites.
+
+## Connected ACES Ecosystem Websites
+- [ACES Business](https://business.acesintelligence.xyz/): Custom business software demos (Social Media & Lead Automation, Sports & Salon Booking, Retail POS, Payroll, Wholesale B2B).
+- [ACES Agents](https://agents.acesintelligence.xyz/): Interactive Studio and 8 dedicated business AI employees with selectable AI/API providers.
+- [ACES Careers](https://careers.acesintelligence.xyz/): Live open roles and domain specialist talent pool (remote, Philippines & global).
+- [ACES News](https://news.acesintelligence.xyz/): Official newsroom, founder's notes from Joshua Dela Cruz, open AI evaluation research notes, and RSS feed (`https://news.acesintelligence.xyz/feed.xml`).
+- [ACES Leads Interactive Demo](https://leads.acesintelligence.xyz/demo): Public interactive CRM & lead-pipeline sandbox.
+
+## Contact
+- Pilots & Partnerships: partners@acesintelligence.xyz
+- General Inquiries: hello@acesintelligence.xyz
+- Press & Editorial: press@acesintelligence.xyz
+- Careers: careers@acesintelligence.xyz
