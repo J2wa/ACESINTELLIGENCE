@@ -26,22 +26,25 @@
       }
     },
     video: {
-      task_id: 'pilot-video-019',
-      modality: 'video_action_boundaries',
+      task_id: 'pilot-ego-vla-s005',
+      workload: 'robotics_vla_bimanual_policy',
+      source_clip: 'ego-packing-glimpse.mp4 (00:26-00:38 of 20:00 episode)',
       fps: 30,
-      specialist_role: 'Robotics & Computer Vision Data Specialist',
-      qa_tier: '2-pass_frame_adjudicated',
+      specialist_role: 'Robotics & Egocentric VLA Specialist',
+      qa_tier: '2-pass_bimanual_adjudicated',
       turnaround_sla: '3_business_days',
-      human_catch: 'Tightened 3 AI draft boundaries and flagged grip occlusion at frames 157-165',
+      human_catch: 'Purged out-of-domain COCO false positives (knife 0.39, toothbrush 0.31), corrected swapped egocentric L/R hands, and verified bimanual skill primitives',
       deliverable: {
-        verified_actions: [
-          { label: 'pick_up', frame_range: [36, 95], ai_draft_range: [33, 99] },
-          { label: 'pour', frame_range: [126, 173], ai_draft_range: [121, 178] },
-          { label: 'place', frame_range: [204, 245], ai_draft_range: [201, 249] }
-        ],
-        visibility_flags: [
-          { type: 'grip_occluded', frame_range: [157, 165], note: 'Visible stream still supports pour label during occlusion.' }
-        ]
+        skill_primitive: 'bag_insert',
+        coordination_mode: 'bimanual_asymmetric_support',
+        time_range_sec: [28.0, 41.0],
+        left_hand: { active: true, verb: 'hold_open', object: 'blue_plastic_bag', contact_state: 'grasping', grasp_type: 'precision_pinch' },
+        right_hand: { active: true, verb: 'pick_and_insert', object: 'amber_spray_bottle', contact_state: 'grasping', grasp_type: 'power_wrap' },
+        source_location: 'white_metal_rack_shelf_2',
+        destination_location: 'blue_plastic_bag',
+        affordances: ['graspable_bottle_body', 'flexible_bag_opening'],
+        pre_condition: 'Three amber spray bottles stand upright on shelf 2; blue plastic bag held open in left hand.',
+        post_condition: 'Spray bottles inserted upright into blue plastic bag; shelf 2 left edge cleared.'
       }
     },
     music: {
@@ -158,7 +161,7 @@
 
   const SERVICE_MAP = {
     speech: 'Speech & Voice AI Evaluation',
-    video: 'VLM & Multimodal Data Annotation',
+    video: 'Egocentric Video & Robotics (VLA)',
     music: 'VLM & Multimodal Data Annotation',
     image: 'VLM & Multimodal Data Annotation',
     eval: 'RLHF / Preference & Reasoning Data',
@@ -168,7 +171,7 @@
 
   const WORKFLOW_LABELS = {
     speech: 'Speech & Voice AI Evaluation',
-    video: 'Video & Robotics Action Boundaries',
+    video: 'Egocentric Video, VLA & Robotics Data',
     music: 'Music & Generative Audio Structure',
     image: 'Image & VLM Bounding-Box QA',
     eval: 'LLM Rubric Evaluation & SFT Rewrites',
@@ -178,7 +181,7 @@
 
   const BRIEF_MAP = {
     speech: 'Interested in a 50-sample, 3-day Speech pilot (MOS/CMOS listening evaluation and timestamped prosody flags).',
-    video: 'Interested in a 50-sample, 3-day Video pilot (frame-accurate action boundaries and occlusion QA).',
+    video: 'Interested in a 50-clip, 3-day Egocentric Video / VLA pilot (bimanual skill primitives, grasp taxonomy, detector QA, and VLM JSONL deliverables).',
     music: 'Interested in a 50-sample, 3-day Music pilot (section boundaries, instrument tags, and mood/tempo QA).',
     image: 'Interested in a 50-sample, 3-day Image/VLM pilot (tight bounding boxes and edge-case escalation).',
     eval: 'Interested in a 50-sample, 3-day LLM Evaluation pilot (rubric scoring, pairwise ranking, and SFT rewrites).',
@@ -199,16 +202,15 @@
   // Hydrate any JSONL code blocks and copy/download controls (shared with service pages)
   document.querySelectorAll('[data-jsonl-key]').forEach((scope) => {
     const key = scope.dataset.jsonlKey;
-    const sample = JSONL_SAMPLES[key];
-    if (!sample) return;
+    if (!JSONL_SAMPLES[key]) return;
     const pre = scope.querySelector('[data-jsonl-code]');
-    if (pre) pre.textContent = JSON.stringify(sample, null, 2);
+    if (pre) pre.textContent = JSON.stringify(JSONL_SAMPLES[key], null, 2);
 
     const copyBtn = scope.querySelector('[data-copy-jsonl]');
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(JSON.stringify(sample));
+          await navigator.clipboard.writeText(JSON.stringify(JSONL_SAMPLES[key]));
           const prev = copyBtn.textContent;
           copyBtn.textContent = 'Copied';
           setTimeout(() => { copyBtn.textContent = prev; }, 1600);
@@ -221,11 +223,12 @@
     const downloadBtn = scope.querySelector('[data-download-jsonl]');
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
-        const blob = new Blob([`${JSON.stringify(sample)}\n`], { type: 'application/x-ndjson' });
+        const suffix = scope.dataset.jsonlSuffix ? `-${scope.dataset.jsonlSuffix}` : '';
+        const blob = new Blob([`${JSON.stringify(JSONL_SAMPLES[key])}\n`], { type: 'application/x-ndjson' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `aces-pilot-sample-${key}.jsonl`;
+        link.download = `aces-pilot-sample-${key}${suffix}.jsonl`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -282,7 +285,14 @@
     panels.forEach((panel) => {
       const selected = panel.dataset.pilotPanel === normalized;
       panel.hidden = !selected;
+      if (!selected) {
+        const vid = panel.querySelector('[data-ego-video]');
+        if (vid && !vid.paused) vid.pause();
+      }
     });
+    if (normalized === 'video') {
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
 
     const workflowInput = document.querySelector('#aces-form input[name="workflow"]');
     const sourcePageInput = document.querySelector('#aces-form input[name="sourcePage"]');
@@ -356,21 +366,446 @@
     });
   }
 
-  // Interactive Video layer filter
+  // Interactive Egocentric Video, VLA & 5-Workload Glimpse Workbench
   const videoPanel = document.querySelector('[data-pilot-panel="video"]');
   if (videoPanel) {
-    const filterBtns = videoPanel.querySelectorAll('[data-video-layer]');
-    const rows = videoPanel.querySelectorAll('[data-layer-row]');
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.videoLayer;
-        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        rows.forEach((row) => {
-          const match = target === 'all' || row.dataset.layerRow === target;
-          row.classList.toggle('is-dimmed', !match);
+    const EGO_CLIPS = {
+      packing: {
+        src: '/video/ego-packing-glimpse.mp4',
+        poster: '/video/ego-packing-poster.webp',
+        badge: '12s Glimpse · 00:26–00:38 (Packing)',
+        duration: 12,
+        qaVerifiedNote: '<strong>QA adjudication:</strong> Purged raw COCO false positives (<code>knife 0.39</code>, <code>toothbrush 0.31</code>) and fixed swapped egocentric L/R hand labels.',
+        qaDraftNote: '<strong>AI Draft failures exposed:</strong> Raw detector labeled spray-bottle nozzles as <code>knife 0.39</code>, sponges as <code>toothbrush 0.31</code>, and flipped the right arm to <code>L-HAND</code>.',
+        steps: [
+          {
+            start: 0, end: 2.5,
+            skill: 'bag_open_or_unfold', coord: 'bimanual_symmetric',
+            action: 'Unfold and stretch open the blue plastic bag handles in front of shelf 2 before loading bottles.',
+            lhVerb: 'unfold_and_open · blue_plastic_bag', lhMeta: 'grasping · precision_pinch',
+            rhVerb: 'unfold_and_open · blue_plastic_bag', rhMeta: 'grasping · finger_spread_open',
+            flow: 'in_hands → in_hands (bag open)',
+            affordances: 'flexible_bag_opening · separable_plastic_handles',
+            narration: '“...put the spray bottle here inside the plastic...”',
+            verifiedBoxes: [
+              { label: 'L-HAND: unfold_open', kind: 'lhand', b: [0.15, 0.63, 0.31, 0.96] },
+              { label: 'blue_plastic_bag', kind: 'vlm', b: [0.32, 0.52, 0.76, 0.94] },
+              { label: 'amber_spray_bottles', kind: 'vlm', b: [0.54, 0.25, 0.66, 0.54] },
+              { label: 'bottle 0.57', kind: 'cv', b: [0.81, 0.27, 0.93, 0.52] }
+            ],
+            draftBoxes: [
+              { label: 'R-HAND [SWAPPED]', kind: 'err', b: [0.15, 0.63, 0.31, 0.96] },
+              { label: 'kite 0.64 [FALSE POS]', kind: 'err', b: [0.30, 0.50, 0.78, 0.95] },
+              { label: 'refrigerator 0.61 [FALSE POS]', kind: 'err', b: [0.48, 0.04, 0.98, 0.94] }
+            ]
+          },
+          {
+            start: 2.5, end: 12.1,
+            skill: 'bag_insert', coord: 'bimanual_asymmetric_support',
+            action: 'Hold the flexible blue bag open with the left hand while picking and inserting amber spray bottles from shelf 2 with the right hand.',
+            lhVerb: 'hold_open · blue_plastic_bag', lhMeta: 'grasping · precision_pinch',
+            rhVerb: 'pick_and_insert · amber_spray_bottle', rhMeta: 'grasping · power_wrap',
+            flow: 'white_metal_rack_shelf_2 → blue_plastic_bag',
+            affordances: 'graspable_bottle_body · flexible_bag_opening',
+            narration: '“...and I’ll insert it with this on the trolley...”',
+            verifiedBoxes: [
+              { label: 'R-HAND: pick_and_insert', kind: 'rhand', b: [0.69, 0.53, 0.94, 0.80] },
+              { label: 'sink 0.53', kind: 'cv', b: [0.01, 0.13, 0.19, 0.22] },
+              { label: 'amber_spray_bottle', kind: 'vlm', b: [0.55, 0.35, 0.72, 0.68] },
+              { label: 'blue_plastic_bag', kind: 'vlm', b: [0.35, 0.52, 0.72, 0.96] }
+            ],
+            draftBoxes: [
+              { label: 'L-HAND [SWAPPED]', kind: 'err', b: [0.69, 0.53, 0.94, 0.80] },
+              { label: 'knife 0.39 [FALSE POS]', kind: 'err', b: [0.65, 0.25, 0.72, 0.48] },
+              { label: 'toothbrush 0.31 [FALSE POS]', kind: 'err', b: [0.82, 0.41, 0.91, 0.53] }
+            ]
+          }
+        ],
+        tracks: {
+          left: [
+            { label: 'Unfold blue bag', s: 0, w: 20.8, cls: '' },
+            { label: 'Hold blue bag open (support)', s: 20.8, w: 79.2, cls: '' }
+          ],
+          right: [
+            { label: 'Stretch rim', s: 0, w: 20.8, cls: 'is-right' },
+            { label: 'Pick & insert amber spray bottles (×3)', s: 20.8, w: 79.2, cls: 'is-right' }
+          ],
+          audio: [
+            { label: '“...spray bottle inside the plastic...”', s: 0, w: 46, cls: 'is-audio' },
+            { label: 'Bag rustling', s: 46, w: 22, cls: 'is-idle' },
+            { label: '“...insert it on the trolley...”', s: 68, w: 32, cls: 'is-audio' }
+          ]
+        }
+      },
+      disassembly: {
+        src: '/video/ego-disassembly-glimpse.mp4',
+        poster: '/video/ego-disassembly-poster.webp',
+        badge: '12s Glimpse · 02:56–03:08 (Tool Disassembly)',
+        duration: 12,
+        qaVerifiedNote: '<strong>QA adjudication:</strong> Purged false <code>refrigerator 0.78</code> (metal rack) &amp; <code>scissors 0.65</code> (screwdriver) boxes; verified left-hand nut counter-torque.',
+        qaDraftNote: '<strong>AI Draft failures exposed:</strong> Raw COCO detector misclassified the white metal rack as <code>refrigerator 0.78</code>, the screwdriver as <code>scissors</code>, and flipped bare watch-hand to <code>R-HAND</code>.',
+        steps: [
+          {
+            start: 0, end: 9.0,
+            skill: 'unscrew_fastener', coord: 'bimanual_tool_counter_torque',
+            action: 'Drive Phillips screwdriver counterclockwise with the gloved right hand while the bare left hand stabilizes the inner hex nut behind shelf 1.',
+            lhVerb: 'stabilize_nut · hex_nut', lhMeta: 'grasping · precision_pinch',
+            rhVerb: 'unscrew_bolt · phillips_screwdriver', rhMeta: 'grasping · screwdriver_twist',
+            flow: 'rack_shelf_1_front_right_corner → in_hands',
+            affordances: 'phillips_screw_head · hex_nut_counter_torque · threaded_fastener',
+            narration: '“Same routine for this side...”',
+            verifiedBoxes: [
+              { label: 'L-HAND: stabilize_nut', kind: 'lhand', b: [0.50, 0.28, 0.63, 0.49] },
+              { label: 'phillips_screwdriver', kind: 'vlm', b: [0.55, 0.22, 0.86, 0.38] },
+              { label: 'hex_bolt', kind: 'vlm', b: [0.53, 0.25, 0.59, 0.32] },
+              { label: 'rack_shelf_1_panel', kind: 'vlm', b: [0.02, 0.14, 0.62, 0.38] }
+            ],
+            draftBoxes: [
+              { label: 'R-HAND [SWAPPED]', kind: 'err', b: [0.50, 0.28, 0.63, 0.49] },
+              { label: 'refrigerator 0.78 [FALSE POS]', kind: 'err', b: [0.02, 0.08, 0.94, 0.92] },
+              { label: 'scissors 0.62 [FALSE POS]', kind: 'err', b: [0.57, 0.21, 0.85, 0.37] }
+            ]
+          },
+          {
+            start: 9.0, end: 11.0,
+            skill: 'pick_and_place', coord: 'unimanual_left',
+            action: 'Stage the freshly detached hex bolt and nut from the top corner onto the shelf 2 hardware pile.',
+            lhVerb: 'place_fastener · hex_bolt', lhMeta: 'grasping · precision_pinch',
+            rhVerb: 'hold_screwdriver · phillips_screwdriver', rhMeta: 'resting · power_wrap',
+            flow: 'rack_shelf_1_front_right_corner → rack_shelf_2_surface',
+            affordances: 'flat_staging_surface · hardware_grouping',
+            narration: '“...dismantling this screw to get the metal...”',
+            verifiedBoxes: [
+              { label: 'rack_shelf_2_panel', kind: 'vlm', b: [0.26, 0.52, 0.94, 0.96] },
+              { label: 'metal_wrench', kind: 'vlm', b: [0.55, 0.62, 0.68, 0.78] },
+              { label: 'hex_bolt', kind: 'vlm', b: [0.35, 0.60, 0.44, 0.70] }
+            ],
+            draftBoxes: [
+              { label: 'refrigerator 0.68 [FALSE POS]', kind: 'err', b: [0.16, 0.08, 0.96, 0.96] },
+              { label: 'knife 0.26 [FALSE POS]', kind: 'err', b: [0.54, 0.61, 0.69, 0.79] }
+            ]
+          },
+          {
+            start: 11.0, end: 12.1,
+            skill: 'inspect_or_read', coord: 'bimanual_asymmetric_support',
+            action: 'Tactilely locate the next inner hex nut with left fingers while realigning the Phillips screwdriver tip.',
+            lhVerb: 'locate_nut · hex_nut', lhMeta: 'touching · precision_pinch',
+            rhVerb: 'realign_screwdriver · phillips_screwdriver', rhMeta: 'grasping · power_wrap',
+            flow: 'rack_shelf_1_front_right_corner → rack_shelf_1_front_right_corner',
+            affordances: 'tactile_nut_localization · phillips_screw_head',
+            narration: '“...securing all of the remaining...”',
+            verifiedBoxes: [
+              { label: 'L-HAND: locate_nut', kind: 'lhand', b: [0.48, 0.31, 0.59, 0.53] },
+              { label: 'R-HAND: realign_tool', kind: 'rhand', b: [0.59, 0.31, 0.76, 0.56] },
+              { label: 'phillips_screwdriver', kind: 'vlm', b: [0.64, 0.45, 0.82, 0.68] }
+            ],
+            draftBoxes: [
+              { label: 'R-HAND [SWAPPED]', kind: 'err', b: [0.48, 0.31, 0.59, 0.53] },
+              { label: 'scissors 0.58 [FALSE POS]', kind: 'err', b: [0.62, 0.42, 0.83, 0.69] }
+            ]
+          }
+        ],
+        tracks: {
+          left: [
+            { label: 'Stabilize inner hex nut', s: 0, w: 75, cls: '' },
+            { label: 'Stage bolt', s: 75, w: 16.7, cls: '' },
+            { label: 'Locate', s: 91.7, w: 8.3, cls: '' }
+          ],
+          right: [
+            { label: 'Twist Phillips screwdriver (counterclockwise)', s: 0, w: 75, cls: 'is-right' },
+            { label: 'Hold tool', s: 75, w: 16.7, cls: 'is-idle' },
+            { label: 'Align', s: 91.7, w: 8.3, cls: 'is-right' }
+          ],
+          audio: [
+            { label: '“Same routine for this side.”', s: 0, w: 42, cls: 'is-audio' },
+            { label: 'Metal screw turns', s: 42, w: 28, cls: 'is-idle' },
+            { label: '“Dismantling this screw...”', s: 70, w: 30, cls: 'is-audio' }
+          ]
+        }
+      }
+    };
+
+    const EGO_WORKLOADS = {
+      vla: {
+        title: 'Pipeline-Ready JSONL Record · Robotics & VLA Policy',
+        desc: '<strong>Robotics &amp; VLA Policies:</strong> Frame-grounded bimanual manipulation primitives, left/right hand verbs, grasp taxonomy, counter-torque coordination, affordances, and pre/post conditions formatted for LeRobot, RLDS, or custom policy training.',
+        brief: 'Interested in a 50-clip, 3-day Egocentric Robotics / VLA pilot (bimanual skill primitives, grasp taxonomy, affordances, and pre/post conditions).',
+        sample: JSONL_SAMPLES.video
+      },
+      vlm: {
+        title: 'Pipeline-Ready JSONL Record · VLM State-Change & Next-Action VQA',
+        desc: '<strong>VLM Grounding &amp; VQA:</strong> Multi-frame pre→post state-change reasoning, dense egocentric captions, and autoregressive next-action prediction in ShareGPT / Qwen-VL / LLaVA / Gemini multimodal conversation format (1,419 pairs across 40 min).',
+        brief: 'Interested in a 50-clip, 3-day Egocentric VLM pilot (dense captions, pre->post state-change VQA, and next-action prediction JSONL).',
+        sample: {
+          id: 'vlm_0391',
+          task_type: 'state_change_reasoning',
+          source_episode: 'e067ca8c (4-tier rack disassembly)',
+          timestamp_range_sec: [710.0, 739.0],
+          images: ['frames/frame_0356.jpg', 'frames/frame_0370.jpg'],
+          conversations: [
+            { role: 'user', content: '<image>\n<image>\nCompare the workspace state before (11:50) and after (12:19). What were the pre-condition, executed action, and resulting post-condition?' },
+            { role: 'assistant', content: 'Pre-condition: All 4 corners and 8 gusset brackets of rack_shelf_1_panel are unbolted atop the slotted metal posts. Executed Action: Lift detached shelf panel clear of posts, unhook red_paws_eco_bag from doorknob, and slide panel inside (detach_panel -> bag_insert). Post-condition: Top tier of rack frame is open; shelf 1 panel is packed in red_paws_eco_bag on floor_left.' }
+          ]
+        }
+      },
+      qa: {
+        title: 'Pipeline-Ready JSONL Record · CV Detector Hallucination & Handedness QA',
+        desc: '<strong>CV Detector QA:</strong> Human adjudication over auto-labeling pipelines—quarantining out-of-domain COCO false positives (e.g., <code>knife 0.39</code>, <code>toothbrush 0.31</code>, <code>refrigerator 0.78</code>) and correcting egocentric L/R hand inversions.',
+        brief: 'Interested in a 50-clip, 3-day Egocentric CV Detector QA pilot (hallucination purge, hand-object contact verification, and L/R handedness adjudication).',
+        sample: {
+          task_id: 'pilot-ego-qa-034',
+          workload: 'cv_detector_hallucination_qa',
+          frame_timestamp_sec: 34.0,
+          qa_summary: { raw_coco_boxes: 714, verified_boxes: 139, false_positives_purged: 575 },
+          frame_audit: [
+            { raw_label: 'knife', raw_score: 0.39, decision: 'purged_false_positive', actual_object: 'amber_spray_bottle_nozzle' },
+            { raw_label: 'toothbrush', raw_score: 0.31, decision: 'purged_false_positive', actual_object: 'yellow_sponge_pack' },
+            { raw_label: 'sink', raw_score: 0.53, decision: 'verified', bbox_norm: [0.0125, 0.1347, 0.1898, 0.1986] },
+            { raw_hand_side: 'left', decision: 'corrected_egocentric_side', verified_hand_side: 'right', bbox_norm: [0.7311, 0.5461, 0.9443, 0.7885] }
+          ]
+        }
+      },
+      audio: {
+        title: 'Pipeline-Ready JSONL Record · Egocentric Speech + Acoustic Event Sync',
+        desc: '<strong>Ego Speech + Acoustics:</strong> Domain- &amp; accent-normalized English narration (fixing ASR errors like <code>"rock" → "rack"</code>, <code>"wedge" → "wrench"</code>, <code>"echo bag" → "eco bag"</code>) synchronized to manipulation sounds (metal clinks, plastic rustling, drops).',
+        brief: 'Interested in a 50-clip, 3-day Egocentric Audio-Visual pilot (domain-normalized ASR narration synced to manipulation acoustic events).',
+        sample: {
+          task_id: 'pilot-ego-av-001',
+          workload: 'ego_audio_visual_alignment',
+          time_range_sec: [0.2, 8.4],
+          asr_raw_whisper: 'Okay, for our next task, we\'ll dismantle this rock using this glue on this wedge.',
+          human_normalized_transcript: 'Okay, for our next task, we\'ll dismantle this rack using this screwdriver and this wrench.',
+          asr_corrections: [
+            { raw: 'rock', verified: 'rack' },
+            { raw: 'glue', verified: 'screwdriver' },
+            { raw: 'wedge', verified: 'wrench' }
+          ],
+          acoustic_events: [
+            { start_sec: 8, end_sec: 10, event_type: 'object_impact_or_clink', max_db: -21.4 },
+            { start_sec: 10, end_sec: 14, event_type: 'plastic_rustling_or_bag_handling', max_db: -24.1 }
+          ]
+        }
+      },
+      planning: {
+        title: 'Pipeline-Ready JSONL Record · Long-Horizon Task & Object State Graph',
+        desc: '<strong>Long-Horizon SOPs &amp; World Models:</strong> Hierarchical 20-minute workflow decomposition (19–20 tasks/episode) paired with persistent object trajectories (e.g., <code>fog_machine: shelf_4 → red_eco_bag → folding_rolling_crate</code>).',
+        brief: 'Interested in a 50-episode, 3-day Long-Horizon Egocentric SOP / World-Model pilot (hierarchical task graphs and persistent object state tracking).',
+        sample: {
+          task_id: 'pilot-ego-world-009',
+          workload: 'long_horizon_object_state_graph',
+          episode_duration_sec: 1199.95,
+          object_name: 'fog_machine',
+          interaction_count: 9,
+          active_span: ['06:06', '14:52'],
+          initial_location: 'white_metal_rack_shelf_4',
+          final_location: 'folding_rolling_crate',
+          state_transitions: [
+            { ts: '06:06', skill: 'pick_and_place', from: 'white_metal_rack_shelf_4', to: 'floor_center', note: 'Tested fit against S30 & Lotus boxes (too tight)' },
+            { ts: '06:58', skill: 'bag_insert', from: 'floor_center', to: 'red_eco_bag', note: 'Temporarily packed with wired remote & cables' },
+            { ts: '14:35', skill: 'pick_and_place', from: 'red_eco_bag', to: 'folding_rolling_crate', note: 'Seated flat inside locked rolling crate for transport' }
+          ]
+        }
+      }
+    };
+
+    const videoEl = videoPanel.querySelector('[data-ego-video]');
+    const svgEl = videoPanel.querySelector('[data-ego-svg]');
+    const badgeEl = videoPanel.querySelector('[data-ego-badge]');
+    const clockEl = videoPanel.querySelector('[data-ego-clock]');
+    const skillEl = videoPanel.querySelector('[data-ego-skill]');
+    const coordEl = videoPanel.querySelector('[data-ego-coord]');
+    const muteBtn = videoPanel.querySelector('[data-ego-mute]');
+    const qaPillEl = videoPanel.querySelector('[data-ego-qa-pill]');
+    const actionEl = videoPanel.querySelector('[data-ego-action]');
+    const lhVerbEl = videoPanel.querySelector('[data-ego-lh-verb]');
+    const lhMetaEl = videoPanel.querySelector('[data-ego-lh-meta]');
+    const rhVerbEl = videoPanel.querySelector('[data-ego-rh-verb]');
+    const rhMetaEl = videoPanel.querySelector('[data-ego-rh-meta]');
+    const flowEl = videoPanel.querySelector('[data-ego-flow]');
+    const affEl = videoPanel.querySelector('[data-ego-affordances]');
+    const narrEl = videoPanel.querySelector('[data-ego-narration]');
+    const qaNoteEl = videoPanel.querySelector('[data-ego-qa-note]');
+    const playheadEl = videoPanel.querySelector('[data-ego-playhead]');
+    const tracksScope = videoPanel.querySelector('[data-ego-tracks]');
+    const workloadDescEl = videoPanel.querySelector('[data-ego-workload-desc]');
+    const jsonlTitleEl = videoPanel.querySelector('[data-ego-jsonl-title]');
+    const jsonlCodeEl = videoPanel.querySelector('[data-jsonl-code]');
+
+    let currentClipKey = 'packing';
+    let currentOverlay = 'verified';
+
+    const BOX_STYLES = {
+      lhand: { stroke: '#38bdf8', fill: 'rgba(10,20,48,0.82)', text: '#7dd3fc', dash: '' },
+      rhand: { stroke: '#fb923c', fill: 'rgba(10,20,48,0.82)', text: '#fdba74', dash: '' },
+      cv: { stroke: '#34d399', fill: 'rgba(6,38,28,0.82)', text: '#6ee7b7', dash: '' },
+      vlm: { stroke: '#fbbf24', fill: 'rgba(20,24,38,0.82)', text: '#fde68a', dash: '' },
+      err: { stroke: '#ef4444', fill: 'rgba(127,29,29,0.88)', text: '#fecaca', dash: '10 6' }
+    };
+
+    function fmtClock(sec) {
+      const s = Math.max(0, Math.min(12, Math.floor(sec)));
+      return `00:${String(s).padStart(2, '0')} / 00:12`;
+    }
+
+    function renderSvgBoxes(step) {
+      if (!svgEl) return;
+      if (currentOverlay === 'clean') {
+        svgEl.innerHTML = '';
+        return;
+      }
+      const list = currentOverlay === 'ai_draft' ? step.draftBoxes : step.verifiedBoxes;
+      svgEl.innerHTML = (list || []).map((item) => {
+        const st = BOX_STYLES[item.kind] || BOX_STYLES.vlm;
+        const [x1, y1, x2, y2] = item.b;
+        const px = Math.round(x1 * 1280);
+        const py = Math.round(y1 * 720);
+        const pw = Math.max(24, Math.round((x2 - x1) * 1280));
+        const ph = Math.max(24, Math.round((y2 - y1) * 720));
+        const tw = Math.min(440, item.label.length * 10.5 + 22);
+        const ty = py > 42 ? py - 30 : py + 6;
+        return `<g>
+          <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="6" fill="none" stroke="${st.stroke}" stroke-width="3.5" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>
+          <rect x="${px}" y="${ty}" width="${tw}" height="28" rx="5" fill="${st.fill}"/>
+          <text x="${px + 10}" y="${ty + 19}" fill="${st.text}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700">${item.label}</text>
+        </g>`;
+      }).join('');
+    }
+
+    function renderTracks(clip) {
+      ['left', 'right', 'audio'].forEach((trackName) => {
+        const container = videoPanel.querySelector(`[data-ego-track="${trackName}"]`);
+        if (!container) return;
+        container.innerHTML = (clip.tracks[trackName] || []).map((seg) => {
+          const seekSec = ((seg.s / 100) * clip.duration).toFixed(2);
+          return `<button type="button" class="seg ${seg.cls}" style="--s:${seg.s}%;--w:${seg.w}%" data-ego-seek="${seekSec}" title="Jump to ${fmtClock(Number(seekSec))}">${seg.label}</button>`;
+        }).join('');
+      });
+      videoPanel.querySelectorAll('[data-ego-seek]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!videoEl) return;
+          videoEl.currentTime = Number(btn.dataset.egoSeek);
+          syncAtTime(videoEl.currentTime);
         });
       });
+    }
+
+    function syncAtTime(t) {
+      const clip = EGO_CLIPS[currentClipKey];
+      if (!clip) return;
+      const step = clip.steps.find((s) => t >= s.start && t < s.end) || clip.steps[clip.steps.length - 1];
+      if (clockEl) clockEl.textContent = fmtClock(t);
+      if (skillEl) skillEl.textContent = step.skill;
+      if (coordEl) coordEl.textContent = step.coord;
+      if (actionEl) actionEl.textContent = step.action;
+      if (lhVerbEl) lhVerbEl.textContent = step.lhVerb;
+      if (lhMetaEl) lhMetaEl.textContent = step.lhMeta;
+      if (rhVerbEl) rhVerbEl.textContent = step.rhVerb;
+      if (rhMetaEl) rhMetaEl.textContent = step.rhMeta;
+      if (flowEl) flowEl.textContent = step.flow;
+      if (affEl) affEl.textContent = step.affordances;
+      if (narrEl) narrEl.textContent = step.narration;
+
+      const isDraft = currentOverlay === 'ai_draft';
+      if (qaPillEl) {
+        qaPillEl.textContent = isDraft ? 'AI Draft Errors' : 'QA Verified';
+        qaPillEl.className = `pill ${isDraft ? 'fix' : 'ok'}`;
+      }
+      if (qaNoteEl) {
+        qaNoteEl.classList.toggle('is-warn', isDraft);
+        qaNoteEl.innerHTML = isDraft ? clip.qaDraftNote : clip.qaVerifiedNote;
+      }
+
+      if (playheadEl && tracksScope) {
+        const firstTrack = tracksScope.querySelector('.tl-track');
+        if (firstTrack) {
+          const ratio = Math.max(0, Math.min(1, t / clip.duration));
+          const leftPx = firstTrack.offsetLeft + ratio * firstTrack.offsetWidth;
+          playheadEl.style.left = `${leftPx}px`;
+        }
+      }
+      renderSvgBoxes(step);
+    }
+
+    function loadClip(clipKey) {
+      if (!EGO_CLIPS[clipKey]) return;
+      currentClipKey = clipKey;
+      const clip = EGO_CLIPS[clipKey];
+      videoPanel.querySelectorAll('[data-ego-clip]').forEach((btn) => {
+        const active = btn.dataset.egoClip === clipKey;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (badgeEl) badgeEl.textContent = clip.badge;
+      if (videoEl) {
+        const wasPlaying = !videoEl.paused;
+        videoEl.pause();
+        videoEl.poster = clip.poster;
+        videoEl.src = clip.src;
+        videoEl.load();
+        if (wasPlaying) videoEl.play().catch(() => {});
+      }
+      renderTracks(clip);
+      syncAtTime(0);
+    }
+
+    function selectWorkload(wKey) {
+      const wl = EGO_WORKLOADS[wKey];
+      if (!wl) return;
+      videoPanel.querySelectorAll('[data-ego-workload]').forEach((btn) => {
+        const active = btn.dataset.egoWorkload === wKey;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (workloadDescEl) workloadDescEl.innerHTML = wl.desc;
+      if (jsonlTitleEl) jsonlTitleEl.textContent = wl.title;
+      JSONL_SAMPLES.video = wl.sample;
+      videoPanel.dataset.jsonlSuffix = wKey;
+      BRIEF_MAP.video = wl.brief;
+      if (jsonlCodeEl) jsonlCodeEl.textContent = JSON.stringify(wl.sample, null, 2);
+    }
+
+    videoPanel.querySelectorAll('[data-ego-clip]').forEach((btn) => {
+      btn.addEventListener('click', () => loadClip(btn.dataset.egoClip));
     });
+
+    videoPanel.querySelectorAll('[data-ego-overlay]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentOverlay = btn.dataset.egoOverlay;
+        videoPanel.querySelectorAll('[data-ego-overlay]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        syncAtTime(videoEl ? videoEl.currentTime : 0);
+      });
+    });
+
+    if (muteBtn && videoEl) {
+      const syncMuteLabel = () => {
+        muteBtn.textContent = videoEl.muted ? 'Unmute narration' : 'Mute narration';
+        muteBtn.setAttribute('aria-pressed', String(videoEl.muted));
+      };
+      muteBtn.addEventListener('click', () => {
+        videoEl.muted = !videoEl.muted;
+        syncMuteLabel();
+      });
+      videoEl.addEventListener('volumechange', syncMuteLabel);
+      videoEl.addEventListener('timeupdate', () => syncAtTime(videoEl.currentTime));
+      videoEl.addEventListener('seeked', () => syncAtTime(videoEl.currentTime));
+    }
+
+    videoPanel.querySelectorAll('[data-ego-workload]').forEach((btn) => {
+      btn.addEventListener('click', () => selectWorkload(btn.dataset.egoWorkload));
+    });
+
+    const openJsonlBtn = videoPanel.querySelector('[data-ego-open-jsonl]');
+    if (openJsonlBtn) {
+      openJsonlBtn.addEventListener('click', () => setPanelView(videoPanel, 'jsonl'));
+    }
+
+    loadClip('packing');
+    selectWorkload('vla');
+    window.addEventListener('resize', () => syncAtTime(videoEl ? videoEl.currentTime : 0));
   }
 
   // Interactive source-citation highlight for Medical & Legal
