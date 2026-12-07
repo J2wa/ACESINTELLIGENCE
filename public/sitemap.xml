@@ -4,6 +4,10 @@
   <url><loc>https://acesintelligence.xyz/pilots</loc><priority>0.9</priority></url>
   <url><loc>https://acesintelligence.xyz/services/vlm-evaluation</loc><priority>0.9</priority></url>
   <url><loc>https://acesintelligence.xyz/services/speech-ai-evaluation</loc><priority>0.9</priority></url>
+  <url><loc>https://acesintelligence.xyz/services/egocentric-video-vla</loc><priority>0.9</priority></url>
+  <url><loc>https://acesintelligence.xyz/services/multilingual-sea-data</loc><priority>0.9</priority></url>
+  <url><loc>https://acesintelligence.xyz/services/medical-ai-evaluation</loc><priority>0.9</priority></url>
+  <url><loc>https://acesintelligence.xyz/services/legal-ai-evaluation</loc><priority>0.9</priority></url>
   <url><loc>https://acesintelligence.xyz/ecosystem</loc><priority>0.8</priority></url>
   <url><loc>https://acesintelligence.xyz/inquiry</loc><priority>0.8</priority></url>
 </urlset>

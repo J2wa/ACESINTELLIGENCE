@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Egocentric Video &amp; Robotics (VLA) Data Annotation — ACES Intelligence</title>
+  <meta name="description" content="Frame-accurate 30 fps egocentric video annotation for robotics and Vision-Language-Action (VLA) models: atomic grasp/release bounds, bimanual tracking, occlusion spans, and JSONL delivery in 3 business days.">
+  <meta name="theme-color" content="#1548ed">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://acesintelligence.xyz/services/egocentric-video-vla">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACES Intelligence">
+  <meta property="og:url" content="https://acesintelligence.xyz/services/egocentric-video-vla">
+  <meta property="og:title" content="Egocentric Video &amp; Robotics (VLA) Data Annotation — ACES Intelligence">
+  <meta property="og:description" content="Frame-accurate 30 fps egocentric video annotation for robotics and Vision-Language-Action (VLA) models: atomic grasp/release bounds, bimanual tracking, occlusion spans, and JSONL delivery in 3 business days.">
+  <meta property="og:image" content="https://acesintelligence.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Egocentric Video &amp; Robotics (VLA) Data Annotation — ACES Intelligence">
+  <meta name="twitter:description" content="Frame-accurate 30 fps egocentric video annotation for robotics and Vision-Language-Action (VLA) models: atomic grasp/release bounds, bimanual tracking, occlusion spans, and JSONL delivery in 3 business days.">
+  <meta name="twitter:image" content="https://acesintelligence.xyz/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Egocentric Video & Robotics (VLA) Annotation", "serviceType": "Egocentric Video Annotation, Vision-Language-Action (VLA) Robotics Data, Frame-Accurate Hand-Object Tracking, and Occlusion QA", "url": "https://acesintelligence.xyz/services/egocentric-video-vla", "description": "Frame-accurate 30 fps egocentric video annotation for robotics and Vision-Language-Action (VLA) models: atomic grasp/release bounds, bimanual tracking, occlusion spans, and JSONL delivery in 3 business days.", "provider": {"@type": "Organization", "name": "ACES Intelligence", "alternateName": "ACES Intelligence — Human expertise, built into AI.", "url": "https://acesintelligence.xyz", "sameAs": ["https://www.linkedin.com/company/aces-intelligence"]}, "areaServed": "Worldwide"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What frame precision does ACES support for egocentric video?", "acceptedAnswer": {"@type": "Answer", "text": "Reviewers annotate down to single-frame 30 fps (or 60 fps) timestamps, distinguishing reach onset, physical contact, and release."}}, {"@type": "Question", "name": "How do you handle occluded hands or tools?", "acceptedAnswer": {"@type": "Answer", "text": "We never force speculative guesses behind occluded wrists or bins; occluded windows are explicitly tagged with exact start/end timestamps."}}, {"@type": "Question", "name": "Can one video batch feed multiple robotics workloads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—our schema supports atomic VLA spans, dense VLM state captions, QA failure flags, audio-visual contact cues, and hierarchical planning graphs in one pass."}}]}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/chrome.css">
+  <link rel="stylesheet" href="/pilots.css">
+  <link rel="stylesheet" href="/ecosystem-frame.css">
+  <script src="/aces-logo.js" defer></script>
+  <script src="/chrome.js" defer></script>
+  <script src="/forms.js" defer></script>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <style>
+    .svc-proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+    .svc-proof-box{padding:18px 20px;border-radius:16px;font-size:14.5px;line-height:1.6}
+    .svc-proof-box small{display:block;margin-bottom:8px;font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .svc-proof-box.miss{background:#fff6f7;border:1px solid #f6cfd5;color:#5a1e28}
+    .svc-proof-box.miss small{color:#a82438}
+    .svc-proof-box.fix{background:#f3f7ff;border:1px solid #c9dbff;color:var(--ink-2)}
+    .svc-proof-box.fix small{color:var(--blue)}
+    .svc-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+    .svc-video-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .svc-video-card video{width:100%;display:block;aspect-ratio:16/9;background:#0a1430;object-fit:cover}
+    .svc-video-meta{padding:14px 16px;font-size:13.5px;color:var(--muted)}
+    .svc-video-meta strong{display:block;color:var(--navy);margin-bottom:4px}
+    @media(max-width:760px){.svc-proof-grid,.svc-video-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#svc-proof">Skip to sample audit</a>
+
+  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="/#services">Services</a><a href="/#engagement-models">SLAs</a><a href="/pilots">Pilot Samples</a><a href="/#professionals">Domain Experts</a><a href="https://careers.acesintelligence.xyz">Careers</a><a href="https://news.acesintelligence.xyz">News</a><a class="aces-cta-pilot" href="#svc-pilot">Request a Pilot</a></nav></div></header>
+
+  <main class="pilots-main" id="top" tabindex="-1">
+    <section class="pilots-hero" aria-labelledby="svc-title">
+      <div class="shell">
+        <div class="pilots-hero-top">
+          <span class="eyebrow">ACES Intelligence — Human expertise, built into AI.</span>
+          <a class="pilots-hero-back" href="/pilots">Browse all 7 pilot samples</a>
+        </div>
+        <div class="pilots-hero-grid">
+          <div>
+            <h1 id="svc-title">Egocentric Video &amp; <em>Robotics (VLA) Data.</em></h1>
+            <div class="svc-hero-actions">
+              <a class="wb-cta" href="#svc-pilot">Request a 50-clip VLA pilot</a>
+              <a class="svc-btn-ghost" href="/pilots#video">Open interactive overlay workbench</a>
+            </div>
+          </div>
+          <p class="pilots-hero-copy">Precision <strong>30 fps egocentric video annotation</strong> for embodied AI, manipulation robotics, and Vision-Language-Action (VLA) teams. Reviewers tighten onset/contact/release timestamps, flag hand–object occlusions, and deliver <strong>multi-workload JSONL within 3 business days</strong>.</p>
+        </div>
+        <div class="pilots-stats" aria-label="Pilot overview">
+          <div class="pstat"><strong>30 fps precision</strong><span>Atomic onset, contact &amp; release</span></div>
+          <div class="pstat"><strong>5 VLA workloads</strong><span>VLA · VLM · QA · Audio · Planning</span></div>
+          <div class="pstat"><strong>Occlusion flags</strong><span>Zero speculative object guessing</span></div>
+          <div class="pstat"><strong>3 business days</strong><span>50-clip calibrated pilot</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" id="svc-proof" aria-labelledby="svc-proof-title">
+      <article class="workbench">
+        <div class="wb-spec">
+          <div class="wb-spec-items">
+            <span class="wb-spec-item"><b>Specialist</b><span>Robotics &amp; Computer Vision Data Specialists · Senior Video QA Adjudicators</span></span>
+            <span class="wb-spec-item"><b>QA layer</b><span>Frame-level onset/release audit + occlusion span verification</span></span>
+          </div>
+          <span class="wb-sla">50 samples · 3 business days</span>
+        </div>
+        <div class="wb-header">
+          <div>
+            <h2 id="svc-proof-title">Playable Egocentric Video Glimpses &amp; Boundary QA</h2>
+            <p>Inspect two real egocentric manipulation clips and see how ACES tightens automated AI draft action boundaries before they corrupt VLA policy training.</p>
+          </div>
+        </div>
+        <div class="wb-stage">
+          <div class="svc-video-grid">
+            <div class="svc-video-card">
+              <video controls preload="metadata" playsinline poster="/video/ego-packing-poster.webp">
+                <source src="/video/ego-packing-glimpse.mp4" type="video/mp4">
+              </video>
+              <div class="svc-video-meta"><strong>Clip A · Tabletop Packing (12s · 30 fps)</strong>Tightened flap grasp &amp; fold boundaries across left/right hand handoffs.</div>
+            </div>
+            <div class="svc-video-card">
+              <video controls preload="metadata" playsinline poster="/video/ego-disassembly-poster.webp">
+                <source src="/video/ego-disassembly-glimpse.mp4" type="video/mp4">
+              </video>
+              <div class="svc-video-meta"><strong>Clip B · Hardware Disassembly (12s · 30 fps)</strong>Bimanual fastener extraction with wrist occlusion quarantine spans.</div>
+            </div>
+          </div>
+          <div class="svc-proof-grid">
+            <div class="svc-proof-box miss">
+              <small>Automated AI draft (Drifted)</small>
+              Labeled <code>grasp cardboard_box_flap</code> as <code>1.10s–3.40s</code>, sweeping in 0.43s of idle pre-reach hover and 0.43s of post-fold dwell—and hallucinated fastener rotation through a 0.53s wrist occlusion.
+            </div>
+            <div class="svc-proof-box fix">
+              <small>ACES Reviewer Verified</small>
+              Tightened action span to <code>1.53s–2.97s</code> (contact at <code>1.70s</code>) and isolated the wrist occlusion as <code>occlusion_span_sec: [5.60, 6.13]</code> so policy training never learns noisy frames.
+            </div>
+          </div>
+        </div>
+        <div class="wb-stage" style="margin:20px">
+          <div class="wb-stage-head">
+            <span>aces-pilot-egocentric-vla.jsonl</span>
+            <a class="chip-btn" href="https://github.com/J2wa/aces-eval-rubrics" target="_blank" rel="noopener">Open-Source Rubric on GitHub ↗</a>
+          </div>
+          <pre class="jsonl-pre"><code>{&quot;task_id&quot;:&quot;aces-ego-001&quot;,&quot;fps&quot;:30,&quot;clip&quot;:&quot;ego-packing-glimpse.mp4&quot;,&quot;hand&quot;:&quot;right&quot;,&quot;verb&quot;:&quot;grasp&quot;,&quot;noun&quot;:&quot;cardboard_box_flap&quot;,&quot;ai_draft_span_sec&quot;:[1.10,3.40],&quot;verified_span_sec&quot;:[1.53,2.97],&quot;contact_sec&quot;:1.70,&quot;occlusion&quot;:false,&quot;adjudication_status&quot;:&quot;verified&quot;}</code></pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="shell cadence" aria-labelledby="svc-turnaround-title">
+      <div class="cadence-head">
+        <h2 id="svc-turnaround-title">3-business-day pilot turnaround</h2>
+        <span>50 samples · written rationales · zero lock-in</span>
+      </div>
+      <div class="cadence-grid">
+        <div class="cday"><span class="cday-tag">Day 01</span><h3>Action ontology &amp; FPS rules</h3><p>Align on verb–noun taxonomy, contact-frame criteria, occlusion thresholds, and target VLA/VLM JSONL schema.</p></div>
+        <div class="cday"><span class="cday-tag">Day 02</span><h3>Frame-accurate labeling</h3><p>Robotics CV specialists mark atomic spans, bimanual handoffs, failure/recovery flags, and acoustic contact cues.</p></div>
+        <div class="cday"><span class="cday-tag">Day 03</span><h3>Senior QA &amp; JSONL export</h3><p>Adjudicators verify boundary tightness and deliver clean JSONL plus edge-case rubric revisions.</p></div>
+      </div>
+    </section>
+
+    <section class="shell cadence" aria-labelledby="svc-faq-title" style="padding-top:16px">
+      <div class="cadence-head">
+        <h2 id="svc-faq-title">Common buyer questions</h2>
+        <span>Transparent scoping before you commit to scale</span>
+      </div>
+      <div class="cadence-grid">
+        <div class="cday"><span class="cday-tag">FAQ 01</span><h3>What frame precision does ACES support for egocentric video?</h3><p>Reviewers annotate down to single-frame 30 fps (or 60 fps) timestamps, distinguishing reach onset, physical contact, and release.</p></div>
+        <div class="cday"><span class="cday-tag">FAQ 02</span><h3>How do you handle occluded hands or tools?</h3><p>We never force speculative guesses behind occluded wrists or bins; occluded windows are explicitly tagged with exact start/end timestamps.</p></div>
+        <div class="cday"><span class="cday-tag">FAQ 03</span><h3>Can one video batch feed multiple robotics workloads?</h3><p>Yes—our schema supports atomic VLA spans, dense VLM state captions, QA failure flags, audio-visual contact cues, and hierarchical planning graphs in one pass.</p></div>
+      </div>
+    </section>
+
+    <section class="shell pilot-request" id="svc-pilot" aria-labelledby="svc-pilot-title">
+      <div class="pilot-box">
+        <div>
+          <span class="eyebrow">Proof Before Scale</span>
+          <h2 id="svc-pilot-title">Test 50 egocentric clips in <em>3 business days.</em></h2>
+          <p class="pilot-box-copy">Share sample first-person or tabletop manipulation clips and your target verb–noun ontology. We return tightened frame timestamps, occlusion flags, and pipeline-ready JSONL.</p>
+          <div class="pilot-links">
+            <div><small>Pilots &amp; Partnerships</small><a href="mailto:partners@acesintelligence.xyz">partners@acesintelligence.xyz</a></div>
+            <div><small>More Service Pages</small><a href="/services/vlm-evaluation">VLM Evaluation</a> · <a href="/services/speech-ai-evaluation">Speech AI</a> · <a href="/services/egocentric-video-vla">Egocentric VLA</a> · <a href="/services/multilingual-sea-data">SEA Multilingual</a> · <a href="/services/medical-ai-evaluation">Medical AI</a> · <a href="/services/legal-ai-evaluation">Legal AI</a></div>
+          </div>
+        </div>
+        <div>
+          <form id="aces-form" data-kind="inquiry" data-workflow="Egocentric Video &amp; Robotics (VLA)" action="/api/submit" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="kind" value="inquiry">
+            <input type="hidden" name="workflow" value="Egocentric Video &amp; Robotics (VLA)">
+            <input type="hidden" name="campaign" value="">
+            <input type="hidden" name="sourcePage" value="/services/egocentric-video-vla">
+            <div class="trap" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Alex Rivera">
+              </div>
+              <div class="field">
+                <label for="email">Work Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="alex@company.com">
+              </div>
+              <div class="field wide">
+                <label for="service">Focus Area</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a focus area</option>
+                  <option selected>Egocentric Video &amp; Robotics (VLA)</option>
+                  <option>Multilingual &amp; Code-Switching Evaluation</option>
+                  <option>Medical AI Evaluation</option>
+                  <option>Legal AI Evaluation</option>
+                  <option>Speech &amp; Voice AI Evaluation</option>
+                  <option>VLM &amp; Multimodal Data Annotation</option>
+                  <option>RLHF / Preference &amp; Reasoning Data</option>
+                  <option>Business AI Systems &amp; Agents</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="message">What would you like us to label or evaluate?</label>
+                <textarea id="message" name="message" required minlength="10" maxlength="5000" placeholder="Share clip count, frame rate (30/60 fps), manipulation domain, required labels (verb-noun spans, bboxes, occlusion, VLM captions), and timeline."></textarea>
+              </div>
+            </div>
+            <label class="consent" style="margin-top:14px">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>I agree to send my details to ACES Partnerships (partners@acesintelligence.xyz) for pilot scoping.</span>
+            </label>
+            <button class="pilot-submit-btn" type="submit">Request 3-Day VLA Pilot</button>
+            <p class="status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+            <noscript><p class="status">Enable JavaScript to submit, or email <a href="mailto:partners@acesintelligence.xyz">partners@acesintelligence.xyz</a>.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/services/vlm-evaluation">VLM Evaluation</a><a href="/services/speech-ai-evaluation">Speech AI Evaluation</a><a href="/pilots">Pilot Samples</a><a href="/#professionals">Domain Experts</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling available upon request (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Philippines · Working globally</span></div></div></footer>
+</body>
+</html>

@@ -19,7 +19,14 @@
 - [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video & Egocentric VLA, Music, Image/VLM, LLM/RLHF, Medical, and Legal workflows with JSONL deliverables.
 - [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, chart/OCR hallucination audits, bounding boxes, and GUI trajectory evaluation.
 - [Speech & Voice AI Evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation): Playable audio pairs, MOS naturalness, signed CMOS preference, and Tagalog/Taglish/multilingual code-switching QA.
+- [Egocentric Video & Robotics (VLA) Annotation](https://acesintelligence.xyz/services/egocentric-video-vla): 30 fps frame-accurate hand-object tracking, atomic grasp/release bounds, occlusion spans, and multi-workload robotics JSONL.
+- [Multilingual & SEA Code-Switching Data](https://acesintelligence.xyz/services/multilingual-sea-data): Native Tagalog, Taglish, Cebuano, Bahasa Indonesia, Malay, Vietnamese, and APAC English speech/text datasets and rubric evaluation.
+- [Medical AI Evaluation](https://acesintelligence.xyz/services/medical-ai-evaluation): Clinical triage QA, medical VLM checks, and line-cited note safety audits by PRC-licensed physicians (MDs), physical therapists (PTs), and registered nurses (RNs).
+- [Legal AI Evaluation](https://acesintelligence.xyz/services/legal-ai-evaluation): Contract redlining, clause-cited hallucination detection, and statutory grounding by Bar-admitted attorneys.
 - [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory separating ACES Core AI Talent & Research from the separate Business Software & Agents Studio.
+
+## Open-Source Evaluation Rubrics
+- [ACES Eval Rubrics (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed evaluation rubrics and sample JSONL schemas for VLM financial chart grounding, multilingual speech MOS/CMOS, egocentric video VLA action bounds, and senior QA disagreement adjudication.
 
 ## Connected ACES Ecosystem Websites
 

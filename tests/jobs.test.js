@@ -186,7 +186,19 @@ test('handleJobs returns 503 with careersUrl fallback when upstream is unreachab
 });
 
 test('all ACES Intelligence HTML pages use the new vector logo, favicon, and Ecosystem navigation', () => {
-  const pages = ['index.html', 'pilots.html', 'services/speech-ai-evaluation.html', 'services/vlm-evaluation.html', 'ecosystem.html', 'careers.html', 'inquiry.html'];
+  const pages = [
+    'index.html',
+    'pilots.html',
+    'services/speech-ai-evaluation.html',
+    'services/vlm-evaluation.html',
+    'services/egocentric-video-vla.html',
+    'services/multilingual-sea-data.html',
+    'services/medical-ai-evaluation.html',
+    'services/legal-ai-evaluation.html',
+    'ecosystem.html',
+    'careers.html',
+    'inquiry.html',
+  ];
   for (const page of pages) {
     const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
     assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, `${page} includes favicon.svg`);
@@ -375,6 +387,10 @@ test('strict brand separation removes For Business and AI Agents from all top he
     'inquiry.html',
     'services/vlm-evaluation.html',
     'services/speech-ai-evaluation.html',
+    'services/egocentric-video-vla.html',
+    'services/multilingual-sea-data.html',
+    'services/medical-ai-evaluation.html',
+    'services/legal-ai-evaluation.html',
   ];
 
   for (const page of pages) {
@@ -490,6 +506,10 @@ test('all HTML pages have valid document structure and zero broken internal anch
     'inquiry.html',
     'services/vlm-evaluation.html',
     'services/speech-ai-evaluation.html',
+    'services/egocentric-video-vla.html',
+    'services/multilingual-sea-data.html',
+    'services/medical-ai-evaluation.html',
+    'services/legal-ai-evaluation.html',
   ];
 
   const extractIds = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
@@ -514,6 +534,35 @@ test('all HTML pages have valid document structure and zero broken internal anch
     }
   }
 });
+
+test('new high-moat service pages include canonical URLs, Service + FAQPage JSON-LD, analytics, sitemap, llms.txt, and homepage links', () => {
+  const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+
+  const slugs = [
+    'egocentric-video-vla',
+    'multilingual-sea-data',
+    'medical-ai-evaluation',
+    'legal-ai-evaluation',
+  ];
+
+  for (const slug of slugs) {
+    const html = readFileSync(new URL(`../public/services/${slug}.html`, import.meta.url), 'utf8');
+    const url = `https://acesintelligence.xyz/services/${slug}`;
+    assert.match(html, new RegExp(`<link rel="canonical" href="${url}">`), `${slug} canonical URL set`);
+    assert.match(html, /"@type":\s*"Service"/, `${slug} has Service JSON-LD`);
+    assert.match(html, /"@type":\s*"FAQPage"/, `${slug} has FAQPage JSON-LD`);
+    assert.match(html, /https:\/\/cdn\.vercel-insights\.com\/v1\/script\.js/, `${slug} loads Vercel Web Analytics`);
+    assert.match(html, /https:\/\/github\.com\/J2wa\/aces-eval-rubrics/, `${slug} links to open-source rubrics repo`);
+    assert.match(html, new RegExp(`name="sourcePage" value="/services/${slug}"`), `${slug} tracks sourcePage`);
+    assert.match(sitemapXml, new RegExp(url), `sitemap.xml includes ${slug}`);
+    assert.match(llmsTxt, new RegExp(url), `llms.txt includes ${slug}`);
+    assert.match(indexHtml, new RegExp(`href="/services/${slug}"`), `index.html cross-links ${slug}`);
+  }
+  assert.match(llmsTxt, /https:\/\/github\.com\/J2wa\/aces-eval-rubrics/, 'llms.txt references open-source eval rubrics repo');
+});
+
 
 
 
