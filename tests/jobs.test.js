@@ -813,6 +813,24 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
   }
 });
 
+test('ui-ux-pro-max accessibility and conversion upgrades (roving tabindex, error summary, contrast, Trust Proof Bar, SVG menu) are wired', () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const homeCss = readFileSync(new URL('../public/home.css', import.meta.url), 'utf8');
+  const homeJs = readFileSync(new URL('../public/home.js', import.meta.url), 'utf8');
+  const formsJs = readFileSync(new URL('../public/forms.js', import.meta.url), 'utf8');
+  const lensHtml = readFileSync(new URL('../public/lens-method.html', import.meta.url), 'utf8');
+
+  assert.match(indexHtml, /class="trust-bar"/, 'index.html includes compact Trust Proof Bar');
+  assert.doesNotMatch(indexHtml, /☰/, 'index.html replaces Unicode hamburger with inline SVG');
+  assert.match(homeCss, /--muted:#475569;--muted-2:#52607a/, 'home.css enforces >=4.5:1 WCAG AA muted contrast');
+  assert.match(homeCss, /\.hero-tab:focus-visible/, 'home.css styles focus-visible on custom tabs and pills');
+  assert.match(homeJs, /ArrowRight/, 'home.js supports ArrowRight/ArrowLeft keyboard tablist navigation');
+  assert.match(homeJs, /aria-live/, 'home.js announces sample/hero tab changes via polite live region');
+  assert.match(lensHtml, /ArrowRight/, 'lens-method.html supports keyboard tablist navigation');
+  assert.match(formsJs, /form-error-summary/, 'forms.js renders focusable error summary');
+  assert.match(formsJs, /aria-invalid/, 'forms.js marks invalid fields with aria-invalid');
+});
+
 
 
 

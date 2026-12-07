@@ -55,12 +55,63 @@ if (form && status) {
     workflowInput.value = requestedKey;
   }
 
-  form.addEventListener('input', () => { submissionId = crypto.randomUUID(); });
+  // Accessible focusable error summary + aria-invalid on failed submit
+  const errorSummary = document.createElement('div');
+  errorSummary.className = 'form-error-summary';
+  errorSummary.setAttribute('role', 'alert');
+  errorSummary.setAttribute('tabindex', '-1');
+  errorSummary.hidden = true;
+  form.prepend(errorSummary);
+
+  const clearFieldError = (el) => {
+    if (!el || !el.removeAttribute) return;
+    el.removeAttribute('aria-invalid');
+  };
+
+  form.addEventListener('input', (e) => {
+    submissionId = crypto.randomUUID();
+    clearFieldError(e.target);
+    if (!errorSummary.hidden && [...form.elements].every((el) => !el.checkValidity || el.checkValidity())) {
+      errorSummary.hidden = true;
+    }
+  });
+  form.addEventListener('change', (e) => clearFieldError(e.target));
 
   function show(message, type) {
     status.textContent = message;
     status.className = `status ${type}`;
     status.focus();
+  }
+
+  function validateWithSummary() {
+    const invalid = [...form.elements].filter((el) => el.willValidate && !el.checkValidity());
+    [...form.elements].forEach((el) => clearFieldError(el));
+    if (!invalid.length) {
+      errorSummary.hidden = true;
+      errorSummary.innerHTML = '';
+      return true;
+    }
+    const items = invalid.map((el) => {
+      el.setAttribute('aria-invalid', 'true');
+      const labelEl = el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
+      const labelText = (labelEl?.textContent || el.getAttribute('aria-label') || el.name || 'Field').replace(/\s*\(optional\)\s*/i, '').trim();
+      const msg = el.validationMessage || 'Please complete this field.';
+      if (el.id) {
+        return `<li><a href="#${el.id}" data-focus-field="${el.id}">${labelText}:</a> ${msg}</li>`;
+      }
+      return `<li><strong>${labelText}:</strong> ${msg}</li>`;
+    });
+    errorSummary.innerHTML = `<strong>Please check ${invalid.length} required ${invalid.length === 1 ? 'field' : 'fields'}:</strong><ul>${items.join('')}</ul>`;
+    errorSummary.hidden = false;
+    errorSummary.querySelectorAll('[data-focus-field]').forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const target = document.getElementById(a.getAttribute('data-focus-field'));
+        if (target) target.focus();
+      });
+    });
+    errorSummary.focus();
+    return false;
   }
 
   function trackSubmission(detail) {
@@ -74,7 +125,7 @@ if (form && status) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!validateWithSummary()) return;
     const file = form.elements.resume?.files[0];
     if (file && (!/\.pdf$/i.test(file.name) || file.size > 3 * 1024 * 1024 || !file.size)) {
       show('Please upload a PDF résumé no larger than 3 MB.', 'error');

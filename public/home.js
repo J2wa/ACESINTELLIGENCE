@@ -66,27 +66,57 @@
     }
   }
 
-  // Hero 4-Tab Manual Switcher (zero auto-rotation)
-  const heroTabs = [...document.querySelectorAll('[data-hero-tab]')];
-  heroTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.getAttribute('data-hero-tab');
-      heroTabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) {
-          panel.hidden = !active;
-          if (!active) {
-            panel.querySelectorAll('audio, video').forEach((m) => {
-              try { m.pause(); } catch (_) {}
-            });
-          }
-        }
+  const liveStatus = document.createElement('div');
+  liveStatus.className = 'sr-only';
+  liveStatus.setAttribute('role', 'status');
+  liveStatus.setAttribute('aria-live', 'polite');
+  liveStatus.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(liveStatus);
+  const announce = (msg) => {
+    liveStatus.textContent = '';
+    setTimeout(() => { liveStatus.textContent = msg; }, 20);
+  };
+
+  const bindTabKeyboard = (tabs, activateFn) => {
+    tabs.forEach((tab, idx) => {
+      tab.setAttribute('tabindex', tab.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx === null) return;
+        e.preventDefault();
+        activateFn(tabs[nextIdx]);
+        tabs[nextIdx].focus();
       });
-      track('hero_tab_clicked', { sample: key });
     });
-  });
+  };
+
+  // Hero 4-Tab Manual Switcher (zero auto-rotation, full keyboard nav)
+  const heroTabs = [...document.querySelectorAll('[data-hero-tab]')];
+  const activateHeroTab = (tab) => {
+    const key = tab.getAttribute('data-hero-tab');
+    heroTabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('tabindex', active ? '0' : '-1');
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) {
+        panel.hidden = !active;
+        if (!active) {
+          panel.querySelectorAll('audio, video').forEach((m) => {
+            try { m.pause(); } catch (_) {}
+          });
+        }
+      }
+    });
+    announce(`Hero sample switched to ${tab.textContent.trim()}.`);
+    track('hero_tab_clicked', { sample: key });
+  };
+  heroTabs.forEach((tab) => tab.addEventListener('click', () => activateHeroTab(tab)));
+  if (heroTabs.length) bindTabKeyboard(heroTabs, activateHeroTab);
 
   // Master-Detail Specimen Stage Switcher (only 1 sample open at a time)
   const stageTabs = [...document.querySelectorAll('[data-stage-tab]')];
@@ -95,7 +125,9 @@
     const targetTab = stageTabs.find((t) => t.getAttribute('data-stage-tab') === key);
     if (!targetTab) return false;
     stageTabs.forEach((t) => {
-      t.setAttribute('aria-selected', String(t === targetTab));
+      const active = t === targetTab;
+      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('tabindex', active ? '0' : '-1');
     });
     stagePanels.forEach((p) => {
       const active = p.getAttribute('data-stage-panel') === key;
@@ -106,7 +138,10 @@
         });
       }
     });
-    if (trackEvent) track('sample_opened', { sample: key, surface: 'stage' });
+    if (trackEvent) {
+      announce(`Showing ${targetTab.textContent.trim()} sample.`);
+      track('sample_opened', { sample: key, surface: 'stage' });
+    }
     return true;
   };
 
@@ -115,6 +150,9 @@
       activateStage(tab.getAttribute('data-stage-tab'));
     });
   });
+  if (stageTabs.length) {
+    bindTabKeyboard(stageTabs, (tab) => activateStage(tab.getAttribute('data-stage-tab')));
+  }
 
   document.querySelectorAll('[data-open-sample]').forEach((link) => {
     link.addEventListener('click', (e) => {
