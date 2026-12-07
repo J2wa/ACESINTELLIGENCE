@@ -18,6 +18,8 @@
 .pg-sec h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue)}
 .pg-sec h3{margin:24px 0 8px;font-size:19px;line-height:1.25;letter-spacing:-.015em;color:var(--navy)}
 .pg-prose{max-width:74ch;font-size:15.5px;line-height:1.72;color:var(--ink-2)}
+.shell.pg-prose{max-width:var(--max,1240px)}
+.shell.pg-prose>*{max-width:74ch}
 .pg-prose p{margin:0 0 14px}
 .pg-prose ul,.pg-prose ol{margin:0 0 16px;padding-left:22px}
 .pg-prose li{margin-bottom:8px}
