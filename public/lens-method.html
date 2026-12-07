@@ -212,7 +212,7 @@
     <section class="lm-section" aria-labelledby="lm-cli-title">
       <div class="shell">
         <h2 id="lm-cli-title">Run the scorer on your own <em>human pods or AI judges.</em></h2>
-        <p class="lm-sub">Compute <strong>Decisive Detail Accuracy (DDA)</strong> and <strong>Receipt Coverage</strong> locally with zero npm dependencies (Node.js 18+):</p>
+        <p class="lm-sub">Compute verdict-only accuracy, cue-verified <strong>Decisive Detail Accuracy (DDA)</strong> (with Wilson 95% confidence intervals), and <strong>Receipt Completeness</strong> (alias <code>receipt_coverage</code>; schema, pointers, and zero <code>unverified</code>/<code>inferred</code> refs) locally with zero npm dependencies (Node.js 18+):</p>
         <pre class="lm-code"><code>git clone https://github.com/J2wa/aces-eval-rubrics.git
 cd aces-eval-rubrics
 
@@ -222,7 +222,7 @@ npm test
 # Score an LLM-as-a-judge or human reviewer prediction JSONL against a gold set for DDA
 node scripts/score.mjs --gold samples/vlm-chart-grounding.jsonl --pred path/to/predictions.jsonl</code></pre>
         <div class="lm-cite" style="margin-top:22px">
-          <strong>Related research &amp; attribution:</strong> The ACES Lens Method builds openly on established evaluation literature rather than claiming to invent contrastive testing or audit trails. Perturbing one material detail follows <strong>contrast sets</strong> in NLP (Gardner et al., 2020) and minimal-pair evaluation in linguistics. Machine-checkable provenance records for evaluators relate to recent evaluator-governance research including Chen &amp; Zhang (2026, <em>No Judgment Without a Reason: Counterfactual Receipts for Versioned AI Evaluators</em>, arXiv:2608.20938). Our Taglish evaluation rubric (<a href="/research/taglish-code-switching-eval">Rubric 09</a>) complements the Filipino NLP benchmark <a href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener">Batayan</a> (arXiv:2502.14911).
+          <strong>Related research &amp; attribution:</strong> The ACES Lens Method builds openly on established evaluation literature rather than claiming to invent contrastive testing or audit trails. Perturbing one material detail follows <strong>contrast sets</strong> in NLP (Gardner et al., 2020) and minimal-pair evaluation in linguistics; randomizing anchor/contrast presentation order follows evidence on LLM-judge position bias (Zheng et al., 2023) and input-order sensitivity. Machine-checkable provenance records relate to evaluator-governance work such as Chen &amp; Zhang (2026, <em>No Judgment Without a Reason: Counterfactual Receipts for Versioned AI Evaluators</em>, arXiv:2608.20938)—with the clear distinction that Chen &amp; Zhang define formal counterfactual receipts via minimal swaps of grounds, norms, and authority, whereas an ACES Lens Receipt is an evidence-labeled verdict record. Our Taglish evaluation standard (<a href="/research/taglish-code-switching-eval">Rubric 09</a>) complements <a href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener"><em>Batayan: A Filipino NLP benchmark for evaluating Large Language Models</em></a> (Montalan et al., ACL 2025, pp. 31239–31273).
         </div>
         <div class="lm-actions" style="margin-top:24px">
           <a class="lm-btn lm-btn-primary" href="/#pilot-inquiry">Scope a 50-Sample Lens Pilot</a>
@@ -244,7 +244,7 @@ node scripts/score.mjs --gold samples/vlm-chart-grounding.jsonl --pred path/to/p
         anchorTitle: 'Cloud Revenue claim matches solid blue line',
         anchorCopy: '“Cloud Revenue reached $42.8M in Q3.” — Verified against the chart legend mapping the solid blue series to Cloud Revenue.',
         contrastTitle: 'Services Revenue claim swaps the legend series',
-        contrastCopy: '“Services revenue reached $42.8M in Q3, up 18% QoQ.” — Model pulled $42.8M from Cloud Revenue instead of Services ($31.4M dashed line).',
+        contrastCopy: '“Services revenue reached $42.8M in Q3.” — Model pulled $42.8M from Cloud Revenue instead of Services ($31.4M dashed line).',
         decisive: 'Legend assigns $42.8M (solid blue line) to Cloud Revenue, whereas Services Revenue (dashed slate line) is $31.4M.',
         receipt: {
           lens: 'analyst',

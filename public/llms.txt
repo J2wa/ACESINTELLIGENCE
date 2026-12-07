@@ -32,10 +32,10 @@
 - [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory separating ACES Core AI Talent & Research from the separate Business Software & Agents Studio.
 
 ## Open-Source Evaluation Standard: The ACES Lens Method
-- [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), zero-dependency scorer CLI (`scripts/score.mjs`), 9 rubrics (including Rubric 09 Taglish), and 47 validated sample Lens Receipts.
-- [Free Taglish Eval Sample Dataset (27 rows, MIT)](https://acesintelligence.xyz/datasets/taglish-eval-sample-v1.jsonl): Direct JSONL download with 3 Decisive Detail Pairs and Lens Receipts.
-- **Core Primitives**: 7 published domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, and Engineer), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited reason, and cross-lens **Adjudication Records**.
-- **Open Metrics**: **Decisive Detail Accuracy (DDA)** and **Receipt Coverage**, usable for scoring both human specialist pods and automated LLM-as-a-judge pipelines.
+- [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), runtime-validated zero-dependency scorer & test suite (`scripts/score.mjs`, `tests/score.test.mjs`), 9 rubrics (including Rubric 09 Taglish), Data Card (`DATA_CARD.md`), and 50 validated sample Lens Receipts.
+- [Free Taglish Eval Sample Dataset (27 rows, MIT)](https://acesintelligence.xyz/datasets/taglish-eval-sample-v1.jsonl): Direct single-rater illustrative starter JSONL download with 3 Decisive Detail Pairs (`n = 3` pilot subset) and Lens Receipts.
+- **Core Primitives**: 7 published domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, and Engineer), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited required cues (`required_cues`), and cross-lens **Adjudication Records**.
+- **Open Metrics**: Verdict-Only Pair Accuracy, cue-verified **Decisive Detail Accuracy (DDA)** (with Wilson 95% confidence intervals), and **Receipt Completeness** (backward-compatible `receipt_coverage` alias), usable for scoring both human specialist pods and automated LLM-as-a-judge pipelines.
 
 ## Connected ACES Ecosystem Websites
 

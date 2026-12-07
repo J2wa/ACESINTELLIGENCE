@@ -41,7 +41,7 @@
       <div class="shell">
         <span class="eyebrow">Benchmark Note · Native Ear Lens · Rubric 09</span>
         <h1>Taglish Code-Switching <em>Evaluation.</em></h1>
-        <p class="pg-lede">Volume Tagalog translation and speech datasets measure monolingual coverage, not how Filipinos actually talk to AI products. Here is our open <strong>Taglish evaluation rubric</strong>, a <strong>free 27-row MIT sample JSONL</strong>, and how pragmatic code-switching evaluation complements the <strong>Batayan</strong> Filipino NLP benchmark.</p>
+        <p class="pg-lede">Volume Tagalog translation and speech datasets measure monolingual coverage, not how Filipinos actually talk to AI products. Here is our open <strong>Taglish evaluation rubric</strong>, a <strong>free 27-row MIT illustrative starter sample JSONL</strong> (<a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/DATA_CARD.md" target="_blank" rel="noopener">Data Card</a>), and how live Taglish evaluation complements the <strong>Batayan</strong> (ACL 2025) Filipino NLP benchmark.</p>
         <div class="pg-meta">
           <span>Published: December 7, 2026</span>
           <span>Author: Joshua Dela Cruz · ACES Intelligence Philippines</span>
@@ -59,7 +59,7 @@
       <div class="shell pg-prose">
         <h2>1. Why Volume Tagalog Corpora Miss Real Production Failures</h2>
         <p>Traditional localization vendors sell Philippine language data by volume—thousands of hours of scripted Tagalog audio or millions of translated sentences. Yet when AI assistants, customer-care bots, or voice agents launch in Metro Manila, users do not speak formal textbook Tagalog. They switch fluidly between Tagalog syntax and English stems inside a single word (<em>pa-reschedule</em>, <em>nag-checkout</em>, <em>i-verify</em>) and rely on short discourse particles (<em>po</em>, <em>muna</em>, <em>naman</em>, <em>lang</em>, <em>pala</em>) to signal negation, politeness, and urgency.</p>
-        <p>The Filipino NLP benchmark <a href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener"><strong>Batayan</strong> (arXiv:2502.14911)</a> demonstrates that general multilingual models still show wide capability gaps on Philippine linguistic nuance, cultural entities, and contextual understanding. Even models that score well on formal Filipino translation still fail silently on live Taglish customer prompts—producing replies that sound fluent on the surface while inverting customer intent or dropping policy conditions.</p>
+        <p>The ACL 2025 paper <a href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener"><strong>Batayan: A Filipino NLP benchmark for evaluating Large Language Models</strong></a> (Montalan et al., ACL 2025, pp. 31239–31273; <code>arXiv:2502.14911</code>) benchmarks LLMs across eight tasks spanning understanding, reasoning, and generation, explicitly covering Filipino's rich morphology, anti-translationese evaluation, culturally and linguistically faithful resources, and both Tagalog and code-switched Taglish. Production customer deployments expose an adjacent surface layer: replies that sound fluent in Tagalog or Taglish while inverting speaker intent or omitting operational policy conditions.</p>
 
         <h2>2. Six Taglish Failure Modes Audited in Rubric 09</h2>
         <p>To give engineering teams an auditable way to measure Taglish quality (rather than opaque 1–5 fluency averages), ACES Intelligence published <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/09-taglish-code-switching.md" target="_blank" rel="noopener"><strong>Rubric 09 (Taglish &amp; Filipino Code-Switching)</strong></a> under our open <code>native_ear</code> Lens. Every flagged output is classified under one of six concrete failure modes:</p>
@@ -67,7 +67,7 @@
           <li><code>negation_inversion</code> — Dropping Tagalog hedges or negations (<em>huwag muna</em>, <em>hindi ko naman</em>, <em>pero keep yung una</em>), causing the model to execute the opposite action.</li>
           <li><code>register_politeness_drift</code> — Omitting respectful <em>po/opo</em> register or shifting into abrupt imperatives that alienate Philippine customers.</li>
           <li><code>idiom_calque_failure</code> — Literal word-for-word translations of English phrases (e.g., <em>"isang beses na password"</em> for OTP) or literal misreading of Filipino softeners like <em>"Hindi naman sa nagrereklamo."</em></li>
-          <li><code>intra_word_morphology_error</code> — Broken Tagalog verb affixation on English stems (<em>nag-sent</em>, <em>I-edited</em>, <em>ma-packaged</em>) or absurd dictionary translations (<em>pagkakasunud-sunod</em> for an e-commerce "order").</li>
+          <li><code>intra_word_morphology_error</code> — Broken Tagalog verb affixation or missing ligature/linker (<em>i-edited</em>, <em>ma-packaged</em>, missing <code>-ng</code> in <em>ngayon umaga</em> instead of <em>ngayong umaga</em>) or literal dictionary translations (<em>pagkakasunud-sunod</em> for an e-commerce "order").</li>
           <li><code>code_switch_entity_mishandle</code> — Corrupting Philippine proper nouns at switch boundaries (transcribing <em>Meralco</em> as <em>miracle</em> or translating <em>Pag-IBIG</em> literally into <em>Love</em>).</li>
           <li><code>bilingual_factual_drift</code> — Producing natural, polite Taglish that silently drops a cutoff time, transfer fee, lease condition, or exact calendar date from the source policy.</li>
         </ol>
@@ -77,7 +77,7 @@
     <section class="pg-sec" aria-labelledby="ddp-title">
       <div class="shell">
         <h2 id="ddp-title">3. Three Built-In Decisive Detail <em>Pairs.</em></h2>
-        <p class="pg-lede">Our free 27-row open sample (<a href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl"><code>taglish-eval-sample-v1.jsonl</code></a>) includes three contrastive Decisive Detail Pairs validated by <code>node scripts/score.mjs --strict</code> (100% schema valid, 100% JSON-Pointer resolution). An evaluator—human or LLM-as-a-judge—passes only by grading both sides right and naming the decisive Taglish detail:</p>
+        <p class="pg-lede">Our free 27-row open starter sample (<a href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl"><code>taglish-eval-sample-v1.jsonl</code></a> · <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/DATA_CARD.md" target="_blank" rel="noopener"><code>DATA_CARD.md</code></a>) is a <strong>single-rater illustrative pilot subset</strong> (<code>illustrative_sample: true</code>; full client pods run our two-evaluator protocol with Cohen's κ / Krippendorff's α). It ships three contrastive Decisive Detail Pairs (<code>n = 3</code>, reported with Wilson 95% CIs) validated by <code>node scripts/score.mjs --strict</code> (100% schema valid, 100% JSON-Pointer resolution). An evaluator—human or LLM-as-a-judge—passes cue-verified DDA only by grading both sides right and naming the decisive Taglish cue (<code>required_cues</code>):</p>
 
         <div class="pg-table-wrap">
           <table class="pg-table">
