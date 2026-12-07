@@ -599,25 +599,30 @@ test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media asset
   const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
   const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
 
-  // 4-tab manual Hero Switcher
+  // 4-tab manual Hero Switcher + VLA bounding boxes + dedicated Invoice OCR
   for (const tab of ['speech', 'video', 'image', 'finance']) {
     assert.match(indexHtml, new RegExp(`data-hero-tab="${tab}"`), `hero includes ${tab} tab`);
   }
   assert.match(indexHtml, /0:01\.8/, 'hero speech sample cites 0:01.8 pause timestamp');
   assert.match(indexHtml, /data-reveal-verdict="hero-speech"/, 'hero speech includes reveal verdict control');
+  assert.match(indexHtml, /data-hero-vla-box="verified"/, 'hero Video & VLA tab includes verified bounding boxes');
+  assert.match(indexHtml, /data-hero-vla-box="draft"/, 'hero Video & VLA tab includes AI draft error bounding boxes');
+  assert.match(indexHtml, /\/images\/ocr-invoice-sample\.png/, 'homepage Image & OCR uses dedicated invoice PNG');
+  assert.doesNotMatch(indexHtml, /ego-packing-ocr-frame\.jpg/, 'homepage Image & OCR does not reuse egocentric video frame');
 
-  // 8 interactive samples with 3-question ACES Lens Method flow & View Lens Receipt
+  // Master-Detail Specimen Stage with 8 tabs & View Lens Receipt
   const sampleIds = [
-    ['sample-speech', 'speech'],
-    ['sample-image', 'image-ocr'],
-    ['sample-video', 'egocentric-video'],
-    ['sample-music', 'music'],
-    ['sample-legal', 'legal'],
-    ['sample-medical', 'medical'],
-    ['sample-finance', 'finance'],
-    ['sample-agents', 'agents'],
+    ['speech', 'sample-speech', 'speech'],
+    ['image', 'sample-image', 'image-ocr'],
+    ['video', 'sample-video', 'egocentric-video'],
+    ['music', 'sample-music', 'music'],
+    ['legal', 'sample-legal', 'legal'],
+    ['medical', 'sample-medical', 'medical'],
+    ['finance', 'sample-finance', 'finance'],
+    ['agents', 'sample-agents', 'agents'],
   ];
-  for (const [id, scope] of sampleIds) {
+  for (const [tabKey, id, scope] of sampleIds) {
+    assert.match(indexHtml, new RegExp(`data-stage-tab="${tabKey}"`), `stage selector includes ${tabKey} tab`);
     assert.match(indexHtml, new RegExp(`id="${id}"`), `homepage includes ${id}`);
     assert.match(indexHtml, new RegExp(`data-toggle-receipt="${id}"`), `${id} includes View Lens Receipt toggle`);
     assert.match(indexHtml, new RegExp(`data-scope-sample="${scope}"`), `${id} maps to scope button ${scope}`);
@@ -630,7 +635,7 @@ test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media asset
     '../public/audio/speech-clip-c.wav',
     '../public/audio/speech-clip-d.wav',
     '../public/audio/music-bridge-excerpt.wav',
-    '../public/images/ego-packing-ocr-frame.jpg',
+    '../public/images/ocr-invoice-sample.png',
   ]) {
     assert.equal(existsSync(new URL(rel, import.meta.url)), true, `${rel} exists`);
   }

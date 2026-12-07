@@ -75,13 +75,67 @@
         const active = t === tab;
         t.setAttribute('aria-selected', String(active));
         const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !active;
+        if (panel) {
+          panel.hidden = !active;
+          if (!active) {
+            panel.querySelectorAll('audio, video').forEach((m) => {
+              try { m.pause(); } catch (_) {}
+            });
+          }
+        }
       });
       track('hero_tab_clicked', { sample: key });
     });
   });
 
-  // Hero Video & VLA mode toggle
+  // Master-Detail Specimen Stage Switcher (only 1 sample open at a time)
+  const stageTabs = [...document.querySelectorAll('[data-stage-tab]')];
+  const stagePanels = [...document.querySelectorAll('[data-stage-panel]')];
+  const activateStage = (key, { trackEvent = true } = {}) => {
+    const targetTab = stageTabs.find((t) => t.getAttribute('data-stage-tab') === key);
+    if (!targetTab) return false;
+    stageTabs.forEach((t) => {
+      t.setAttribute('aria-selected', String(t === targetTab));
+    });
+    stagePanels.forEach((p) => {
+      const active = p.getAttribute('data-stage-panel') === key;
+      p.hidden = !active;
+      if (!active) {
+        p.querySelectorAll('audio, video').forEach((m) => {
+          try { m.pause(); } catch (_) {}
+        });
+      }
+    });
+    if (trackEvent) track('sample_opened', { sample: key, surface: 'stage' });
+    return true;
+  };
+
+  stageTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activateStage(tab.getAttribute('data-stage-tab'));
+    });
+  });
+
+  document.querySelectorAll('[data-open-sample]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const key = link.getAttribute('data-open-sample');
+      if (!key) return;
+      if (activateStage(key)) {
+        e.preventDefault();
+        const stageEl = document.getElementById('samples');
+        if (stageEl) stageEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const syncStageFromHash = () => {
+    const m = window.location.hash.match(/^#sample-([a-z0-9-]+)$/i);
+    if (m) activateStage(m[1].toLowerCase(), { trackEvent: false });
+  };
+  syncStageFromHash();
+  window.addEventListener('hashchange', syncStageFromHash);
+
+  // Hero Video & VLA mode toggle (swaps live bounding boxes + HUD + copy)
   const heroVideoBtns = [...document.querySelectorAll('[data-hero-video-mode]')];
   const heroVideoHud = document.getElementById('hero-video-hud');
   const heroVideoNote = document.getElementById('hero-video-note');
@@ -93,20 +147,23 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
+      document.querySelectorAll('[data-hero-vla-box]').forEach((box) => {
+        box.hidden = box.getAttribute('data-hero-vla-box') !== mode;
+      });
       if (heroVideoHud && heroVideoNote) {
         if (mode === 'draft') {
           heroVideoHud.innerHTML = '<strong>AI Draft · 1.10s onset (0.43s hover)</strong><span>R-HAND [SWAPPED] · kite 0.64</span>';
-          heroVideoNote.textContent = 'AI draft included 0.43s idle hover before purposeful reach and mislabeled the left hand as R-HAND.';
+          heroVideoNote.innerHTML = 'AI draft hallucinated COCO labels (<code>knife 0.39</code>, <code>kite 0.64</code>), swapped <code>L-HAND</code> to <code>R-HAND</code>, and included 0.43s idle hover.';
         } else {
           heroVideoHud.innerHTML = '<strong>ACES Verified · 1.53s onset</strong><span>L-HAND hold · R-HAND insert</span>';
-          heroVideoNote.textContent = 'Trimmed 0.43s idle hover and fixed a swapped right-hand label before VLA policy export.';
+          heroVideoNote.innerHTML = 'Purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and trimmed 0.43s idle hover.';
         }
       }
       track('sample_opened', { sample: 'hero-video-' + mode, surface: 'hero' });
     });
   });
 
-  // Hero Image & OCR mode toggle
+  // Hero Image & OCR mode toggle (dedicated scanned invoice)
   const heroOcrBtns = [...document.querySelectorAll('[data-hero-ocr-mode]')];
   const heroOcrNote = document.getElementById('hero-ocr-note');
   heroOcrBtns.forEach((btn) => {
@@ -122,8 +179,8 @@
       });
       if (heroOcrNote) {
         heroOcrNote.innerHTML = mode === 'draft'
-          ? 'AI detector drew a loose <code>knife 0.39</code> box across amber spray bottles and ignored the occluded bottle behind them.'
-          : 'Purged false-positive <code>knife 0.39</code>, quarantined rear bottle as <code>unknown_occluded</code>, and verified bottle OCR text.';
+          ? 'AI OCR draft misread <code>$1,840.00</code> as <code>$1,340.00</code>, shifted Operating Margin up to <code>24.5%</code>, and hallucinated <code>AUTH-829</code> under the rubber stamp.'
+          : 'Corrected digit misread (<code>$1,340 → $1,840</code>), fixed Operating Margin row shift (<code>24.5% → 11.8%</code>), and quarantined stamp-obscured code as <code>unknown_occluded</code>.';
       }
       track('sample_opened', { sample: 'hero-image-' + mode, surface: 'hero' });
     });
@@ -199,16 +256,17 @@
         const kind = box.getAttribute('data-sample-box');
         box.hidden = mode !== 'all' && kind !== mode;
       });
-      track('sample_opened', { sample: 'image-ocr-' + mode, surface: 'grid' });
+      track('sample_opened', { sample: 'image-ocr-' + mode, surface: 'stage' });
     });
   });
 
-  // Sample 03: Egocentric Video scrubber, jump buttons & onset marker toggle
+  // Sample 03: Egocentric Video scrubber, jump buttons & boxes/onset marker toggle
   const egoVideo = document.getElementById('home-ego-video');
   const egoScrub = document.getElementById('home-ego-scrub');
   const egoTime = document.getElementById('home-ego-time');
   const egoHud = document.getElementById('home-ego-hud');
   const egoMarkerBtn = document.querySelector('[data-ego-marker-toggle]');
+  const stageVlaBoxes = [...document.querySelectorAll('[data-stage-vla-box]')];
   let markerOn = true;
 
   const updateEgoHud = (t) => {
@@ -243,7 +301,7 @@
         try { egoVideo.currentTime = t; } catch (_) {}
         egoScrub.value = String(t);
         updateEgoHud(t);
-        track('sample_opened', { sample: 'egocentric-jump-' + t, surface: 'grid' });
+        track('sample_opened', { sample: 'egocentric-jump-' + t, surface: 'stage' });
       });
     });
   }
@@ -252,8 +310,9 @@
       markerOn = !markerOn;
       egoMarkerBtn.classList.toggle('is-active', markerOn);
       egoMarkerBtn.setAttribute('aria-pressed', String(markerOn));
-      egoMarkerBtn.textContent = markerOn ? 'Onset marker: ON' : 'Onset marker: OFF';
+      egoMarkerBtn.textContent = markerOn ? 'Boxes & markers: ON' : 'Boxes & markers: OFF';
       egoHud.hidden = !markerOn;
+      stageVlaBoxes.forEach((box) => { box.hidden = !markerOn; });
     });
   }
 

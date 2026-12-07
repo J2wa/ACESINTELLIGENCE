@@ -97,30 +97,27 @@
     image: {
       task_id: 'pilot-image-031',
       modality: 'image_bbox_and_document_ocr',
+      document: 'INV-2026-04189 (Pacific Freight & Logistics Corp.)',
       resolution: [1280, 720],
-      specialist_role: 'Multimodal & VLM QA Lead',
+      specialist_role: 'Multimodal & Document OCR QA Lead',
       qa_tier: 'gold_set_adjudicated',
       turnaround_sla: '3_business_days',
-      human_catch: 'Purged knife false positive, quarantined occluded rear bottle as unknown_occluded, and verified scene & table OCR text',
+      human_catch: 'Corrected invoice digit misread ($1,340 -> $1,840), fixed Operating Margin row shift (24.5% -> 11.8%), and quarantined stamp-obscured approval code as unknown_occluded',
       deliverable: {
-        objects: [
-          { label: 'amber_spray_bottles', status: 'verified', bbox_xyxy: [652, 158, 780, 346], draft_bbox_xyxy: [602, 130, 870, 374] },
-          { label: 'unknown_occluded', status: 'flagged_for_review', bbox_xyxy: [742, 151, 845, 331], note: 'Rear bottle partially occluded behind amber bottles; class withheld.' }
-        ],
-        ocr_verified: [
-          { field: 'scene_label_1', text: 'SOS', status: 'observed' },
-          { field: 'scene_label_2', text: 'KWIK', status: 'observed' },
-          { field: 'FY25 Operating Margin', draft: '24.5%', verified: '11.8%', status: 'observed' }
+        boxes: [
+          { field: 'SKU-4402_amount', status: 'verified', bbox_xyxy: [968, 198, 1138, 238], draft_ocr: '$1,340.00', verified_ocr: '$1,840.00' },
+          { field: 'FY25_operating_margin', status: 'verified', bbox_xyxy: [696, 480, 1134, 526], draft_ocr: '24.5%', verified_ocr: '11.8%' },
+          { field: 'approval_code', status: 'flagged_for_review', label: 'unknown_occluded', bbox_xyxy: [244, 484, 457, 540], draft_ocr: 'AUTH-829', note: 'Obscured by CLEARED / RECEIVED rubber stamp; characters withheld.' }
         ]
       },
       lens_receipt: {
         lens: 'analyst',
-        claim_ref: '/deliverable/ocr_verified/2',
-        verdict: 'partially_supported',
-        evidence_refs: ['/deliverable/objects/0', '/deliverable/objects/1', '/deliverable/ocr_verified/2'],
-        evidence_status: { '/deliverable/objects/0': 'observed', '/deliverable/objects/1': 'observed', '/deliverable/ocr_verified/2': 'observed' },
-        decisive_detail: 'Tightened bounding box, quarantined occluded rear bottle, and fixed table OCR Operating Margin from 24.5% to 11.8%.',
-        gap: 'Draft merged occluded silhouette and read Gross Margin row above Operating Margin.',
+        claim_ref: '/deliverable/boxes/1/draft_ocr',
+        verdict: 'unsupported',
+        evidence_refs: ['/deliverable/boxes/0', '/deliverable/boxes/1', '/deliverable/boxes/2'],
+        evidence_status: { '/deliverable/boxes/0': 'observed', '/deliverable/boxes/1': 'observed', '/deliverable/boxes/2': 'observed' },
+        decisive_detail: 'Corrected digit OCR ($1,340 -> $1,840), Operating Margin row shift (24.5% -> 11.8%), and quarantined stamp-obscured approval code.',
+        gap: 'OCR draft hallucinated occluded stamp characters and shifted table row alignment up to Gross Margin.',
         adjudication: null
       }
     },
