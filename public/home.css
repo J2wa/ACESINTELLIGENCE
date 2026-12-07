@@ -434,13 +434,14 @@ img,svg{display:block;max-width:100%}
 /* =========================================================
    ACES Lens Method Compact Strip (Section 05)
    ========================================================= */
-.lens-panel{margin-top:38px;padding:24px 28px;border-radius:18px;background:linear-gradient(155deg,#0a1430 0%,#101f4a 100%);color:#fff;border:1px solid rgba(143,176,255,.24);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.lens-panel{margin-top:38px;padding:24px 28px;border-radius:18px;background:linear-gradient(155deg,#0a1430 0%,#101f4a 100%);color:#fff;border:1px solid rgba(143,176,255,.24);display:flex;align-items:center;justify-content:space-between;gap:20px 24px;flex-wrap:wrap;max-width:100%}
+.lens-panel>div{min-width:0;max-width:100%}
 .lens-panel .kicker{color:#9ab8ff;margin:0 0 6px}
 .lens-panel h3{margin:0 0 6px;font-size:clamp(21px,2vw,26px);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff}
 .lens-panel h3 .serif{font-family:var(--serif);font-weight:400;font-style:italic;color:#9ab8ff}
 .lens-panel-copy{margin:0;font-size:14.5px;line-height:1.55;color:#c7d4ef;max-width:64ch}
 .lens-panel-copy strong{color:#fff}
-.lens-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;flex-shrink:0}
+.lens-actions{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;max-width:100%}
 .lens-actions .link-arrow{color:#9ab8ff}
 .lens-actions .link-arrow:hover{color:#fff}
 
@@ -507,7 +508,7 @@ img,svg{display:block;max-width:100%}
 .ocr-frame{position:relative;border-radius:10px;overflow:hidden;background:#dfe5ef;aspect-ratio:16/9;border:1px solid var(--line)}
 .ocr-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .ocr-box,.vla-box{position:absolute;border:2px solid;border-radius:4px;pointer-events:none;transition:opacity .18s}
-.ocr-box span,.vla-box span{position:absolute;top:-20px;left:-2px;padding:2px 6px;border-radius:4px;font:600 10px/1.2 var(--mono);white-space:nowrap;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.ocr-box span,.vla-box span{position:absolute;top:-20px;left:-2px;z-index:4;padding:2px 6px;border-radius:4px;font:600 10px/1.2 var(--mono);white-space:nowrap;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .ocr-box.is-draft,.vla-box.is-err{border-color:#e11d48;background:rgba(225,29,72,.14)}
 .ocr-box.is-draft span,.vla-box.is-err span{background:#e11d48}
 .ocr-box.is-verified,.vla-box.is-vlm{border-color:#0f9d6b;background:rgba(15,157,107,.13)}

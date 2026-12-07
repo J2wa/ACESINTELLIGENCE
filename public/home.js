@@ -152,7 +152,7 @@
       });
       if (heroVideoHud && heroVideoNote) {
         if (mode === 'draft') {
-          heroVideoHud.innerHTML = '<strong>AI Draft · 1.10s onset (0.43s hover)</strong><span>R-HAND [SWAPPED] · kite 0.64</span>';
+          heroVideoHud.innerHTML = '<strong>AI Draft · 1.10s onset</strong><span>+0.43s hover · R-HAND swap</span>';
           heroVideoNote.innerHTML = 'AI draft hallucinated COCO labels (<code>knife 0.39</code>, <code>kite 0.64</code>), swapped <code>L-HAND</code> to <code>R-HAND</code>, and included 0.43s idle hover.';
         } else {
           heroVideoHud.innerHTML = '<strong>ACES Verified · 1.53s onset</strong><span>L-HAND hold · R-HAND insert</span>';
