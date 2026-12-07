@@ -718,8 +718,7 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
     'index.html',
     'about.html',
     'security.html',
-    'privacy.html',
-    'terms.html',
+    'legal.html',
     'research/index.html',
     'research/taglish-code-switching-eval.html',
     'pilots.html',
@@ -746,7 +745,7 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
     const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || '';
     const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
     assert.doesNotMatch(header, /business\.acesintelligence\.xyz|agents\.acesintelligence\.xyz/i, `${rel} header keeps brand separation`);
-    for (const href of ['/privacy', '/terms', '/security', '/about', '/research', 'https://x.com/acesintelHQ']) {
+    for (const href of ['/legal', '/security', '/about', '/research', 'https://x.com/acesintelHQ']) {
       assert.match(footer, new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`), `${rel} footer links to ${href}`);
     }
     assert.match(html, /<meta name="twitter:site" content="@acesintelHQ">/, `${rel} declares twitter:site @acesintelHQ`);
@@ -772,13 +771,21 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
     assert.match(html, /Quezon City/, `${slug} provider includes Quezon City HQ`);
   }
 
-  // Legal, Security, About & Taglish Benchmark content checks
-  const privacyHtml = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  // Unified /legal, /security (HIPAA-trained), /services/medical-ai-evaluation, /about & Taglish benchmark checks
+  const legalHtml = readFileSync(new URL('../public/legal.html', import.meta.url), 'utf8');
   const securityHtml = readFileSync(new URL('../public/security.html', import.meta.url), 'utf8');
+  const medicalHtml = readFileSync(new URL('../public/services/medical-ai-evaluation.html', import.meta.url), 'utf8');
   const aboutHtml = readFileSync(new URL('../public/about.html', import.meta.url), 'utf8');
   const taglishHtml = readFileSync(new URL('../public/research/taglish-code-switching-eval.html', import.meta.url), 'utf8');
-  assert.match(privacyHtml, /Republic Act No\. 10173/, 'privacy.html references RA 10173');
+  const vercelJson = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.match(legalHtml, /id="privacy"/, 'legal.html contains Privacy Policy section');
+  assert.match(legalHtml, /id="terms"/, 'legal.html contains Terms of Use section');
+  assert.match(legalHtml, /Republic Act No\. 10173/, 'legal.html references RA 10173');
+  assert.ok(vercelJson.redirects.some((r) => r.source === '/privacy' && r.destination === '/legal#privacy'), 'vercel.json redirects /privacy to /legal#privacy');
+  assert.ok(vercelJson.redirects.some((r) => r.source === '/terms' && r.destination === '/legal#terms'), 'vercel.json redirects /terms to /legal#terms');
   assert.match(securityHtml, /does <strong>not<\/strong> currently claim ISO 27001/, 'security.html makes honest non-certification statement');
+  assert.match(securityHtml, /HIPAA-trained clinical/i, 'security.html highlights HIPAA-trained clinical staff');
+  assert.match(medicalHtml, /HIPAA-trained/i, 'medical-ai-evaluation.html highlights HIPAA-trained clinicians');
   assert.match(aboutHtml, /nearly 10,000 rows of human evaluation/, 'about.html includes verified founder quote');
   assert.match(aboutHtml, /Joshua Dela Cruz/, 'about.html names Joshua Dela Cruz');
   assert.match(taglishHtml, /https:\/\/arxiv\.org\/html\/2502\.14911v2/, 'Taglish benchmark note links to Batayan');
@@ -797,11 +804,11 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
   // Sitemap includes lastmod on every <url> and lists all new pages
   const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const urls = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) || [];
-  assert.ok(urls.length >= 17, `sitemap has >= 17 URLs (got ${urls.length})`);
+  assert.ok(urls.length >= 16, `sitemap has >= 16 URLs (got ${urls.length})`);
   for (const u of urls) {
     assert.match(u, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `sitemap entry has ISO lastmod: ${u}`);
   }
-  for (const pathUrl of ['/about', '/security', '/privacy', '/terms', '/research', '/research/taglish-code-switching-eval']) {
+  for (const pathUrl of ['/about', '/security', '/legal', '/research', '/research/taglish-code-switching-eval']) {
     assert.match(sitemapXml, new RegExp(`https://acesintelligence\\.xyz${pathUrl}<`), `sitemap includes ${pathUrl}`);
   }
 });

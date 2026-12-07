@@ -6,7 +6,7 @@
 - **01 · Data Collection**: Hard-to-synthesize multimodal and real-world capture — 30fps egocentric video & VLA hand–object demonstrations, accented/code-switched speech with real acoustic noise, expert-authored adversarial seeds, and complex document corpora.
 - **02 · AI-Assisted Annotation**: Model-pre-labeled datasets verified through human structured-disagreement adjudication — VLM chart/OCR/GUI trajectory grounding, SFT expert rewrites, RLHF preference data, guaranteed IAA calibration, and pipeline-ready JSONL/COCO delivery.
 - **03 · Managed Model Evaluation**: Continuous pre-release evaluation, hallucination and safety certification, playable MOS/CMOS speech prosody QA, regression scorecards, and targeted SFT fix packs on a `<24h` Manila overnight SLA.
-- **04 · Credentialed Domain Expert Pods**: Vetted specialist pods across Medical/Clinical (PRC-licensed MDs, RNs, PTs), Legal/Compliance (Bar-admitted attorneys), Finance/Reasoning, and Speech/Multimodal QA with blind rubric screening and zero-LLM-copy enforcement.
+- **04 · Credentialed Domain Expert Pods**: Vetted specialist pods across Medical/Clinical (HIPAA-trained, PRC-licensed MDs, RNs, PTs), Legal/Compliance (Bar-admitted attorneys), Finance/Reasoning, and Speech/Multimodal QA with blind rubric screening and zero-LLM-copy enforcement.
 
 ## Outcome Engagement Models & SLAs
 - **50-Sample Proof Before Scale**: 3-business-day delivery commitment (starting once inputs and rubric are accepted) — independent double-scored count, raw pre-adjudication agreement, Lens Receipts, rubric revision notes, and pipeline-ready JSONL before committing to scale.
@@ -21,13 +21,13 @@
 - [Taglish Code-Switching Evaluation & Free Sample](https://acesintelligence.xyz/research/taglish-code-switching-eval): Open Taglish evaluation rubric (Rubric 09), free 27-row MIT sample JSONL (`/datasets/taglish-eval-sample-v1.jsonl`), and technical benchmark note referencing Batayan (`arXiv:2502.14911`).
 - [The ACES Lens Method](https://acesintelligence.xyz/lens-method): Full specification overview of all 7 published Lenses (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, Engineer), Rubric 09 (Taglish), Lens Receipts, Evidence Status, interactive Decisive Detail Pairs, and scorer CLI.
 - [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video & Egocentric VLA, Music, Image & Document OCR, LLM/RLHF, Medical, and Legal workflows with Lens Receipt JSONL deliverables.
-- [Security & Data Handling](https://acesintelligence.xyz/security): Plain-spoken NDA-first workflow, least-privilege pod isolation, zero-LLM-copy policy, Philippine Data Privacy Act (RA 10173) alignment, and honest certification status.
-- [Privacy Policy](https://acesintelligence.xyz/privacy) & [Terms of Use](https://acesintelligence.xyz/terms): RA 10173-aligned privacy policy and website/open-rubric terms.
+- [Security & Data Handling](https://acesintelligence.xyz/security): Plain-spoken NDA-first workflow, least-privilege pod isolation, zero-LLM-copy policy, HIPAA-trained medical specialists, Philippine Data Privacy Act (RA 10173) alignment, and honest certification status.
+- [Privacy & Terms](https://acesintelligence.xyz/legal): Combined RA 10173-aligned Privacy Policy and Terms of Use (`/privacy` and `/terms` redirect here).
 - [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, document OCR verification, chart hallucination audits, bounding boxes, and GUI trajectory evaluation.
 - [Speech & Voice AI Evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation): Playable audio pairs, MOS naturalness, signed CMOS preference, and Tagalog/Taglish/multilingual code-switching QA.
 - [Egocentric Video & Robotics (VLA) Annotation](https://acesintelligence.xyz/services/egocentric-video-vla): 30 fps frame-accurate hand-object tracking, atomic grasp/release bounds, occlusion spans, and multi-workload robotics JSONL.
 - [Multilingual & SEA Code-Switching Data](https://acesintelligence.xyz/services/multilingual-sea-data): Native Tagalog, Taglish, Cebuano, Bahasa Indonesia, Malay, Vietnamese, and APAC English speech/text datasets and rubric evaluation.
-- [Medical AI Evaluation](https://acesintelligence.xyz/services/medical-ai-evaluation): Clinical triage QA, medical VLM checks, and line-cited note safety audits by PRC-licensed physicians (MDs), physical therapists (PTs), and registered nurses (RNs).
+- [Medical AI Evaluation](https://acesintelligence.xyz/services/medical-ai-evaluation): Clinical triage QA, medical VLM checks, and line-cited note safety audits by HIPAA-trained, PRC-licensed physicians (MDs), physical therapists (PTs), and registered nurses (RNs).
 - [Legal AI Evaluation](https://acesintelligence.xyz/services/legal-ai-evaluation): Contract redlining, clause-cited hallucination detection, and statutory grounding by Bar-admitted attorneys.
 - [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory separating ACES Core AI Talent & Research from the separate Business Software & Agents Studio.
 
