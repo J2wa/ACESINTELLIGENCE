@@ -518,6 +518,8 @@ img,svg{display:block;max-width:100%}
 .ocr-box.is-occluded span{background:#b45309}
 .ocr-box.is-ocr{border-color:#1548ed;background:rgba(21,72,237,.14)}
 .ocr-box.is-ocr span{background:#1548ed}
+.ocr-box.tag-bottom span{top:auto;bottom:-20px}
+.ocr-box.tag-right span{left:auto;right:-2px}
 .ocr-mini-table{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
 .ocr-mini-cell{padding:8px 10px;border-radius:9px;background:#fff;border:1px solid var(--line)}
 .ocr-mini-cell small{display:block;font:600 10px/1.2 var(--mono);text-transform:uppercase;color:var(--muted-2);margin-bottom:3px}
