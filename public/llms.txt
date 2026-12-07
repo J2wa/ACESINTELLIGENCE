@@ -27,7 +27,7 @@
 
 ## Open-Source Evaluation Standard: The ACES Lens Method
 - [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), zero-dependency scorer CLI (`scripts/score.mjs`), and worked JSONL deliverables.
-- **Core Primitives**: Domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, plus planned Clinician and Counsel Lenses), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited reason, and cross-lens **Adjudication Records**.
+- **Core Primitives**: 7 published domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, and Engineer), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited reason, and cross-lens **Adjudication Records**.
 - **Open Metrics**: **Decisive Detail Accuracy (DDA)** and **Receipt Coverage**, usable for scoring both human specialist pods and automated LLM-as-a-judge pipelines.
 
 ## Connected ACES Ecosystem Websites
