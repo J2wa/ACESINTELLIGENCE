@@ -746,21 +746,23 @@ test('trust/legal/security/about/research pages, disambiguated titles, Organizat
     const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || '';
     const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
     assert.doesNotMatch(header, /business\.acesintelligence\.xyz|agents\.acesintelligence\.xyz/i, `${rel} header keeps brand separation`);
-    for (const href of ['/privacy', '/terms', '/security', '/about', '/research']) {
-      assert.match(footer, new RegExp(`href="${href}"`), `${rel} footer links to ${href}`);
+    for (const href of ['/privacy', '/terms', '/security', '/about', '/research', 'https://x.com/acesintelHQ']) {
+      assert.match(footer, new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`), `${rel} footer links to ${href}`);
     }
+    assert.match(html, /<meta name="twitter:site" content="@acesintelHQ">/, `${rel} declares twitter:site @acesintelHQ`);
     assert.doesNotMatch(html, /\bByteDance\b|\bRWS\b/i, `${rel} keeps enterprise references anonymized`);
   }
 
-  // Homepage Organization + Person JSON-LD (Quezon City HQ, Joshua Dela Cruz, no foundingDate yet)
+  // Homepage Organization + Person JSON-LD (Quezon City HQ, Joshua Dela Cruz, foundingDate 2025, X sameAs)
   const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(indexHtml, /"foundingDate":"2025"/, 'index.html Organization has foundingDate 2025');
   assert.match(indexHtml, /"addressLocality":"Quezon City"/, 'index.html Organization has Quezon City');
   assert.match(indexHtml, /"addressRegion":"Metro Manila"/, 'index.html Organization has Metro Manila');
   assert.match(indexHtml, /"addressCountry":"PH"/, 'index.html Organization has PH country');
   assert.match(indexHtml, /"name":"Joshua Dela Cruz"/, 'index.html Organization has founder Person');
   assert.match(indexHtml, /https:\/\/www\.linkedin\.com\/in\/j2wa\//, 'index.html founder sameAs links LinkedIn');
+  assert.match(indexHtml, /https:\/\/x\.com\/acesintelHQ/, 'index.html Organization sameAs links X (@acesintelHQ)');
   assert.match(indexHtml, /"disambiguatingDescription"/, 'index.html includes name-collision disambiguatingDescription');
-  assert.doesNotMatch(indexHtml, /"foundingDate"/, 'index.html omits foundingDate until reconciled');
 
   // All 6 service pages have both Service and FAQPage JSON-LD + Quezon City provider HQ
   for (const slug of ['vlm-evaluation', 'speech-ai-evaluation', 'egocentric-video-vla', 'multilingual-sea-data', 'medical-ai-evaluation', 'legal-ai-evaluation']) {

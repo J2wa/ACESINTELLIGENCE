@@ -50,8 +50,11 @@
 - [ACES Leads Interactive Demo](https://leads.acesintelligence.xyz/demo): Public interactive CRM & lead-pipeline sandbox.
 
 ## Contact
+- Founded: 2025
 - Headquarters: Quezon City, Metro Manila, Philippines
 - Founder: Joshua Dela Cruz (`https://www.linkedin.com/in/j2wa/`)
+- LinkedIn: `https://www.linkedin.com/company/aces-intelligence/`
+- X (Twitter): `@acesintelHQ` (`https://x.com/acesintelHQ`)
 - Pilots, Retainers & Partnerships: partners@acesintelligence.xyz
 - General Inquiries: hello@acesintelligence.xyz
 - Privacy, Security & NDA: admin@acesintelligence.xyz
