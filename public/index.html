@@ -114,36 +114,36 @@
           </div>
         </div>
 
-        <!-- Hero Tab 2: Video & VLA (with live bounding boxes!) -->
+        <!-- Hero Tab 2: Video & VLA (locked keyframe snapshot with pixel-accurate bounding boxes) -->
         <div class="hero-panel" id="hpanel-video" role="tabpanel" hidden>
           <div class="hero-panel-top">
-            <span class="hero-lens-pill">Operator Lens · 30 fps VLA</span>
+            <span class="hero-lens-pill">Operator Lens · 30 fps VLA keyframe</span>
             <div class="scard-controls" style="margin:0">
               <button class="chip-toggle is-active" type="button" data-hero-video-mode="verified" aria-pressed="true">ACES Verified</button>
               <button class="chip-toggle" type="button" data-hero-video-mode="draft" aria-pressed="false">AI Draft Catch</button>
             </div>
           </div>
-          <p class="hero-panel-q">Hand–object bounding boxes &amp; reach onset</p>
-          <div class="ego-player-wrap">
-            <video muted loop playsinline controls preload="none" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4"></video>
-            <!-- Verified VLA bounding boxes -->
-            <div class="vla-box is-lhand" data-hero-vla-box="verified" style="left:15%;top:62%;width:16%;height:30%"><span>L-HAND: hold_open</span></div>
-            <div class="vla-box is-vlm" data-hero-vla-box="verified" style="left:33%;top:52%;width:35%;height:34%"><span>blue_plastic_bag</span></div>
-            <div class="vla-box is-vlm" data-hero-vla-box="verified" style="left:51%;top:22%;width:11%;height:27%"><span>amber_spray_bottles</span></div>
-            <div class="vla-box is-rhand tag-right" data-hero-vla-box="verified" style="left:66%;top:53%;width:24%;height:28%"><span>R-HAND: insert</span></div>
-            <!-- AI Draft error bounding boxes -->
-            <div class="vla-box is-err" data-hero-vla-box="draft" style="left:15%;top:62%;width:16%;height:30%" hidden><span>R-HAND [SWAPPED]</span></div>
-            <div class="vla-box is-err" data-hero-vla-box="draft" style="left:30%;top:50%;width:44%;height:36%" hidden><span>kite 0.64 [FALSE POS]</span></div>
-            <div class="vla-box is-err" data-hero-vla-box="draft" style="left:49%;top:20%;width:15%;height:30%" hidden><span>knife 0.39 [FALSE POS]</span></div>
-            <div class="ego-hud" id="hero-video-hud">
-              <strong>ACES Verified · 1.53s onset</strong>
-              <span>L-HAND hold · R-HAND insert</span>
+          <p class="hero-panel-q">Keyframe hand–object boxes &amp; grasp state</p>
+          <div class="ocr-frame" id="hero-vla-frame">
+            <img src="/video/ego-packing-poster.webp" alt="Egocentric VLA keyframe snapshot annotated with verified bimanual hand and object bounding boxes" loading="lazy">
+            <!-- Verified VLA bounding boxes locked to keyframe -->
+            <div class="vla-box is-vlm tag-right" data-hero-vla-box="verified" style="left:23.5%;top:63%;width:29.5%;height:35%"><span>blue_plastic_bag</span></div>
+            <div class="vla-box is-lhand" data-hero-vla-box="verified" style="left:29%;top:70%;width:14%;height:28%"><span>L-HAND: hold_open</span></div>
+            <div class="vla-box is-vlm tag-bottom" data-hero-vla-box="verified" style="left:58.5%;top:37.5%;width:10.5%;height:17.5%"><span>amber_spray_bottles</span></div>
+            <div class="vla-box is-rhand" data-hero-vla-box="verified" style="left:62.5%;top:27.5%;width:13%;height:17%"><span>R-HAND: grasp_bottle</span></div>
+            <!-- AI Draft error bounding boxes locked to keyframe -->
+            <div class="vla-box is-err tag-right" data-hero-vla-box="draft" style="left:23.5%;top:63%;width:30%;height:35%" hidden><span>kite 0.64 [FALSE POS]</span></div>
+            <div class="vla-box is-err" data-hero-vla-box="draft" style="left:29%;top:70%;width:14%;height:28%" hidden><span>R-HAND [SWAPPED]</span></div>
+            <div class="vla-box is-err tag-bottom" data-hero-vla-box="draft" style="left:57.5%;top:35%;width:13.5%;height:21%" hidden><span>knife 0.39 [FALSE POS]</span></div>
+            <div class="ego-hud is-top" id="hero-video-hud">
+              <strong>ACES Verified · Frame 1.70s</strong>
+              <span>L-HAND hold · R-HAND grasp</span>
             </div>
           </div>
-          <p class="hero-panel-sub" id="hero-video-note">Purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and trimmed 0.43s idle hover.</p>
+          <p class="hero-panel-sub" id="hero-video-note">Annotated keyframe snapshot: purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and verified bimanual grasp state.</p>
           <div class="hero-console-foot">
-            <span>Operator Lens · observed</span>
-            <a href="#samples" data-open-sample="video">Inspect action frames ↓</a>
+            <span>Operator Lens · keyframe snapshot</span>
+            <a href="#samples" data-open-sample="video">Inspect full video &amp; scrubber ↓</a>
           </div>
         </div>
 
@@ -385,14 +385,10 @@
           <div class="scard-controls">
             <button class="chip-toggle" type="button" data-ego-jump="1.10">Idle hover (1.10s)</button>
             <button class="chip-toggle is-active" type="button" data-ego-jump="1.53">Reach onset (1.53s)</button>
-            <button class="chip-toggle is-active" type="button" data-ego-marker-toggle aria-pressed="true">Boxes &amp; markers: ON</button>
+            <button class="chip-toggle is-active" type="button" data-ego-marker-toggle aria-pressed="true">Onset marker: ON</button>
           </div>
           <div class="ego-player-wrap">
             <video id="home-ego-video" muted playsinline controls preload="none" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4"></video>
-            <div class="vla-box is-lhand" data-stage-vla-box style="left:15%;top:62%;width:16%;height:30%"><span>L-HAND: hold_open</span></div>
-            <div class="vla-box is-vlm" data-stage-vla-box style="left:33%;top:52%;width:35%;height:34%"><span>blue_plastic_bag</span></div>
-            <div class="vla-box is-vlm" data-stage-vla-box style="left:51%;top:22%;width:11%;height:27%"><span>amber_spray_bottles</span></div>
-            <div class="vla-box is-rhand tag-right" data-stage-vla-box style="left:66%;top:53%;width:24%;height:28%"><span>R-HAND: insert</span></div>
             <div class="ego-hud" id="home-ego-hud">
               <strong>Operator Lens · Onset 1.53s</strong>
               <span>Contact 1.70s · Release 2.97s</span>
@@ -406,7 +402,7 @@
         </div>
         <div class="stage-info">
           <h4>Egocentric Video &amp; VLA · Action boundaries</h4>
-          <p class="scard-lead">Scrub the first-person hand–object clip to compare idle hover (<code>1.10s</code>) against purposeful reach onset (<code>1.53s</code>) with verified bimanual bounding boxes.</p>
+          <p class="scard-lead">Scrub the first-person hand–object clip to compare idle hover (<code>1.10s</code>) against purposeful reach onset (<code>1.53s</code>) with time-synced action markers.</p>
           <div class="lens-qa">
             <div class="lens-qa-row"><b>1. Produced</b>AI draft span <code>[1.10, 3.40]</code> absorbing 0.43s idle hover plus swapped L/R hand boxes and COCO false positives.</div>
             <div class="lens-qa-row"><b>2. Caught</b>Tightened to <code>[1.53, 2.97]</code> at 30 fps (contact <code>1.70s</code>) and verified bimanual hand–object bounding boxes.</div>

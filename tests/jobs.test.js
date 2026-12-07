@@ -607,6 +607,9 @@ test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media asset
   assert.match(indexHtml, /data-reveal-verdict="hero-speech"/, 'hero speech includes reveal verdict control');
   assert.match(indexHtml, /data-hero-vla-box="verified"/, 'hero Video & VLA tab includes verified bounding boxes');
   assert.match(indexHtml, /data-hero-vla-box="draft"/, 'hero Video & VLA tab includes AI draft error bounding boxes');
+  const heroVideoPanel = indexHtml.match(/id="hpanel-video"[\s\S]*?<\/div>\s*<!-- Hero Tab 3/)?.[0] || '';
+  assert.match(heroVideoPanel, /<img src="\/video\/ego-packing-poster\.webp"/, 'hero Video & VLA tab renders static keyframe snapshot');
+  assert.doesNotMatch(heroVideoPanel, /<video\b/i, 'hero Video & VLA tab does not embed a playable video under static boxes');
   assert.match(indexHtml, /\/images\/ocr-invoice-sample\.png/, 'homepage Image & OCR uses dedicated invoice PNG');
   assert.doesNotMatch(indexHtml, /ego-packing-ocr-frame\.jpg/, 'homepage Image & OCR does not reuse egocentric video frame');
 

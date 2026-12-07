@@ -152,11 +152,11 @@
       });
       if (heroVideoHud && heroVideoNote) {
         if (mode === 'draft') {
-          heroVideoHud.innerHTML = '<strong>AI Draft · 1.10s onset</strong><span>+0.43s hover · R-HAND swap</span>';
-          heroVideoNote.innerHTML = 'AI draft hallucinated COCO labels (<code>knife 0.39</code>, <code>kite 0.64</code>), swapped <code>L-HAND</code> to <code>R-HAND</code>, and included 0.43s idle hover.';
+          heroVideoHud.innerHTML = '<strong>AI Draft · Frame 1.70s</strong><span>R-HAND swap · 2 false pos</span>';
+          heroVideoNote.innerHTML = 'AI draft hallucinated COCO labels (<code>knife 0.39</code>, <code>kite 0.64</code>) and swapped <code>L-HAND</code> to <code>R-HAND</code> on the keyframe.';
         } else {
-          heroVideoHud.innerHTML = '<strong>ACES Verified · 1.53s onset</strong><span>L-HAND hold · R-HAND insert</span>';
-          heroVideoNote.innerHTML = 'Purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and trimmed 0.43s idle hover.';
+          heroVideoHud.innerHTML = '<strong>ACES Verified · Frame 1.70s</strong><span>L-HAND hold · R-HAND grasp</span>';
+          heroVideoNote.innerHTML = 'Annotated keyframe snapshot: purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and verified bimanual grasp state.';
         }
       }
       track('sample_opened', { sample: 'hero-video-' + mode, surface: 'hero' });
@@ -266,7 +266,6 @@
   const egoTime = document.getElementById('home-ego-time');
   const egoHud = document.getElementById('home-ego-hud');
   const egoMarkerBtn = document.querySelector('[data-ego-marker-toggle]');
-  const stageVlaBoxes = [...document.querySelectorAll('[data-stage-vla-box]')];
   let markerOn = true;
 
   const updateEgoHud = (t) => {
@@ -310,9 +309,8 @@
       markerOn = !markerOn;
       egoMarkerBtn.classList.toggle('is-active', markerOn);
       egoMarkerBtn.setAttribute('aria-pressed', String(markerOn));
-      egoMarkerBtn.textContent = markerOn ? 'Boxes & markers: ON' : 'Boxes & markers: OFF';
+      egoMarkerBtn.textContent = markerOn ? 'Onset marker: ON' : 'Onset marker: OFF';
       egoHud.hidden = !markerOn;
-      stageVlaBoxes.forEach((box) => { box.hidden = !markerOn; });
     });
   }
 
