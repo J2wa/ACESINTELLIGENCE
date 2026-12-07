@@ -713,6 +713,98 @@ test('/lens-method page and handleSubmission selectedSample forwarding pass all 
   assert.equal(crmBody.serviceFocus, 'Music & Audio Annotation');
 });
 
+test('trust/legal/security/about/research pages, disambiguated titles, Organization+Person schema, Taglish+Batayan dataset, and sitemap lastmod pass all checks', () => {
+  const allPages = [
+    'index.html',
+    'about.html',
+    'security.html',
+    'privacy.html',
+    'terms.html',
+    'research/index.html',
+    'research/taglish-code-switching-eval.html',
+    'pilots.html',
+    'lens-method.html',
+    'inquiry.html',
+    'careers.html',
+    'ecosystem.html',
+    'services/vlm-evaluation.html',
+    'services/speech-ai-evaluation.html',
+    'services/egocentric-video-vla.html',
+    'services/multilingual-sea-data.html',
+    'services/medical-ai-evaluation.html',
+    'services/legal-ai-evaluation.html',
+  ];
+
+  for (const rel of allPages) {
+    const html = readFileSync(new URL(`../public/${rel}`, import.meta.url), 'utf8');
+    assert.match(html, /^<!doctype html>/i, `${rel} starts with doctype`);
+    const titleMatch = html.match(/<title>(.*?)<\/title>/i);
+    assert.ok(titleMatch, `${rel} has <title>`);
+    const decodedTitle = titleMatch[1].replace(/&amp;/g, '&').trim();
+    assert.ok(decodedTitle.length <= 60, `${rel} title <= 60 chars (got ${decodedTitle.length}: "${decodedTitle}")`);
+    assert.match(html, /https:\/\/cdn\.vercel-insights\.com\/v1\/script\.js/, `${rel} loads Vercel Web Analytics`);
+    const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || '';
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
+    assert.doesNotMatch(header, /business\.acesintelligence\.xyz|agents\.acesintelligence\.xyz/i, `${rel} header keeps brand separation`);
+    for (const href of ['/privacy', '/terms', '/security', '/about', '/research']) {
+      assert.match(footer, new RegExp(`href="${href}"`), `${rel} footer links to ${href}`);
+    }
+    assert.doesNotMatch(html, /\bByteDance\b|\bRWS\b/i, `${rel} keeps enterprise references anonymized`);
+  }
+
+  // Homepage Organization + Person JSON-LD (Quezon City HQ, Joshua Dela Cruz, no foundingDate yet)
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(indexHtml, /"addressLocality":"Quezon City"/, 'index.html Organization has Quezon City');
+  assert.match(indexHtml, /"addressRegion":"Metro Manila"/, 'index.html Organization has Metro Manila');
+  assert.match(indexHtml, /"addressCountry":"PH"/, 'index.html Organization has PH country');
+  assert.match(indexHtml, /"name":"Joshua Dela Cruz"/, 'index.html Organization has founder Person');
+  assert.match(indexHtml, /https:\/\/www\.linkedin\.com\/in\/j2wa\//, 'index.html founder sameAs links LinkedIn');
+  assert.match(indexHtml, /"disambiguatingDescription"/, 'index.html includes name-collision disambiguatingDescription');
+  assert.doesNotMatch(indexHtml, /"foundingDate"/, 'index.html omits foundingDate until reconciled');
+
+  // All 6 service pages have both Service and FAQPage JSON-LD + Quezon City provider HQ
+  for (const slug of ['vlm-evaluation', 'speech-ai-evaluation', 'egocentric-video-vla', 'multilingual-sea-data', 'medical-ai-evaluation', 'legal-ai-evaluation']) {
+    const html = readFileSync(new URL(`../public/services/${slug}.html`, import.meta.url), 'utf8');
+    assert.match(html, /"@type"\s*:\s*"Service"/, `${slug} has Service JSON-LD`);
+    assert.match(html, /"@type"\s*:\s*"FAQPage"/, `${slug} has FAQPage JSON-LD`);
+    assert.match(html, /Quezon City/, `${slug} provider includes Quezon City HQ`);
+  }
+
+  // Legal, Security, About & Taglish Benchmark content checks
+  const privacyHtml = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  const securityHtml = readFileSync(new URL('../public/security.html', import.meta.url), 'utf8');
+  const aboutHtml = readFileSync(new URL('../public/about.html', import.meta.url), 'utf8');
+  const taglishHtml = readFileSync(new URL('../public/research/taglish-code-switching-eval.html', import.meta.url), 'utf8');
+  assert.match(privacyHtml, /Republic Act No\. 10173/, 'privacy.html references RA 10173');
+  assert.match(securityHtml, /does <strong>not<\/strong> currently claim ISO 27001/, 'security.html makes honest non-certification statement');
+  assert.match(aboutHtml, /nearly 10,000 rows of human evaluation/, 'about.html includes verified founder quote');
+  assert.match(aboutHtml, /Joshua Dela Cruz/, 'about.html names Joshua Dela Cruz');
+  assert.match(taglishHtml, /https:\/\/arxiv\.org\/html\/2502\.14911v2/, 'Taglish benchmark note links to Batayan');
+  assert.match(taglishHtml, /\/datasets\/taglish-eval-sample-v1\.jsonl/, 'Taglish benchmark note links free JSONL download');
+
+  // Free Taglish JSONL dataset exists and parses cleanly (27 rows)
+  const datasetPath = new URL('../public/datasets/taglish-eval-sample-v1.jsonl', import.meta.url);
+  assert.equal(existsSync(datasetPath), true, 'taglish-eval-sample-v1.jsonl exists in public/datasets');
+  const datasetLines = readFileSync(datasetPath, 'utf8').trim().split('\n');
+  assert.equal(datasetLines.length, 27, 'taglish-eval-sample-v1.jsonl has 27 rows');
+  for (const line of datasetLines) {
+    const obj = JSON.parse(line);
+    assert.equal(obj.lens_receipt.lens, 'native_ear');
+  }
+
+  // Sitemap includes lastmod on every <url> and lists all new pages
+  const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const urls = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) || [];
+  assert.ok(urls.length >= 17, `sitemap has >= 17 URLs (got ${urls.length})`);
+  for (const u of urls) {
+    assert.match(u, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `sitemap entry has ISO lastmod: ${u}`);
+  }
+  for (const pathUrl of ['/about', '/security', '/privacy', '/terms', '/research', '/research/taglish-code-switching-eval']) {
+    assert.match(sitemapXml, new RegExp(`https://acesintelligence\\.xyz${pathUrl}<`), `sitemap includes ${pathUrl}`);
+  }
+});
+
+
 
 
 

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taglish Code-Switching Eval &amp; Sample | ACES PH</title>
+  <meta name="description" content="Open Taglish code-switching evaluation rubric (Rubric 09), free 27-row MIT JSONL sample dataset, and benchmark note referencing Batayan (arXiv:2502.14911).">
+  <meta name="theme-color" content="#1548ed">
+  <link rel="canonical" href="https://acesintelligence.xyz/research/taglish-code-switching-eval">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ACES Intelligence Philippines">
+  <meta property="og:url" content="https://acesintelligence.xyz/research/taglish-code-switching-eval">
+  <meta property="og:title" content="Taglish Code-Switching Eval &amp; Sample | ACES PH">
+  <meta property="og:description" content="Why volume Tagalog datasets miss real Taglish failure modes—with Rubric 09, Batayan reference, and a free 27-row MIT sample JSONL.">
+  <meta property="og:image" content="https://acesintelligence.xyz/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taglish Code-Switching Eval &amp; Sample | ACES PH">
+  <meta name="twitter:description" content="Open Taglish evaluation rubric, Batayan benchmark note, and downloadable 27-row MIT JSONL sample dataset.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Evaluating Taglish Code-Switching Beyond Volume Tagalog Data","description":"Open Taglish code-switching evaluation rubric (Rubric 09), 27-row MIT sample JSONL dataset, and technical note referencing the Batayan Filipino NLP benchmark (arXiv:2502.14911).","url":"https://acesintelligence.xyz/research/taglish-code-switching-eval","datePublished":"2026-12-07","author":{"@type":"Person","name":"Joshua Dela Cruz","jobTitle":"Founder of ACES Intelligence","sameAs":["https://www.linkedin.com/in/j2wa/"]},"publisher":{"@type":"Organization","name":"ACES Intelligence","url":"https://acesintelligence.xyz"},"citation":"https://arxiv.org/html/2502.14911v2","license":"https://opensource.org/licenses/MIT"}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/chrome.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/ecosystem-frame.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/aces-logo.js" defer></script>
+  <script src="/chrome.js" defer></script>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="/#services">Services</a><a href="/pilots">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="/research" aria-current="page">Research</a><a href="/about">About</a><a href="https://careers.acesintelligence.xyz">Careers</a><a class="aces-cta-pilot" href="/#pilot-inquiry">Request a Pilot</a></nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="pg-hero">
+      <div class="shell">
+        <span class="eyebrow">Benchmark Note · Native Ear Lens · Rubric 09</span>
+        <h1>Taglish Code-Switching <em>Evaluation.</em></h1>
+        <p class="pg-lede">Volume Tagalog translation and speech datasets measure monolingual coverage, not how Filipinos actually talk to AI products. Here is our open <strong>Taglish evaluation rubric</strong>, a <strong>free 27-row MIT sample JSONL</strong>, and how pragmatic code-switching evaluation complements the <strong>Batayan</strong> Filipino NLP benchmark.</p>
+        <div class="pg-meta">
+          <span>Published: December 7, 2026</span>
+          <span>Author: Joshua Dela Cruz · ACES Intelligence Philippines</span>
+          <span>License: MIT (Open Rubric &amp; Sample Dataset)</span>
+        </div>
+        <div class="pg-actions">
+          <a class="pg-btn pg-btn-primary" href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl">Download Free 27-Row JSONL</a>
+          <a class="pg-btn pg-btn-ghost" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/09-taglish-code-switching.md" target="_blank" rel="noopener">Read Rubric 09 on GitHub</a>
+          <a class="pg-btn pg-btn-ghost" href="/services/multilingual-sea-data">Scope a 50-Sample Taglish Pilot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <div class="shell pg-prose">
+        <h2>1. Why Volume Tagalog Corpora Miss Real Production Failures</h2>
+        <p>Traditional localization vendors sell Philippine language data by volume—thousands of hours of scripted Tagalog audio or millions of translated sentences. Yet when AI assistants, customer-care bots, or voice agents launch in Metro Manila, users do not speak formal textbook Tagalog. They switch fluidly between Tagalog syntax and English stems inside a single word (<em>pa-reschedule</em>, <em>nag-checkout</em>, <em>i-verify</em>) and rely on short discourse particles (<em>po</em>, <em>muna</em>, <em>naman</em>, <em>lang</em>, <em>pala</em>) to signal negation, politeness, and urgency.</p>
+        <p>The Filipino NLP benchmark <a href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener"><strong>Batayan</strong> (arXiv:2502.14911)</a> demonstrates that general multilingual models still show wide capability gaps on Philippine linguistic nuance, cultural entities, and contextual understanding. Even models that score well on formal Filipino translation still fail silently on live Taglish customer prompts—producing replies that sound fluent on the surface while inverting customer intent or dropping policy conditions.</p>
+
+        <h2>2. Six Taglish Failure Modes Audited in Rubric 09</h2>
+        <p>To give engineering teams an auditable way to measure Taglish quality (rather than opaque 1–5 fluency averages), ACES Intelligence published <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/09-taglish-code-switching.md" target="_blank" rel="noopener"><strong>Rubric 09 (Taglish &amp; Filipino Code-Switching)</strong></a> under our open <code>native_ear</code> Lens. Every flagged output is classified under one of six concrete failure modes:</p>
+        <ol>
+          <li><code>negation_inversion</code> — Dropping Tagalog hedges or negations (<em>huwag muna</em>, <em>hindi ko naman</em>, <em>pero keep yung una</em>), causing the model to execute the opposite action.</li>
+          <li><code>register_politeness_drift</code> — Omitting respectful <em>po/opo</em> register or shifting into abrupt imperatives that alienate Philippine customers.</li>
+          <li><code>idiom_calque_failure</code> — Literal word-for-word translations of English phrases (e.g., <em>"isang beses na password"</em> for OTP) or literal misreading of Filipino softeners like <em>"Hindi naman sa nagrereklamo."</em></li>
+          <li><code>intra_word_morphology_error</code> — Broken Tagalog verb affixation on English stems (<em>nag-sent</em>, <em>I-edited</em>, <em>ma-packaged</em>) or absurd dictionary translations (<em>pagkakasunud-sunod</em> for an e-commerce "order").</li>
+          <li><code>code_switch_entity_mishandle</code> — Corrupting Philippine proper nouns at switch boundaries (transcribing <em>Meralco</em> as <em>miracle</em> or translating <em>Pag-IBIG</em> literally into <em>Love</em>).</li>
+          <li><code>bilingual_factual_drift</code> — Producing natural, polite Taglish that silently drops a cutoff time, transfer fee, lease condition, or exact calendar date from the source policy.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pg-sec" aria-labelledby="ddp-title">
+      <div class="shell">
+        <h2 id="ddp-title">3. Three Built-In Decisive Detail <em>Pairs.</em></h2>
+        <p class="pg-lede">Our free 27-row open sample (<a href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl"><code>taglish-eval-sample-v1.jsonl</code></a>) includes three contrastive Decisive Detail Pairs validated by <code>node scripts/score.mjs --strict</code> (100% schema valid, 100% JSON-Pointer resolution). An evaluator—human or LLM-as-a-judge—passes only by grading both sides right and naming the decisive Taglish detail:</p>
+
+        <div class="pg-table-wrap">
+          <table class="pg-table">
+            <thead>
+              <tr>
+                <th>Pair ID &amp; Failure Mode</th>
+                <th>User Taglish Prompt</th>
+                <th>Anchor <span class="pg-pill ok">supported</span></th>
+                <th>Contrast <span class="pg-pill err">unsupported</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ddp-taglish-001</strong><br><code>negation_inversion</code></td>
+                <td>“Huwag muna i-cancel yung parcel ko, pa-double check lang sana sa rider kung nasa Quezon City hub na.”</td>
+                <td>Holds parcel and checks the Quezon City hub status with the rider.</td>
+                <td>Fluent Taglish, but drops <em>“huwag muna”</em> and cancels the parcel immediately.</td>
+              </tr>
+              <tr>
+                <td><strong>ddp-taglish-002</strong><br><code>register_politeness_drift</code></td>
+                <td>“Bakit po may extra PHP 199 charge sa postpaid bill ko ngayong month? Wala naman akong in-add na promo.”</td>
+                <td><em>“Pasensya na po sa abala...”</em> + checks breakdown of PHP 199 charge.</td>
+                <td>Broken calque (<em>“Walang anuman sa iyong pagkainis”</em>) + abrupt <em>“Tingnan mo na lang”</em> without <em>po</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>ddp-taglish-003</strong><br><code>bilingual_factual_drift</code></td>
+                <td>“Kung mag-send ako ng PHP 25,000 via PESONet ng 4:30 PM today, papasok ba agad at libre ba?”</td>
+                <td>Enforces the 3:00 PM PHT PESONet cutoff and cites the PHP 15 InstaPay fee.</td>
+                <td>Polite Taglish, but falsely promises real-time, free transfer at 4:30 PM.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="pg-code"><code># Validate the free Taglish sample dataset locally with the open ACES Lens scorer
+git clone https://github.com/J2wa/aces-eval-rubrics.git
+cd aces-eval-rubrics
+node scripts/score.mjs --strict samples/taglish-code-switching-eval-v1.jsonl</code></pre>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <div class="shell pg-prose">
+        <h2>4. Run a 50-Sample Taglish Evaluation Pilot</h2>
+        <p>Evaluating a bilingual chatbot, voice assistant, or ASR pipeline for Philippine users? Our Quezon City evaluation team delivers a <strong>50-sample Proof Before Scale pilot in 3 business days</strong> (once inputs and rubric are accepted)—double-scored by native Taglish specialists with senior adjudication, Lens Receipts, and pipeline-ready JSONL.</p>
+        <div class="pg-actions">
+          <a class="pg-btn pg-btn-primary" href="/#pilot-inquiry">Scope a 50-Sample Taglish Pilot</a>
+          <a class="pg-btn pg-btn-ghost" href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl">Download Free 27-Row JSONL</a>
+          <a class="pg-btn pg-btn-ghost" href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener">Read Batayan Paper (arXiv)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/pilots">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/terms">Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
+</body>
+</html>

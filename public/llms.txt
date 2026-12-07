@@ -1,6 +1,6 @@
-# ACES Intelligence
+# ACES Intelligence Philippines
 
-> AI-Native Data Collection, Annotation, Model Evaluation & Domain Verification — "Sell the outcome, not annotator hours." Founded in the Philippines, serving frontier AI labs and enterprises globally.
+> AI-Native Data Collection, Annotation, Model Evaluation & Domain Verification — "Sell the outcome, not annotator hours." Headquartered in Quezon City, Metro Manila, Philippines (`acesintelligence.xyz`), founded by Joshua Dela Cruz, serving AI teams globally. Unrelated to mortgage quality-control software using a similar name.
 
 ## Four AI Pillars
 - **01 · Data Collection**: Hard-to-synthesize multimodal and real-world capture — 30fps egocentric video & VLA hand–object demonstrations, accented/code-switched speech with real acoustic noise, expert-authored adversarial seeds, and complex document corpora.
@@ -9,15 +9,20 @@
 - **04 · Credentialed Domain Expert Pods**: Vetted specialist pods across Medical/Clinical (PRC-licensed MDs, RNs, PTs), Legal/Compliance (Bar-admitted attorneys), Finance/Reasoning, and Speech/Multimodal QA with blind rubric screening and zero-LLM-copy enforcement.
 
 ## Outcome Engagement Models & SLAs
-- **50-Sample Proof Before Scale**: 3 business days · fixed diagnostic, written rationales, rubric revision notes, and pipeline-ready JSONL before committing to scale.
-- **Gold Dataset & Collection Packs**: Fixed per-verified-unit / milestone SLA with guaranteed IAA thresholds and 2-pass senior adjudication.
+- **50-Sample Proof Before Scale**: 3-business-day delivery commitment (starting once inputs and rubric are accepted) — independent double-scored count, raw pre-adjudication agreement, Lens Receipts, rubric revision notes, and pipeline-ready JSONL before committing to scale.
+- **Gold Dataset & Collection Packs**: Fixed per-verified-unit / milestone SLA with calibrated IAA thresholds and 2-pass senior adjudication.
 - **Managed Pre-Release Eval Retainer**: Monthly continuous regression gating and fix packs on a `<24h` Manila overnight turnaround SLA.
-- **Dedicated Regulated Specialist Pod**: Reserved Medical, Legal, VLM, or Speech pod with signed compliance QA and NDA boundary (`admin@acesintelligence.xyz`).
+- **Dedicated Regulated Specialist Pod**: Reserved Medical, Legal, VLM, or Speech pod under Mutual NDA and operational controls documented at `/security`.
 
 ## Key Pages
-- [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher, 8 inspectable multimodal & domain samples (Speech, Image & Document OCR, Egocentric Video & VLA, Music, Legal, Medical, Finance, Software/AI Agents), 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
-- [The ACES Lens Method](https://acesintelligence.xyz/lens-method): Full specification overview of all 7 published Lenses (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, Engineer), Lens Receipts, Evidence Status, interactive Decisive Detail Pairs, and scorer CLI.
+- [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher (real-voice Speech, locked keyframe VLA bounding boxes, dedicated commercial-invoice Document OCR, Finance), Master–Detail 8-sample stage, 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
+- [About & Founder](https://acesintelligence.xyz/about): Joshua Dela Cruz (Founder of ACES Intelligence, Quezon City, Metro Manila), verified nearly-10,000-row human-evaluation QA background, transparent pilot reporting standard, and Manila overnight ops.
+- [Research & Benchmarks](https://acesintelligence.xyz/research): Canonical root-domain hub for ACES Lens benchmarks, open rubrics, free JSONL sample datasets, and technical QA notes.
+- [Taglish Code-Switching Evaluation & Free Sample](https://acesintelligence.xyz/research/taglish-code-switching-eval): Open Taglish evaluation rubric (Rubric 09), free 27-row MIT sample JSONL (`/datasets/taglish-eval-sample-v1.jsonl`), and technical benchmark note referencing Batayan (`arXiv:2502.14911`).
+- [The ACES Lens Method](https://acesintelligence.xyz/lens-method): Full specification overview of all 7 published Lenses (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, Engineer), Rubric 09 (Taglish), Lens Receipts, Evidence Status, interactive Decisive Detail Pairs, and scorer CLI.
 - [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video & Egocentric VLA, Music, Image & Document OCR, LLM/RLHF, Medical, and Legal workflows with Lens Receipt JSONL deliverables.
+- [Security & Data Handling](https://acesintelligence.xyz/security): Plain-spoken NDA-first workflow, least-privilege pod isolation, zero-LLM-copy policy, Philippine Data Privacy Act (RA 10173) alignment, and honest certification status.
+- [Privacy Policy](https://acesintelligence.xyz/privacy) & [Terms of Use](https://acesintelligence.xyz/terms): RA 10173-aligned privacy policy and website/open-rubric terms.
 - [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, document OCR verification, chart hallucination audits, bounding boxes, and GUI trajectory evaluation.
 - [Speech & Voice AI Evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation): Playable audio pairs, MOS naturalness, signed CMOS preference, and Tagalog/Taglish/multilingual code-switching QA.
 - [Egocentric Video & Robotics (VLA) Annotation](https://acesintelligence.xyz/services/egocentric-video-vla): 30 fps frame-accurate hand-object tracking, atomic grasp/release bounds, occlusion spans, and multi-workload robotics JSONL.
@@ -27,15 +32,16 @@
 - [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory separating ACES Core AI Talent & Research from the separate Business Software & Agents Studio.
 
 ## Open-Source Evaluation Standard: The ACES Lens Method
-- [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), zero-dependency scorer CLI (`scripts/score.mjs`), and worked JSONL deliverables.
+- [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), zero-dependency scorer CLI (`scripts/score.mjs`), 9 rubrics (including Rubric 09 Taglish), and 47 validated sample Lens Receipts.
+- [Free Taglish Eval Sample Dataset (27 rows, MIT)](https://acesintelligence.xyz/datasets/taglish-eval-sample-v1.jsonl): Direct JSONL download with 3 Decisive Detail Pairs and Lens Receipts.
 - **Core Primitives**: 7 published domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, and Engineer), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited reason, and cross-lens **Adjudication Records**.
 - **Open Metrics**: **Decisive Detail Accuracy (DDA)** and **Receipt Coverage**, usable for scoring both human specialist pods and automated LLM-as-a-judge pipelines.
 
 ## Connected ACES Ecosystem Websites
 
-### Core AI Talent & Research (Supporting ACES Intelligence)
+### Core AI Talent & Newsroom (Supporting ACES Intelligence)
 - [ACES Careers](https://careers.acesintelligence.xyz/): Live open roles and credentialed domain specialist talent pool (remote, Philippines & global).
-- [ACES News](https://news.acesintelligence.xyz/): Official newsroom, founder's notes from Joshua Dela Cruz, open AI evaluation research notes, and RSS feed (`https://news.acesintelligence.xyz/feed.xml`).
+- [ACES News](https://news.acesintelligence.xyz/): Company announcements, launches, hiring updates, and RSS feed (`https://news.acesintelligence.xyz/feed.xml`). Technical benchmarks and rubrics live canonically at `https://acesintelligence.xyz/research`.
 
 ### Business Software & Agents Studio (Separate Commercial Studio)
 *Operated separately from ACES Intelligence's enterprise AI data collection, annotation, and model evaluation practice:*
@@ -44,8 +50,10 @@
 - [ACES Leads Interactive Demo](https://leads.acesintelligence.xyz/demo): Public interactive CRM & lead-pipeline sandbox.
 
 ## Contact
+- Headquarters: Quezon City, Metro Manila, Philippines
+- Founder: Joshua Dela Cruz (`https://www.linkedin.com/in/j2wa/`)
 - Pilots, Retainers & Partnerships: partners@acesintelligence.xyz
 - General Inquiries: hello@acesintelligence.xyz
-- NDA & Confidential Data Handling: admin@acesintelligence.xyz
+- Privacy, Security & NDA: admin@acesintelligence.xyz
 - Press & Editorial: press@acesintelligence.xyz
 - Careers: careers@acesintelligence.xyz
