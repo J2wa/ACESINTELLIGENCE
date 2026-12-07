@@ -21,8 +21,18 @@
           cmos_scale: '+ favors first clip, - favors second clip',
           preferred: 'clip_d',
           timestamp_flag: '0:01.8',
-          rationale: 'Clip D flows as one phrase; Clip C breaks at 0:01.8.'
+          rationale: 'Real human narration: Clip D flows as one phrase; Clip C drops into a 0.55s mid-phrase pause at 0:01.8.'
         }
+      },
+      lens_receipt: {
+        lens: 'native_ear',
+        claim_ref: '/deliverable/ab_comparison/preferred',
+        verdict: 'supported',
+        evidence_refs: ['/deliverable/ab_comparison/timestamp_flag', '/deliverable/ab_comparison/rationale'],
+        evidence_status: { '/deliverable/ab_comparison/timestamp_flag': 'observed', '/deliverable/ab_comparison/rationale': 'observed' },
+        decisive_detail: 'Clip C inserts an abrupt 0.55s mid-phrase pause at 0:01.8; Clip D maintains natural human narration flow.',
+        gap: null,
+        adjudication: null
       }
     },
     video: {
@@ -45,16 +55,26 @@
         affordances: ['graspable_bottle_body', 'flexible_bag_opening'],
         pre_condition: 'Three amber spray bottles stand upright on shelf 2; blue plastic bag held open in left hand.',
         post_condition: 'Spray bottles inserted upright into blue plastic bag; shelf 2 left edge cleared.'
+      },
+      lens_receipt: {
+        lens: 'operator',
+        claim_ref: '/deliverable/time_range_sec',
+        verdict: 'supported',
+        evidence_refs: ['/deliverable/left_hand', '/deliverable/right_hand'],
+        evidence_status: { '/deliverable/left_hand': 'observed', '/deliverable/right_hand': 'observed' },
+        decisive_detail: 'Purged COCO false positives and trimmed idle pre-reach hover to align exact bimanual grasp onset and insertion.',
+        gap: null,
+        adjudication: null
       }
     },
     music: {
       task_id: 'pilot-music-014',
-      modality: 'music_structure_and_tags',
+      modality: 'music_structure_and_listener_lens',
       excerpt_seconds: 50.4,
       specialist_role: 'Music & Generative Audio Annotation Specialist',
       qa_tier: '2-pass_ear_verified',
       turnaround_sla: '3_business_days',
-      human_catch: 'Shifted Bridge boundary from 0:32.0 to 0:31.2 on synth pad entry',
+      human_catch: 'Shifted Bridge boundary from 0:32.0 to 0:31.2 on synth pad entry; paired with Listener Lens search-fit audit',
       deliverable: {
         sections: [
           { section: 'verse', start_sec: 0.0, end_sec: 12.0, instruments: ['clean_guitar', 'bass', 'light_drums'], mood: 'reflective', tempo_bpm: 100 },
@@ -62,26 +82,51 @@
           { section: 'bridge', start_sec: 31.2, end_sec: 50.4, instruments: ['synth_pad', 'bass', 'sparse_drums'], mood: 'subdued', feel: 'half_time' }
         ],
         boundary_corrections: [{ section: 'bridge', draft_start_sec: 32.0, verified_start_sec: 31.2 }]
+      },
+      lens_receipt: {
+        lens: 'listener',
+        claim_ref: '/deliverable/boundary_corrections/0',
+        verdict: 'supported',
+        evidence_refs: ['/deliverable/sections/2'],
+        evidence_status: { '/deliverable/sections/2': 'observed' },
+        decisive_detail: 'Synth pad entry and half-time groove shift occur at 0:31.2, 0.8s earlier than the AI beat-grid split at 0:32.0.',
+        gap: null,
+        adjudication: null
       }
     },
     image: {
       task_id: 'pilot-image-031',
-      modality: 'image_bbox_verification',
-      resolution: [1000, 600],
+      modality: 'image_bbox_and_document_ocr',
+      resolution: [1280, 720],
       specialist_role: 'Multimodal & VLM QA Lead',
       qa_tier: 'gold_set_adjudicated',
       turnaround_sla: '3_business_days',
-      human_catch: 'Tightened parcel bbox to exclude empty counter; quarantined occluded object',
+      human_catch: 'Purged knife false positive, quarantined occluded rear bottle as unknown_occluded, and verified scene & table OCR text',
       deliverable: {
         objects: [
-          { label: 'parcel', status: 'verified', bbox_xyxy: [160, 120, 460, 480], draft_bbox_xyxy: [120, 90, 540, 510] },
-          { label: 'unknown_occluded', status: 'flagged_for_review', bbox_xyxy: [680, 330, 840, 450], note: 'Only top visible; class withheld for second review.' }
+          { label: 'amber_spray_bottles', status: 'verified', bbox_xyxy: [652, 158, 780, 346], draft_bbox_xyxy: [602, 130, 870, 374] },
+          { label: 'unknown_occluded', status: 'flagged_for_review', bbox_xyxy: [742, 151, 845, 331], note: 'Rear bottle partially occluded behind amber bottles; class withheld.' }
+        ],
+        ocr_verified: [
+          { field: 'scene_label_1', text: 'SOS', status: 'observed' },
+          { field: 'scene_label_2', text: 'KWIK', status: 'observed' },
+          { field: 'FY25 Operating Margin', draft: '24.5%', verified: '11.8%', status: 'observed' }
         ]
+      },
+      lens_receipt: {
+        lens: 'analyst',
+        claim_ref: '/deliverable/ocr_verified/2',
+        verdict: 'partially_supported',
+        evidence_refs: ['/deliverable/objects/0', '/deliverable/objects/1', '/deliverable/ocr_verified/2'],
+        evidence_status: { '/deliverable/objects/0': 'observed', '/deliverable/objects/1': 'observed', '/deliverable/ocr_verified/2': 'observed' },
+        decisive_detail: 'Tightened bounding box, quarantined occluded rear bottle, and fixed table OCR Operating Margin from 24.5% to 11.8%.',
+        gap: 'Draft merged occluded silhouette and read Gross Margin row above Operating Margin.',
+        adjudication: null
       }
     },
     vlm: {
       task_id: 'pilot-vlm-038',
-      modality: 'vlm_grounding_and_reasoning',
+      modality: 'vlm_grounding_and_ocr',
       specialist_role: 'Multimodal & VLM QA Lead',
       qa_tier: '2-pass_gold_adjudicated',
       iaa_status: 'calibrated',
@@ -106,6 +151,16 @@
           status: 'flagged_disabled_control',
           verified_action_path: ['Reports', 'Export', 'CSV']
         }
+      },
+      lens_receipt: {
+        lens: 'analyst',
+        claim_ref: '/deliverable/chart_vqa_audit/ai_draft_answer',
+        verdict: 'unsupported',
+        evidence_refs: ['/deliverable/chart_vqa_audit/verified_values'],
+        evidence_status: { '/deliverable/chart_vqa_audit/verified_values': 'observed' },
+        decisive_detail: '84% is the dashed target line; observed Q3 fulfillment bar is 68%.',
+        gap: 'Model conflated the dashed target reference line with the Q3 actual bar.',
+        adjudication: null
       }
     },
     eval: {
@@ -123,6 +178,16 @@
         },
         rationale: 'Candidate B invents PDF export and cites Settings instead of Reports.',
         sft_rewrite: 'CSV is the only supported format. Open Reports, select Export, then choose CSV.'
+      },
+      lens_receipt: {
+        lens: 'engineer',
+        claim_ref: '/deliverable/ranking',
+        verdict: 'supported',
+        evidence_refs: ['/deliverable/rationale', '/deliverable/sft_rewrite'],
+        evidence_status: { '/deliverable/rationale': 'observed', '/deliverable/sft_rewrite': 'observed' },
+        decisive_detail: 'Candidate B invented an unsupported PDF export option and cited the wrong menu path.',
+        gap: null,
+        adjudication: null
       }
     },
     medical: {
@@ -139,6 +204,16 @@
           { claim: 'Unable to climb stairs', source: null, status: 'removed', fix: 'Unsupported in source note' }
         ],
         corrected_summary: 'The patient reported left knee pain after walking [L1]. No swelling was observed [L2].'
+      },
+      lens_receipt: {
+        lens: 'clinician',
+        claim_ref: '/deliverable/claim_audit/1',
+        verdict: 'unsupported',
+        evidence_refs: ['/deliverable/corrected_summary'],
+        evidence_status: { '/deliverable/corrected_summary': 'observed' },
+        decisive_detail: 'Chart lines L1–L2 document left knee pain with no swelling, contradicting the draft right-knee swelling claim.',
+        gap: 'Wrong laterality and contradicted swelling finding in clinical summary.',
+        adjudication: null
       }
     },
     legal: {
@@ -155,6 +230,16 @@
           { claim: 'Notice by email', clause: '§ 11.2', status: 'corrected', fix: 'Tracked mail to Schedule A address' }
         ],
         cited_rewrite: 'Either party may terminate on 30 days’ written notice (§ 8.1) via tracked mail to the Schedule A address (§ 11.2).'
+      },
+      lens_receipt: {
+        lens: 'counsel',
+        claim_ref: '/deliverable/claim_audit/1',
+        verdict: 'unsupported',
+        evidence_refs: ['/deliverable/cited_rewrite'],
+        evidence_status: { '/deliverable/cited_rewrite': 'observed' },
+        decisive_detail: 'Section 8.1 requires 30 days written notice (not 60) and Section 11.2 requires tracked mail (not email).',
+        gap: 'Misstated both termination notice period and notice delivery method.',
+        adjudication: null
       }
     }
   };
@@ -162,8 +247,8 @@
   const SERVICE_MAP = {
     speech: 'Speech & Voice AI Evaluation',
     video: 'Egocentric Video & Robotics (VLA)',
-    music: 'VLM & Multimodal Data Annotation',
-    image: 'VLM & Multimodal Data Annotation',
+    music: 'Music & Audio Annotation',
+    image: 'Image, Vision & Document OCR',
     eval: 'RLHF / Preference & Reasoning Data',
     medical: 'Medical AI Evaluation',
     legal: 'Legal AI Evaluation'
@@ -173,20 +258,20 @@
     speech: 'Speech & Voice AI Evaluation',
     video: 'Egocentric Video, VLA & Robotics Data',
     music: 'Music & Generative Audio Structure',
-    image: 'Image & VLM Bounding-Box QA',
+    image: 'Image & Document OCR Bounding-Box QA',
     eval: 'LLM Rubric Evaluation & SFT Rewrites',
     medical: 'Medical AI Clinical Claim Audit',
     legal: 'Legal Contract & Clause Grounding'
   };
 
   const BRIEF_MAP = {
-    speech: 'Interested in a 50-sample, 3-day Speech pilot (MOS/CMOS listening evaluation and timestamped prosody flags).',
-    video: 'Interested in a 50-clip, 3-day Egocentric Video / VLA pilot (bimanual skill primitives, grasp taxonomy, detector QA, and VLM JSONL deliverables).',
-    music: 'Interested in a 50-sample, 3-day Music pilot (section boundaries, instrument tags, and mood/tempo QA).',
-    image: 'Interested in a 50-sample, 3-day Image/VLM pilot (tight bounding boxes and edge-case escalation).',
+    speech: 'Interested in a 50-sample, 3-day Speech pilot (Native Ear Lens: MOS/CMOS listening evaluation and timestamped prosody flags).',
+    video: 'Interested in a 50-clip, 3-day Egocentric Video / VLA pilot (Operator Lens: bimanual skill primitives, grasp taxonomy, detector QA, and VLM JSONL deliverables).',
+    music: 'Interested in a 50-sample, 3-day Music pilot (section boundaries, instrument tags, and Listener Lens search-fit pairs).',
+    image: 'Interested in a 50-sample, 3-day Image & Document OCR pilot (Analyst Lens: tight bounding boxes, occlusion quarantine, and OCR verification).',
     eval: 'Interested in a 50-sample, 3-day LLM Evaluation pilot (rubric scoring, pairwise ranking, and SFT rewrites).',
-    medical: 'Interested in a 50-sample, 3-day Medical AI Evaluation pilot (physician-led clinical claim verification).',
-    legal: 'Interested in a 50-sample, 3-day Legal AI Evaluation pilot (attorney-led contract and clause grounding).'
+    medical: 'Interested in a 50-sample, 3-day Medical AI Evaluation pilot (Clinician Lens: physician-led clinical claim verification).',
+    legal: 'Interested in a 50-sample, 3-day Legal AI Evaluation pilot (Counsel Lens: attorney-led contract and clause grounding).'
   };
 
   // Exclusive playback for side-by-side speech listening clips
@@ -296,8 +381,11 @@
 
     const workflowInput = document.querySelector('#aces-form input[name="workflow"]');
     const sourcePageInput = document.querySelector('#aces-form input[name="sourcePage"]');
+    const sampleInput = document.querySelector('#aces-form input[name="selectedSample"]');
     if (workflowInput) workflowInput.value = WORKFLOW_LABELS[normalized] || normalized;
     if (sourcePageInput) sourcePageInput.value = `${location.pathname}#${normalized}`;
+    if (sampleInput) sampleInput.value = `pilots-${normalized}`;
+    try { if (typeof window.va === 'function') window.va('event', { name: 'sample_opened', data: { sample: normalized, surface: 'pilots' } }); } catch (_) {}
 
     if (updateHash && window.location.hash !== `#${normalized}`) {
       history.replaceState(null, '', `#${normalized}`);
@@ -332,6 +420,7 @@
         const messageField = document.getElementById('message');
         const workflowInput = document.querySelector('#aces-form input[name="workflow"]');
         const sourcePageInput = document.querySelector('#aces-form input[name="sourcePage"]');
+        const sampleInput = document.querySelector('#aces-form input[name="selectedSample"]');
         if (serviceSelect && SERVICE_MAP[key]) {
           serviceSelect.value = SERVICE_MAP[key];
         }
@@ -341,9 +430,14 @@
         if (sourcePageInput) {
           sourcePageInput.value = `${location.pathname}#${key}`;
         }
-        if (messageField && !messageField.value.trim() && BRIEF_MAP[key]) {
-          messageField.value = BRIEF_MAP[key];
+        if (sampleInput) {
+          sampleInput.value = `pilots-${key}`;
         }
+        if (messageField && (!messageField.value.trim() || messageField.dataset.prefilled === 'yes') && BRIEF_MAP[key]) {
+          messageField.value = BRIEF_MAP[key];
+          messageField.dataset.prefilled = 'yes';
+        }
+        try { if (typeof window.va === 'function') window.va('event', { name: 'sample_scope_clicked', data: { sample: `pilots-${key}`, service: SERVICE_MAP[key] || key } }); } catch (_) {}
         const formSection = document.getElementById('pilot-request');
         if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         const nameField = document.getElementById('name');

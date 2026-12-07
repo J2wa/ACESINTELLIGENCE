@@ -15,9 +15,10 @@
 - **Dedicated Regulated Specialist Pod**: Reserved Medical, Legal, VLM, or Speech pod with signed compliance QA and NDA boundary (`admin@acesintelligence.xyz`).
 
 ## Key Pages
-- [Homepage](https://acesintelligence.xyz/): 4 AI Pillars, Outcome SLAs, sample financial-chart evaluation review, specialist bench, and pilot/retainer inquiry.
-- [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video & Egocentric VLA, Music, Image/VLM, LLM/RLHF, Medical, and Legal workflows with JSONL deliverables.
-- [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, chart/OCR hallucination audits, bounding boxes, and GUI trajectory evaluation.
+- [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher, 8 inspectable multimodal & domain samples (Speech, Image & Document OCR, Egocentric Video & VLA, Music, Legal, Medical, Finance, Software/AI Agents), 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
+- [The ACES Lens Method](https://acesintelligence.xyz/lens-method): Full specification overview of all 7 published Lenses (Analyst, Native Ear, Operator, Listener, Clinician, Counsel, Engineer), Lens Receipts, Evidence Status, interactive Decisive Detail Pairs, and scorer CLI.
+- [Interactive Pilot Samples](https://acesintelligence.xyz/pilots): Inspectable outputs across Speech, Video & Egocentric VLA, Music, Image & Document OCR, LLM/RLHF, Medical, and Legal workflows with Lens Receipt JSONL deliverables.
+- [VLM & Multimodal Evaluation](https://acesintelligence.xyz/services/vlm-evaluation): Visual grounding, document OCR verification, chart hallucination audits, bounding boxes, and GUI trajectory evaluation.
 - [Speech & Voice AI Evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation): Playable audio pairs, MOS naturalness, signed CMOS preference, and Tagalog/Taglish/multilingual code-switching QA.
 - [Egocentric Video & Robotics (VLA) Annotation](https://acesintelligence.xyz/services/egocentric-video-vla): 30 fps frame-accurate hand-object tracking, atomic grasp/release bounds, occlusion spans, and multi-workload robotics JSONL.
 - [Multilingual & SEA Code-Switching Data](https://acesintelligence.xyz/services/multilingual-sea-data): Native Tagalog, Taglish, Cebuano, Bahasa Indonesia, Malay, Vietnamese, and APAC English speech/text datasets and rubric evaluation.

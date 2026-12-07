@@ -1,5 +1,10 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = (name, data = {}) => {
+    try {
+      if (typeof window.va === 'function') window.va('event', { name, data });
+    } catch (_) {}
+  };
 
   if ('IntersectionObserver' in window && !reduce) {
     const reveals = new IntersectionObserver((entries) => {
@@ -18,25 +23,27 @@
   }
 
   const steps = document.querySelector('[data-steps]');
-  const items = [...steps.querySelectorAll('.step')];
-  const showSteps = () => {
-    steps.style.setProperty('--p', 1);
-    items.forEach((step, index) => {
-      if (reduce) step.classList.add('on');
-      else setTimeout(() => step.classList.add('on'), 250 + index * 380);
-    });
-  };
+  if (steps) {
+    const items = [...steps.querySelectorAll('.step')];
+    const showSteps = () => {
+      steps.style.setProperty('--p', 1);
+      items.forEach((step, index) => {
+        if (reduce) step.classList.add('on');
+        else setTimeout(() => step.classList.add('on'), 250 + index * 380);
+      });
+    };
 
-  if ('IntersectionObserver' in window && !reduce) {
-    const progress = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        showSteps();
-        progress.disconnect();
-      }
-    }, { threshold: 0.25 });
-    progress.observe(steps);
-  } else {
-    showSteps();
+    if ('IntersectionObserver' in window && !reduce) {
+      const progress = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          showSteps();
+          progress.disconnect();
+        }
+      }, { threshold: 0.25 });
+      progress.observe(steps);
+    } else {
+      showSteps();
+    }
   }
 
   const benchMarquee = document.querySelector('[data-bench-marquee]');
@@ -59,13 +66,267 @@
     }
   }
 
-  // Dual-path inquiry switcher (50-Sample Pilot / Dataset Sprint vs Managed Eval Retainer / Expert Pod)
+  // Hero 4-Tab Manual Switcher (zero auto-rotation)
+  const heroTabs = [...document.querySelectorAll('[data-hero-tab]')];
+  heroTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-hero-tab');
+      heroTabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !active;
+      });
+      track('hero_tab_clicked', { sample: key });
+    });
+  });
+
+  // Hero Video & VLA mode toggle
+  const heroVideoBtns = [...document.querySelectorAll('[data-hero-video-mode]')];
+  const heroVideoHud = document.getElementById('hero-video-hud');
+  const heroVideoNote = document.getElementById('hero-video-note');
+  heroVideoBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-hero-video-mode');
+      heroVideoBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (heroVideoHud && heroVideoNote) {
+        if (mode === 'draft') {
+          heroVideoHud.innerHTML = '<strong>AI Draft · 1.10s onset (0.43s hover)</strong><span>R-HAND [SWAPPED] · kite 0.64</span>';
+          heroVideoNote.textContent = 'AI draft included 0.43s idle hover before purposeful reach and mislabeled the left hand as R-HAND.';
+        } else {
+          heroVideoHud.innerHTML = '<strong>ACES Verified · 1.53s onset</strong><span>L-HAND hold · R-HAND insert</span>';
+          heroVideoNote.textContent = 'Trimmed 0.43s idle hover and fixed a swapped right-hand label before VLA policy export.';
+        }
+      }
+      track('sample_opened', { sample: 'hero-video-' + mode, surface: 'hero' });
+    });
+  });
+
+  // Hero Image & OCR mode toggle
+  const heroOcrBtns = [...document.querySelectorAll('[data-hero-ocr-mode]')];
+  const heroOcrNote = document.getElementById('hero-ocr-note');
+  heroOcrBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-hero-ocr-mode');
+      heroOcrBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll('[data-hero-box]').forEach((box) => {
+        box.hidden = box.getAttribute('data-hero-box') !== mode;
+      });
+      if (heroOcrNote) {
+        heroOcrNote.innerHTML = mode === 'draft'
+          ? 'AI detector drew a loose <code>knife 0.39</code> box across amber spray bottles and ignored the occluded bottle behind them.'
+          : 'Purged false-positive <code>knife 0.39</code>, quarantined rear bottle as <code>unknown_occluded</code>, and verified bottle OCR text.';
+      }
+      track('sample_opened', { sample: 'hero-image-' + mode, surface: 'hero' });
+    });
+  });
+
+  // Hero Finance series switcher
+  const heroFinBtns = [...document.querySelectorAll('[data-hero-fin]')];
+  const heroFinClaim = document.getElementById('hero-fin-claim');
+  const heroFinVerdict = document.getElementById('hero-fin-verdict');
+  const heroFinText = document.getElementById('hero-fin-claim-text');
+  heroFinBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const series = btn.getAttribute('data-hero-fin');
+      heroFinBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (heroFinClaim && heroFinVerdict && heroFinText) {
+        if (series === 'cloud') {
+          heroFinClaim.className = 'dbox is-fix';
+          heroFinVerdict.textContent = 'supported';
+          heroFinText.textContent = '“Cloud Revenue reached $42.8M in Q3.”';
+        } else {
+          heroFinClaim.className = 'dbox is-miss';
+          heroFinVerdict.textContent = 'unsupported';
+          heroFinText.textContent = '“Services revenue reached $42.8M in Q3.”';
+        }
+      }
+      track('sample_opened', { sample: 'hero-finance-' + series, surface: 'hero' });
+    });
+  });
+
+  // Reveal reviewer verdict toggles (Hero & Card Speech)
+  document.querySelectorAll('[data-reveal-verdict]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-reveal-verdict');
+      const box = document.getElementById('verdict-' + id);
+      if (!box) return;
+      const open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide reviewer verdict' : 'Reveal reviewer verdict';
+      if (open) track('sample_verdict_revealed', { sample: id });
+    });
+  });
+
+  // View Lens Receipt drawers
+  document.querySelectorAll('[data-toggle-receipt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle-receipt');
+      const drawer = document.getElementById('receipt-' + id);
+      if (!drawer) return;
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide Lens Receipt' : 'View Lens Receipt';
+      if (open) track('sample_receipt_viewed', { sample: id });
+    });
+  });
+
+  // Sample 02: Image & OCR overlay layers
+  const imgBtns = [...document.querySelectorAll('[data-img-layer]')];
+  imgBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-img-layer');
+      imgBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll('[data-sample-box]').forEach((box) => {
+        const kind = box.getAttribute('data-sample-box');
+        box.hidden = mode !== 'all' && kind !== mode;
+      });
+      track('sample_opened', { sample: 'image-ocr-' + mode, surface: 'grid' });
+    });
+  });
+
+  // Sample 03: Egocentric Video scrubber, jump buttons & onset marker toggle
+  const egoVideo = document.getElementById('home-ego-video');
+  const egoScrub = document.getElementById('home-ego-scrub');
+  const egoTime = document.getElementById('home-ego-time');
+  const egoHud = document.getElementById('home-ego-hud');
+  const egoMarkerBtn = document.querySelector('[data-ego-marker-toggle]');
+  let markerOn = true;
+
+  const updateEgoHud = (t) => {
+    if (egoTime) egoTime.textContent = `${t.toFixed(2)}s`;
+    if (!egoHud) return;
+    egoHud.hidden = !markerOn;
+    if (t < 1.53) {
+      egoHud.innerHTML = `<strong>Idle pre-reach hover (${t.toFixed(2)}s)</strong><span>Excluded from VLA onset (starts 1.53s)</span>`;
+    } else if (t < 1.70) {
+      egoHud.innerHTML = `<strong>Operator Lens · Reach onset (${t.toFixed(2)}s)</strong><span>Purposeful trajectory → contact 1.70s</span>`;
+    } else if (t <= 2.97) {
+      egoHud.innerHTML = `<strong>Active grasp &amp; insert (${t.toFixed(2)}s)</strong><span>Contact 1.70s → release 2.97s</span>`;
+    } else {
+      egoHud.innerHTML = `<strong>Post-release / next step (${t.toFixed(2)}s)</strong><span>Dwell trimmed from grasp span</span>`;
+    }
+  };
+
+  if (egoVideo && egoScrub) {
+    egoScrub.addEventListener('input', () => {
+      const t = Number(egoScrub.value);
+      try { egoVideo.currentTime = t; } catch (_) {}
+      updateEgoHud(t);
+    });
+    egoVideo.addEventListener('timeupdate', () => {
+      egoScrub.value = String(egoVideo.currentTime.toFixed(2));
+      updateEgoHud(egoVideo.currentTime);
+    });
+    document.querySelectorAll('[data-ego-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = Number(btn.getAttribute('data-ego-jump'));
+        document.querySelectorAll('[data-ego-jump]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        try { egoVideo.currentTime = t; } catch (_) {}
+        egoScrub.value = String(t);
+        updateEgoHud(t);
+        track('sample_opened', { sample: 'egocentric-jump-' + t, surface: 'grid' });
+      });
+    });
+  }
+  if (egoMarkerBtn && egoHud) {
+    egoMarkerBtn.addEventListener('click', () => {
+      markerOn = !markerOn;
+      egoMarkerBtn.classList.toggle('is-active', markerOn);
+      egoMarkerBtn.setAttribute('aria-pressed', String(markerOn));
+      egoMarkerBtn.textContent = markerOn ? 'Onset marker: ON' : 'Onset marker: OFF';
+      egoHud.hidden = !markerOn;
+    });
+  }
+
+  // Sample 04: Music Structure QA vs Listener Lens toggle + jump buttons
+  const musicTabs = [...document.querySelectorAll('[data-music-tab]')];
+  const musicStructure = document.getElementById('music-view-structure');
+  const musicListener = document.getElementById('music-view-listener');
+  musicTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-music-tab');
+      musicTabs.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (musicStructure && musicListener) {
+        musicStructure.hidden = mode !== 'structure';
+        musicListener.hidden = mode !== 'listener';
+      }
+      track('sample_opened', { sample: 'music-' + mode, surface: 'grid' });
+    });
+  });
+
+  const musicAudio = document.getElementById('home-music-audio');
+  document.querySelectorAll('[data-music-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!musicAudio) return;
+      const t = Number(btn.getAttribute('data-music-jump'));
+      try {
+        musicAudio.currentTime = t;
+        musicAudio.play().catch(() => {});
+      } catch (_) {}
+      track('sample_opened', { sample: 'music-audio-jump', surface: 'grid' });
+    });
+  });
+
+  // Sample 07: Finance Cloud vs Services switcher
+  const finBtns = [...document.querySelectorAll('[data-fin-series]')];
+  const finBox = document.getElementById('fin-switch-box');
+  const finStatus = document.getElementById('fin-switch-status');
+  const finCopy = document.getElementById('fin-switch-copy');
+  finBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = btn.getAttribute('data-fin-series');
+      finBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (finBox && finStatus && finCopy) {
+        if (s === 'cloud') {
+          finBox.className = 'dbox is-fix';
+          finStatus.textContent = 'supported';
+          finCopy.innerHTML = '“Cloud Revenue reached $42.8M in Q3.” — Directly verified on the solid blue line (<strong>$42.8M</strong>).';
+        } else {
+          finBox.className = 'dbox is-miss';
+          finStatus.textContent = 'unsupported';
+          finCopy.innerHTML = '“Services revenue reached $42.8M in Q3.” — Legend maps $42.8M (solid blue) to Cloud; Services (dashed) is <strong>$31.4M</strong>.';
+        }
+      }
+      track('sample_opened', { sample: 'finance-' + s, surface: 'grid' });
+    });
+  });
+
+  // Dual-path inquiry switcher + 8-sample direct scoping
   const pathBtns = document.querySelectorAll('[data-inquiry-path]');
   const serviceSelect = document.getElementById('pilot-service');
   const messageLabel = document.getElementById('pilot-message-label');
   const messageInput = document.getElementById('pilot-message');
   const submitBtn = document.getElementById('pilot-submit-btn');
   const workflowHidden = document.querySelector('#aces-form input[name="workflow"]');
+  const sampleHidden = document.querySelector('#aces-form input[name="selectedSample"]');
+  const formEl = document.getElementById('aces-form');
 
   if (pathBtns.length && serviceSelect && messageLabel && messageInput && submitBtn) {
     const PATHS = {
@@ -75,10 +336,14 @@
         button: 'Request Pilot / Sprint Scope',
         workflow: '50-Sample Pilot / Dataset Sprint',
         options: [
-          'LLM / VLM & Documents (Annotation & Grounding)',
-          'Speech & Voice AI (Capture & MOS/CMOS)',
-          'Clinical & Legal QA (Domain Verification)',
-          'Egocentric Video & VLA Demonstrations',
+          'Speech & Voice AI',
+          'Image, Vision & Document OCR',
+          'Egocentric Video & Robotics (VLA)',
+          'Music & Audio Annotation',
+          'Legal AI Evaluation',
+          'Medical AI Evaluation',
+          'Finance & Chart VLM Evaluation',
+          'AI Agent & GUI Trajectory Evaluation',
           'Data Collection & Adversarial Seeds',
           'RLHF / Preference & SFT Rewrites'
         ]
@@ -90,12 +355,47 @@
         workflow: 'Managed Eval Retainer / Expert Pod',
         options: [
           'Managed Pre-Release Eval Retainer (<24h SLA)',
-          'LLM / VLM & Documents Continuous Regression QA',
+          'LLM / VLM & Document OCR Continuous Regression QA',
           'Speech & Voice AI Continuous MOS/CMOS QA',
           'Dedicated Clinical & Legal QA Pod (MD/RN/PT/JD)',
           'Dedicated Egocentric Video & VLA QA Pod',
-          'Finance / Reasoning & Multimodal Specialist Pod'
+          'Finance & Software Agent Specialist Pod'
         ]
+      }
+    };
+
+    const SAMPLE_BRIEFS = {
+      speech: {
+        service: 'Speech & Voice AI',
+        brief: 'Interested in scoping a 50-sample Speech & Voice AI pilot (Native Ear Lens: real-voice MOS/CMOS, pause/prosody timestamps, or ASR code-switching QA).'
+      },
+      'image-ocr': {
+        service: 'Image, Vision & Document OCR',
+        brief: 'Interested in scoping a 50-sample Image & Document OCR pilot (Analyst Lens: bounding-box tightening, unknown_occluded quarantine, and PDF/table OCR verification).'
+      },
+      'egocentric-video': {
+        service: 'Egocentric Video & Robotics (VLA)',
+        brief: 'Interested in scoping a 50-sample Egocentric Video & VLA annotation pilot (Operator Lens: 30 fps reach onset, contact/release bounds, and occlusion spans).'
+      },
+      music: {
+        service: 'Music & Audio Annotation',
+        brief: 'Interested in scoping a 50-sample Music pilot (section boundary Annotation QA, instrumentation tags, and Listener Lens search-fit pairs).'
+      },
+      legal: {
+        service: 'Legal AI Evaluation',
+        brief: 'Interested in scoping a Legal AI evaluation review (Counsel Lens: clause-backed contract verification and liability carve-out audits by bar-admitted attorneys).'
+      },
+      medical: {
+        service: 'Medical AI Evaluation',
+        brief: 'Interested in scoping a Medical AI evaluation review (Clinician Lens: clinical reasoning, safety gates, and chart-cited audits by licensed MDs/PTs/RNs).'
+      },
+      finance: {
+        service: 'Finance & Chart VLM Evaluation',
+        brief: 'Interested in scoping a Finance & Chart VLM review (Analyst Lens: legend-to-series grounding and financial table OCR verification).'
+      },
+      agents: {
+        service: 'AI Agent & GUI Trajectory Evaluation',
+        brief: 'Interested in scoping a Software & AI Agent evaluation pilot (Engineer Lens: multi-step tool-call, GUI trajectory, and permission guardrail audits).'
       }
     };
 
@@ -128,6 +428,38 @@
       });
     });
 
+    document.querySelectorAll('[data-scope-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-scope-sample');
+        const cfg = SAMPLE_BRIEFS[key];
+        if (!cfg) return;
+        setPath('pilot');
+        serviceSelect.value = cfg.service;
+        if (sampleHidden) sampleHidden.value = key;
+        if (!messageInput.value.trim() || messageInput.dataset.prefilled === 'yes') {
+          messageInput.value = cfg.brief;
+          messageInput.dataset.prefilled = 'yes';
+        }
+        track('sample_scope_clicked', { sample: key, service: cfg.service });
+        const target = document.getElementById('pilot-inquiry');
+        if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        const nameEl = document.getElementById('pilot-name');
+        if (nameEl) setTimeout(() => nameEl.focus({ preventScroll: true }), 420);
+      });
+    });
+
+    let formStarted = false;
+    if (formEl) {
+      formEl.addEventListener('focusin', () => {
+        if (formStarted) return;
+        formStarted = true;
+        track('inquiry_form_started', { selectedSample: sampleHidden?.value || 'direct' });
+      });
+      formEl.addEventListener('submit', () => {
+        track('inquiry_submitted', { selectedSample: sampleHidden?.value || 'direct', service: serviceSelect.value || 'unset' });
+      });
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     const reqPath = (urlParams.get('path') || urlParams.get('engagement') || '').toLowerCase();
     if (reqPath === 'retainer' || reqPath === 'pod') {
@@ -137,4 +469,3 @@
     }
   }
 })();
-

@@ -594,6 +594,117 @@ test('ACES Lens Method is showcased on homepage, all 6 service pages, and llms.t
   }
 });
 
+test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media assets, and Pilot Lab Music fix work cleanly', () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
+  const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
+
+  // 4-tab manual Hero Switcher
+  for (const tab of ['speech', 'video', 'image', 'finance']) {
+    assert.match(indexHtml, new RegExp(`data-hero-tab="${tab}"`), `hero includes ${tab} tab`);
+  }
+  assert.match(indexHtml, /0:01\.8/, 'hero speech sample cites 0:01.8 pause timestamp');
+  assert.match(indexHtml, /data-reveal-verdict="hero-speech"/, 'hero speech includes reveal verdict control');
+
+  // 8 interactive samples with 3-question ACES Lens Method flow & View Lens Receipt
+  const sampleIds = [
+    ['sample-speech', 'speech'],
+    ['sample-image', 'image-ocr'],
+    ['sample-video', 'egocentric-video'],
+    ['sample-music', 'music'],
+    ['sample-legal', 'legal'],
+    ['sample-medical', 'medical'],
+    ['sample-finance', 'finance'],
+    ['sample-agents', 'agents'],
+  ];
+  for (const [id, scope] of sampleIds) {
+    assert.match(indexHtml, new RegExp(`id="${id}"`), `homepage includes ${id}`);
+    assert.match(indexHtml, new RegExp(`data-toggle-receipt="${id}"`), `${id} includes View Lens Receipt toggle`);
+    assert.match(indexHtml, new RegExp(`data-scope-sample="${scope}"`), `${id} maps to scope button ${scope}`);
+  }
+  assert.match(indexHtml, /Image &amp; Document OCR/, 'homepage explicitly highlights Image & Document OCR');
+  assert.match(indexHtml, /name="selectedSample"/, 'homepage inquiry form carries selectedSample hidden field');
+
+  // Media assets exist on disk
+  for (const rel of [
+    '../public/audio/speech-clip-c.wav',
+    '../public/audio/speech-clip-d.wav',
+    '../public/audio/music-bridge-excerpt.wav',
+    '../public/images/ego-packing-ocr-frame.jpg',
+  ]) {
+    assert.equal(existsSync(new URL(rel, import.meta.url)), true, `${rel} exists`);
+  }
+
+  // Pilot Lab Music bug fix + Lens Receipts in JSONL_SAMPLES
+  assert.match(pilotsJs, /music:\s*'Music & Audio Annotation'/, 'pilots.js maps Music CTA to Music & Audio Annotation (not VLM)');
+  assert.match(pilotsJs, /image:\s*'Image, Vision & Document OCR'/, 'pilots.js maps Image CTA to Image, Vision & Document OCR');
+  assert.match(pilotsJs, /lens_receipt:\s*\{/, 'pilots.js includes lens_receipt in JSONL_SAMPLES');
+  assert.match(pilotsHtml, /<option>Music &amp; Audio Annotation<\/option>/, 'pilots.html select includes Music & Audio Annotation');
+  assert.match(pilotsHtml, /name="selectedSample"/, 'pilots.html form includes selectedSample hidden field');
+});
+
+test('/lens-method page and handleSubmission selectedSample forwarding pass all checks', async () => {
+  const lmHtml = readFileSync(new URL('../public/lens-method.html', import.meta.url), 'utf8');
+  const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+
+  assert.match(lmHtml, /^<!doctype html>/i, 'lens-method.html starts with doctype');
+  assert.match(lmHtml, /<link rel="canonical" href="https:\/\/acesintelligence\.xyz\/lens-method">/, 'canonical URL set');
+  assert.match(lmHtml, /"@type":\s*"TechArticle"/, 'lens-method.html has TechArticle JSON-LD');
+  assert.match(lmHtml, /https:\/\/cdn\.vercel-insights\.com\/v1\/script\.js/, 'lens-method.html loads Vercel Web Analytics');
+  for (const lens of ['Analyst Lens', 'Native Ear Lens', 'Operator Lens', 'Listener Lens', 'Clinician Lens', 'Counsel Lens', 'Engineer Lens']) {
+    assert.match(lmHtml, new RegExp(lens), `lens-method.html lists published ${lens}`);
+  }
+  assert.doesNotMatch(lmHtml.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)[0], /business\.acesintelligence\.xyz|agents\.acesintelligence\.xyz/i, 'lens-method header preserves brand separation');
+  assert.match(sitemapXml, /https:\/\/acesintelligence\.xyz\/lens-method/, 'sitemap includes /lens-method');
+  assert.match(llmsTxt, /https:\/\/acesintelligence\.xyz\/lens-method/, 'llms.txt includes /lens-method');
+
+  // Verify selectedSample propagates to Resend email & ACES Leads metadata
+  const formData = new FormData();
+  formData.set('kind', 'inquiry');
+  formData.set('name', 'Sam Reyes');
+  formData.set('company', 'Metric Labs');
+  formData.set('email', 'sam@metriclabs.ai');
+  formData.set('service', 'Music & Audio Annotation');
+  formData.set('workflow', '50-Sample Pilot / Dataset Sprint');
+  formData.set('selectedSample', 'music');
+  formData.set('sourcePage', '/');
+  formData.set('message', 'Scoping a 50-track Music structure QA & Listener Lens pilot.');
+  formData.set('consent', 'yes');
+  formData.set('submissionId', '44444444-5555-4666-8777-888888888888');
+  formData.set('startedAt', String(Date.now() - 5000));
+
+  let sentEmail = null;
+  let crmBody = null;
+  const req = new Request('https://acesintelligence.xyz/api/submit', {
+    method: 'POST',
+    headers: { origin: 'https://acesintelligence.xyz' },
+    body: formData,
+  });
+  const res = await handleSubmission(req, {
+    env: {
+      RESEND_API_KEY: 're_test_key',
+      RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz',
+      ACES_LEADS_WEBHOOK_URL: 'https://leads.acesintelligence.xyz/api/inbound-lead',
+      ACES_INBOUND_LEAD_SECRET: 'test-webhook-secret',
+    },
+    send: async (url, opts) => {
+      if (url.includes('api.resend.com')) {
+        sentEmail = JSON.parse(opts.body);
+        return Response.json({ id: 'email_999' }, { status: 200 });
+      }
+      crmBody = JSON.parse(opts.body);
+      return Response.json({ ok: true }, { status: 201 });
+    },
+  });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.selectedSample, 'music');
+  assert.match(sentEmail.text, /Selected Sample: music/);
+  assert.equal(crmBody.metadata.selectedSample, 'music');
+  assert.equal(crmBody.serviceFocus, 'Music & Audio Annotation');
+});
+
 
 
 

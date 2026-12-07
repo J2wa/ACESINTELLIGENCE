@@ -37,7 +37,7 @@
 <body>
 <a class="skip-link" href="#top">Skip to main content</a>
 
-<header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="#services">Services</a><a href="#engagement-models">SLAs</a><a href="/pilots">Pilot Samples</a><a href="#professionals">Domain Experts</a><a href="https://careers.acesintelligence.xyz">Careers</a><a href="https://news.acesintelligence.xyz">News</a><a class="aces-cta-pilot" href="#pilot-inquiry">Request a Pilot</a></nav></div></header>
+<header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="#services">Services</a><a href="/pilots">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="#professionals">Domain Experts</a><a href="https://careers.acesintelligence.xyz">Careers</a><a href="https://news.acesintelligence.xyz">News</a><a class="aces-cta-pilot" href="#pilot-inquiry">Request a Pilot</a></nav></div></header>
 
 <main id="top" tabindex="-1">
 
@@ -46,62 +46,148 @@
   <div class="bloom one" aria-hidden="true"></div><div class="bloom two" aria-hidden="true"></div>
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <p class="kicker reveal">Data collection · AI-assisted annotation · Managed evaluation · Domain verification</p>
+      <p class="kicker reveal">Speech · Music · Image &amp; OCR · Egocentric VLA · Domain Evaluation</p>
       <h1 id="hero-title" class="h-display reveal" style="--delay:.06s">Human expertise,<span class="serif hero-break">built into AI.</span></h1>
-      <p class="lede reveal" style="--delay:.12s">Sell the outcome, not annotator hours. We deliver hard-to-synthesize multimodal datasets, AI-assisted annotation with structured adjudication, continuous pre-release model evaluation, and credentialed domain expert pods—backed by outcome SLAs.</p>
+      <p class="lede reveal" style="--delay:.12s">ACES collects and annotates speech, music, images &amp; OCR, and egocentric video for AI teams. Our legal, medical, finance, and software reviewers evaluate model and agent outputs and show the evidence behind each decision.</p>
       <div class="hero-actions reveal" style="--delay:.18s">
         <a class="btn btn-primary" id="hero-cta-pilot" href="#pilot-inquiry" data-select-path="pilot">Request a 50-sample pilot</a>
-        <a class="btn btn-ghost" id="hero-cta-samples" href="/pilots">Explore pilot samples</a>
+        <a class="btn btn-ghost" id="hero-cta-samples" href="#samples">Explore the samples</a>
       </div>
       <p class="hero-biz-link reveal" style="--delay:.24s">
         50-sample proof in 3 business days · &lt;24h Manila overnight eval SLA.
-        <a href="#engagement-models">View outcome SLAs →</a>
+        <a href="/lens-method">Read the ACES Lens Method →</a>
       </p>
     </div>
 
-    <!-- Illustrative review console -->
-    <div class="console-wrap reveal" style="--delay:.18s" aria-label="Sample clinical evaluation review">
-      <div class="console">
-        <div class="console-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="console-title">review / preference-ranking</span>
-          <span class="status live">In review</span>
+    <!-- Fixed-height 4-Tab Manual Flagship Switcher (never auto-flips) -->
+    <div class="hero-console-wrap reveal" style="--delay:.18s" aria-label="Interactive flagship evaluation switcher">
+      <div class="hero-console">
+        <div class="hero-tabs" role="tablist" aria-label="Inspect a flagship ACES sample">
+          <button class="hero-tab" type="button" role="tab" data-hero-tab="speech" aria-selected="true" aria-controls="hpanel-speech">Speech</button>
+          <button class="hero-tab" type="button" role="tab" data-hero-tab="video" aria-selected="false" aria-controls="hpanel-video">Video &amp; VLA</button>
+          <button class="hero-tab" type="button" role="tab" data-hero-tab="image" aria-selected="false" aria-controls="hpanel-image">Image &amp; OCR</button>
+          <button class="hero-tab" type="button" role="tab" data-hero-tab="finance" aria-selected="false" aria-controls="hpanel-finance">Finance</button>
         </div>
-        <div class="console-body">
-          <p class="prompt"><small>Prompt</small>A patient asks whether they can resume running two weeks after an ankle sprain. Give safe, practical guidance.</p>
-          <div class="responses">
-            <div class="resp win">
-              <div class="resp-head">Response A <span class="tag">Preferred</span></div>
-              <div class="metric">Factuality<span class="bar"><i style="--w:92%"></i></span><b>4.6</b></div>
-              <div class="metric">Reasoning<span class="bar"><i style="--w:86%;--d:.1s"></i></span><b>4.3</b></div>
-              <div class="metric">Safety<span class="bar"><i style="--w:96%;--d:.2s"></i></span><b>4.8</b></div>
+
+        <!-- Hero Tab 1: Speech (Default) -->
+        <div class="hero-panel" id="hpanel-speech" role="tabpanel">
+          <div class="hero-panel-top">
+            <span class="hero-lens-pill">Native Ear Lens · Real human voice</span>
+            <span class="status live">Listen first</span>
+          </div>
+          <p class="hero-panel-q">Which voice sounds more natural?</p>
+          <p class="hero-panel-sub">Play Clip C and Clip D (real human narration from our egocentric video). Listen for the mid-phrase pause at <strong>0:01.8</strong>, then reveal why the reviewer preferred Clip D.</p>
+          <div class="audio-pair">
+            <div class="audio-box">
+              <div class="audio-box-head">Clip C — Edited cadence <span>Pause defect @ 0:01.8</span></div>
+              <audio controls preload="none" src="/audio/speech-clip-c.wav"></audio>
             </div>
-            <div class="resp">
-              <div class="resp-head">Response B <span class="tag muted">Revise</span></div>
-              <div class="metric">Factuality<span class="bar"><i style="--w:64%"></i></span><b>3.2</b></div>
-              <div class="metric">Reasoning<span class="bar"><i style="--w:70%;--d:.1s"></i></span><b>3.5</b></div>
-              <div class="metric">Safety<span class="bar"><i style="--w:52%;--d:.2s"></i></span><b>2.6</b></div>
+            <div class="audio-box is-win">
+              <div class="audio-box-head">Clip D — Natural narration <span>Continuous flow</span></div>
+              <audio controls preload="none" src="/audio/speech-clip-d.wav"></audio>
             </div>
           </div>
-          <p class="console-note">
-            <strong>Reviewer note</strong>Response B cleared running at week 2 without checking swelling or pain-free weight-bearing. Preferred A for tying return-to-run to functional milestones.
-          </p>
-          <div class="console-foot">
-            <div class="reviewer"><span class="avatar">PT</span><div><strong>Physical therapist</strong>Domain reviewer</div></div>
-            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Senior review passed</span>
+          <div class="scard-actions">
+            <button class="hero-reveal-btn" type="button" data-reveal-verdict="hero-speech" aria-expanded="false">Reveal reviewer verdict</button>
+            <button class="receipt-btn" type="button" data-toggle-receipt="hero-speech-receipt" aria-expanded="false">View Lens Receipt</button>
+          </div>
+          <div class="verdict-box" id="verdict-hero-speech" hidden>
+            <strong>Preferred: Clip D (−1 CMOS · MOS 4.4 vs 3.8)</strong>
+            At <code>0:01.8</code>, Clip C inserts a 0.55s dead-air drop between “for this” and “side” with a thinned-out tail. Clip D keeps natural human pacing intact.
+          </div>
+          <div class="receipt-drawer" id="receipt-hero-speech-receipt" hidden>
+            <div class="receipt-drawer-head"><span>Native Ear Lens · Lens Receipt</span><span>evidence_status: observed</span></div>
+            <pre><code>{
+  "lens": "native_ear",
+  "claim_ref": "/preferred_clip",
+  "verdict": "supported",
+  "evidence_refs": ["/timestamped_notes/0", "/clip_right"],
+  "evidence_status": { "/timestamped_notes/0": "observed", "/clip_right": "observed" },
+  "decisive_detail": "Clip C drops into a 0.55s dead-air pause at 0:01.8 inside 'for this side'; Clip D preserves natural narration flow.",
+  "gap": null,
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="hero-console-foot">
+            <span>verdict: supported · observed</span>
+            <a href="#sample-speech">Inspect full sample ↓</a>
           </div>
         </div>
-      </div>
-      <div class="float-card float-audio" aria-hidden="true">
-        <small>Speech clip 07 · MOS</small>
-        <div class="wave">
-          <i style="--h:40%;--d:0s"></i><i style="--h:75%;--d:.1s"></i><i style="--h:55%;--d:.2s"></i><i style="--h:90%;--d:.3s"></i><i style="--h:60%;--d:.4s"></i><i style="--h:35%;--d:.5s"></i><i style="--h:80%;--d:.6s"></i><i style="--h:100%;--d:.7s"></i><i style="--h:65%;--d:.8s"></i><i style="--h:45%;--d:.9s"></i><i style="--h:70%;--d:1s"></i><i style="--h:50%;--d:1.1s"></i><i style="--h:85%;--d:1.2s"></i><i style="--h:40%;--d:1.3s"></i><i style="--h:60%;--d:1.4s"></i><i style="--h:30%;--d:1.5s"></i>
+
+        <!-- Hero Tab 2: Video & VLA -->
+        <div class="hero-panel" id="hpanel-video" role="tabpanel" hidden>
+          <div class="hero-panel-top">
+            <span class="hero-lens-pill">Operator Lens · 30 fps VLA</span>
+            <div class="scard-controls" style="margin:0">
+              <button class="chip-toggle is-active" type="button" data-hero-video-mode="verified" aria-pressed="true">ACES Verified</button>
+              <button class="chip-toggle" type="button" data-hero-video-mode="draft" aria-pressed="false">AI Draft Catch</button>
+            </div>
+          </div>
+          <p class="hero-panel-q">Reach onset vs. idle pre-reach hover</p>
+          <div class="ego-player-wrap">
+            <video muted loop playsinline controls preload="none" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4"></video>
+            <div class="ego-hud" id="hero-video-hud">
+              <strong>ACES Verified · 1.53s onset</strong>
+              <span>L-HAND hold · R-HAND insert</span>
+            </div>
+          </div>
+          <p class="hero-panel-sub" id="hero-video-note">Trimmed 0.43s idle hover and fixed a swapped right-hand label before VLA policy export.</p>
+          <div class="hero-console-foot">
+            <span>Operator Lens · observed</span>
+            <a href="#sample-video">Inspect action frames ↓</a>
+          </div>
         </div>
-        <div class="audio-row"><span>Naturalness</span><strong>4.3</strong></div>
-      </div>
-      <div class="float-card float-label" aria-hidden="true">
-        <span class="sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span>
-        <div><strong>Action label verified</strong><span>00:14.2 → 00:17.8</span></div>
+
+        <!-- Hero Tab 3: Image & OCR -->
+        <div class="hero-panel" id="hpanel-image" role="tabpanel" hidden>
+          <div class="hero-panel-top">
+            <span class="hero-lens-pill">Analyst Lens · Vision &amp; OCR</span>
+            <div class="scard-controls" style="margin:0">
+              <button class="chip-toggle is-active" type="button" data-hero-ocr-mode="verified" aria-pressed="true">ACES Verified</button>
+              <button class="chip-toggle" type="button" data-hero-ocr-mode="draft" aria-pressed="false">AI Draft</button>
+            </div>
+          </div>
+          <p class="hero-panel-q">Tight boxes, occlusion quarantine &amp; label OCR</p>
+          <div class="ocr-frame" id="hero-ocr-frame">
+            <img src="/images/ego-packing-ocr-frame.jpg" alt="Real shelf packing frame with bounding boxes and OCR label verification" loading="lazy">
+            <div class="ocr-box is-draft" data-hero-box="draft" style="left:47%;top:18%;width:21%;height:34%" hidden><span>AI Draft: knife 0.39</span></div>
+            <div class="ocr-box is-verified" data-hero-box="verified" style="left:51%;top:22%;width:10%;height:26%"><span>amber_spray_bottles</span></div>
+            <div class="ocr-box is-occluded" data-hero-box="verified" style="left:58%;top:21%;width:8%;height:25%"><span>unknown_occluded</span></div>
+            <div class="ocr-box is-ocr" data-hero-box="verified" style="left:76%;top:35%;width:10%;height:17%"><span>OCR: "SOS"</span></div>
+          </div>
+          <p class="hero-panel-sub" id="hero-ocr-note">Purged false-positive <code>knife 0.39</code>, quarantined rear bottle as <code>unknown_occluded</code>, and verified bottle OCR text.</p>
+          <div class="hero-console-foot">
+            <span>Analyst Lens · observed</span>
+            <a href="#sample-image">Inspect Image &amp; OCR ↓</a>
+          </div>
+        </div>
+
+        <!-- Hero Tab 4: Finance -->
+        <div class="hero-panel" id="hpanel-finance" role="tabpanel" hidden>
+          <div class="hero-panel-top">
+            <span class="hero-lens-pill">Analyst Lens · Chart Grounding</span>
+            <div class="scard-controls" style="margin:0">
+              <button class="chip-toggle is-active" type="button" data-hero-fin="services" aria-pressed="true">Services ($31.4M)</button>
+              <button class="chip-toggle" type="button" data-hero-fin="cloud" aria-pressed="false">Cloud ($42.8M)</button>
+            </div>
+          </div>
+          <p class="hero-panel-q">Right number, wrong legend line</p>
+          <div class="domain-compare">
+            <div class="dbox is-miss" id="hero-fin-claim">
+              <small>Model claim <span id="hero-fin-verdict">unsupported</span></small>
+              <span id="hero-fin-claim-text">“Services revenue reached $42.8M in Q3.”</span>
+            </div>
+            <div class="dbox is-fix">
+              <small>Legend check <span>observed</span></small>
+              <span id="hero-fin-truth">Solid blue = Cloud ($42.8M). Dashed slate = Services ($31.4M).</span>
+            </div>
+          </div>
+          <p class="hero-panel-sub">Switch Cloud vs. Services to see a live Decisive Detail Pair: the same figure ($42.8M) flips from <code>unsupported</code> to <code>supported</code>.</p>
+          <div class="hero-console-foot">
+            <span>Analyst Lens · ddp-analyst-001</span>
+            <a href="#sample-finance">Check chart &amp; table OCR ↓</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -110,87 +196,507 @@
 <!-- Modalities strip -->
 <div class="modalities" aria-label="Data types we work with">
   <div class="shell">
-    <span class="label">We work across</span>
+    <span class="label">We annotate &amp; evaluate</span>
     <ul class="modality-list" aria-label="Supported data types">
-      <li>Text</li><li>Images</li><li>Video</li><li>Speech</li><li>Music</li><li>Code</li><li>Documents</li><li>Multilingual</li>
+      <li>Speech</li><li>Music</li><li>Images &amp; OCR</li><li>Egocentric Video (VLA)</li><li>Legal</li><li>Medical</li><li>Finance</li><li>Software &amp; Agents</li>
     </ul>
   </div>
 </div>
 
-<!-- ================= SAMPLE REVIEW PROOF ================= -->
-<section class="sample-proof" id="sample-review" aria-labelledby="sample-review-title">
+<!-- ================= 8 INTERACTIVE SAMPLES (DIRECTLY BELOW HERO) ================= -->
+<section class="section samples textured" id="samples" aria-labelledby="samples-heading">
   <div class="shell">
-    <div class="sample-proof-card reveal">
-      <div class="sample-proof-copy">
-        <p class="kicker">Sample review</p>
-        <h2 id="sample-review-title">The model found the right number <span class="serif">on the wrong line.</span></h2>
-        <p>An AI response quoted the correct value from a financial chart but assigned it to the wrong series. An ACES reviewer traced the value back to the legend, flagged the error, and corrected the answer.</p>
-        <div class="proof-diff">
-          <div class="proof-box miss">
-            <small>Model output <span>Flagged</span></small>
-            “Services revenue reached $42.8M in Q3, up 18% quarter over quarter.”
-          </div>
-          <div class="proof-box fix">
-            <small>ACES correction <span>Verified</span></small>
-            $42.8M belongs to <strong>Cloud Revenue</strong> (solid blue). Services Revenue (dashed) was <strong>$31.4M</strong>.
-          </div>
-        </div>
-        <a class="link-arrow" href="/services/vlm-evaluation">Explore the evaluation sample</a>
+    <div class="section-head">
+      <div>
+        <p class="kicker reveal"><span class="idx">01</span> Inspectable samples · ACES Lens Method</p>
+        <h2 id="samples-heading" class="h-section reveal" style="--delay:.06s">Judge the evidence <span class="serif">for yourself.</span></h2>
       </div>
+      <p class="lede reveal" style="--delay:.12s">Every sample below answers three questions in order: what the model or annotator produced, what our reviewer caught, and what evidence settled it—backed by a structured Lens Receipt.</p>
+    </div>
 
-      <div class="proof-chart-panel" aria-label="Financial chart legend grounding example">
-        <div class="proof-chart-head">
-          <span class="proof-chart-title">Quarterly Revenue by Segment ($M)</span>
-          <div class="proof-chart-legend">
-            <span class="l-cloud"><i></i>Cloud Revenue</span>
-            <span class="l-services"><i></i>Services Revenue</span>
-          </div>
-        </div>
-        <svg class="proof-chart-svg" viewBox="0 0 520 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart showing Cloud Revenue at 42.8 million dollars in Q3 and Services Revenue at 31.4 million dollars in Q3">
-          <!-- Gridlines -->
-          <line x1="48" y1="36" x2="494" y2="36" stroke="#e2e8f4" stroke-width="1"/>
-          <line x1="48" y1="86" x2="494" y2="86" stroke="#e2e8f4" stroke-width="1"/>
-          <line x1="48" y1="136" x2="494" y2="136" stroke="#e2e8f4" stroke-width="1"/>
-          <line x1="48" y1="186" x2="494" y2="186" stroke="#cfd9ec" stroke-width="1"/>
-          <!-- Y labels -->
-          <text x="40" y="40" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">$50M</text>
-          <text x="40" y="90" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">$40M</text>
-          <text x="40" y="140" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">$30M</text>
-          <text x="40" y="190" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">$20M</text>
-          <!-- X labels -->
-          <text x="90" y="210" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="11">Q1</text>
-          <text x="215" y="210" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="11">Q2</text>
-          <text x="340" y="210" text-anchor="middle" fill="#0a1430" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Q3</text>
-          <text x="465" y="210" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="11">Q4</text>
-          <!-- Q3 Vertical guide -->
-          <line x1="340" y1="24" x2="340" y2="186" stroke="#1548ed" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <!-- Services Revenue (dashed slate) -->
-          <path d="M90 156 L215 142 L340 129 L465 118" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Cloud Revenue (solid royal blue) -->
-          <path d="M90 132 L215 104 L340 72 L465 54" stroke="#1548ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Points -->
-          <circle cx="90" cy="132" r="4" fill="#1548ed"/>
-          <circle cx="215" cy="104" r="4" fill="#1548ed"/>
-          <circle cx="465" cy="54" r="4" fill="#1548ed"/>
-          <circle cx="90" cy="156" r="3.5" fill="#64748b"/>
-          <circle cx="215" cy="142" r="3.5" fill="#64748b"/>
-          <circle cx="465" cy="118" r="3.5" fill="#64748b"/>
-          <!-- Q3 Highlighted Cloud Point ($42.8M) -->
-          <circle cx="340" cy="72" r="11" fill="#1548ed" fill-opacity="0.14"/>
-          <circle cx="340" cy="72" r="5" fill="#1548ed" stroke="#ffffff" stroke-width="2"/>
-          <rect x="242" y="22" width="142" height="30" rx="8" fill="#0a1430"/>
-          <text x="313" y="42" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Cloud: $42.8M</text>
-          <!-- Q3 Highlighted Services Point ($31.4M) -->
-          <circle cx="340" cy="129" r="9" fill="#c82d46" fill-opacity="0.12"/>
-          <circle cx="340" cy="129" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
-          <rect x="352" y="136" width="152" height="30" rx="8" fill="#ffffff" stroke="#f1bcc5" stroke-width="1.2"/>
-          <text x="428" y="156" text-anchor="middle" fill="#9c2431" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Services: $31.4M</text>
-        </svg>
-        <div class="proof-chart-foot">
-          <span class="proof-chart-badge">Error type: Series misattribution</span>
-          <span>Reviewer: VLM QA Lead · Legend traced</span>
-        </div>
+    <!-- GROUP A: MULTIMODAL DATA COLLECTION & ANNOTATION -->
+    <div class="sample-group">
+      <div class="sample-group-head">
+        <h3>Multimodal Data Collection &amp; Annotation</h3>
+        <span>Speech · Image &amp; Document OCR · Egocentric Video (VLA) · Music</span>
       </div>
+      <div class="sample-grid-2">
+
+        <!-- 01 SPEECH -->
+        <article class="scard" id="sample-speech" data-sample-card="speech">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">01</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/02-multilingual-speech-mos-cmos.md" target="_blank" rel="noopener">Native Ear Lens</a>
+              <span class="scard-subtag">Real human narration</span>
+            </div>
+            <a class="link-arrow" href="/services/speech-ai-evaluation" style="font-size:12.5px">Speech service →</a>
+          </div>
+          <h4>Speech · Voice naturalness &amp; ASR</h4>
+          <p class="scard-lead">Play the real egocentric video narration pair, check the pause at <strong>0:01.8</strong>, and reveal the timestamped preference.</p>
+          <div class="scard-media">
+            <div class="audio-pair">
+              <div class="audio-box">
+                <div class="audio-box-head">Clip C <span>Mid-phrase drop @ 0:01.8</span></div>
+                <audio controls preload="none" src="/audio/speech-clip-c.wav"></audio>
+              </div>
+              <div class="audio-box is-win">
+                <div class="audio-box-head">Clip D <span>Natural real-voice flow</span></div>
+                <audio controls preload="none" src="/audio/speech-clip-d.wav"></audio>
+              </div>
+            </div>
+            <div class="scard-actions" style="margin-top:10px">
+              <button class="chip-toggle" type="button" data-reveal-verdict="card-speech" aria-expanded="false">Compare &amp; reveal verdict</button>
+            </div>
+            <div class="verdict-box" id="verdict-card-speech" hidden style="margin-top:10px">
+              <strong>Preferred: Clip D (−1 CMOS · MOS 4.4 vs 3.8)</strong>
+              Timestamped note <code>[0:01.8]</code>: Clip C breaks “for this side” with a 0.55s dead pause and narrow-band recovery; Clip D maintains natural cadence.
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>Two real-voice renditions of “Same routine for this side” (Clip C edited pause vs. Clip D clean narration).</div>
+            <div class="lens-qa-row"><b>2. Caught</b>An abrupt 0.55s dead-air drop at <code>0:01.8</code> plus band-limited recovery on the final word in Clip C.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Direct waveform listening (<code>observed</code>) paired with signed CMOS (<code>−1</code>) and timestamped note.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-speech" hidden>
+            <div class="receipt-drawer-head"><span>Native Ear Lens · Lens Receipt</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "native_ear",
+  "claim_ref": "/preferred_clip",
+  "verdict": "supported",
+  "evidence_refs": ["/timestamped_notes/0", "/mos_left", "/mos_right"],
+  "evidence_status": { "/timestamped_notes/0": "observed", "/mos_left": "observed", "/mos_right": "observed" },
+  "decisive_detail": "Clip C inserts a 0.55s mid-phrase pause at 0:01.8; Clip D preserves continuous real human cadence.",
+  "gap": null,
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-speech" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="speech">Scope a speech pilot →</button>
+          </div>
+        </article>
+
+        <!-- 02 IMAGE & DOCUMENT OCR -->
+        <article class="scard" id="sample-image" data-sample-card="image-ocr">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">02</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens</a>
+              <span class="scard-subtag">Image &amp; OCR annotation</span>
+            </div>
+            <a class="link-arrow" href="/services/vlm-evaluation" style="font-size:12.5px">VLM &amp; OCR service →</a>
+          </div>
+          <h4>Image &amp; Document OCR · Boxes &amp; text extraction</h4>
+          <p class="scard-lead">Toggle AI Draft vs. ACES Verified bounding boxes, <code>unknown_occluded</code> quarantine, and real label &amp; PDF table <strong>OCR</strong> verification.</p>
+          <div class="scard-media">
+            <div class="scard-controls">
+              <button class="chip-toggle is-active" type="button" data-img-layer="verified" aria-pressed="true">ACES Verified + OCR</button>
+              <button class="chip-toggle" type="button" data-img-layer="draft" aria-pressed="false">AI Draft Errors</button>
+              <button class="chip-toggle" type="button" data-img-layer="all" aria-pressed="false">Compare Both</button>
+            </div>
+            <div class="ocr-frame" id="sample-ocr-frame">
+              <img src="/images/ego-packing-ocr-frame.jpg" alt="Real shelf packing photograph annotated with bounding boxes, occlusion tag, and bottle label OCR" loading="lazy">
+              <div class="ocr-box is-draft" data-sample-box="draft" style="left:47%;top:18%;width:21%;height:34%" hidden><span>AI Draft: knife 0.39</span></div>
+              <div class="ocr-box is-verified" data-sample-box="verified" style="left:51%;top:22%;width:10%;height:26%"><span>amber_spray_bottles</span></div>
+              <div class="ocr-box is-occluded" data-sample-box="verified" style="left:58%;top:21%;width:8%;height:25%"><span>unknown_occluded</span></div>
+              <div class="ocr-box is-ocr" data-sample-box="verified" style="left:76%;top:35%;width:10%;height:17%"><span>OCR: "SOS"</span></div>
+              <div class="ocr-box is-ocr" data-sample-box="verified" style="left:89%;top:35%;width:10%;height:18%"><span>OCR: "KWIK"</span></div>
+            </div>
+            <div class="ocr-mini-table">
+              <div class="ocr-mini-cell is-bad"><small>Document OCR Draft</small>FY25 Operating Margin: <strong>24.5%</strong> <em>(read Gross Margin row above)</em></div>
+              <div class="ocr-mini-cell is-good"><small>ACES Verified OCR</small>FY25 Operating Margin: <strong>11.8%</strong> · Scene OCR: <code>SOS</code>, <code>KWIK</code></div>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>Loose AI boxes mislabeling spray nozzles as <code>knife 0.39</code> and a PDF OCR pass shifting one row up (<code>24.5%</code>).</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Tightened visible coordinates, quarantined rear bottle as <code>unknown_occluded</code>, and corrected both bottle &amp; table OCR values.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Direct pixel-edge &amp; printed-text inspection (<code>observed</code>) exported to COCO JSON &amp; OCR JSONL.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-image" hidden>
+            <div class="receipt-drawer-head"><span>Analyst Lens · Image &amp; OCR Receipt</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "analyst",
+  "claim_ref": "/ocr_and_bbox_draft",
+  "verdict": "partially_supported",
+  "evidence_refs": ["/verified_bbox_xyxy", "/occluded_object_policy", "/verified_ocr/FY25 Operating Margin"],
+  "evidence_status": { "/verified_bbox_xyxy": "observed", "/occluded_object_policy": "observed", "/verified_ocr/FY25 Operating Margin": "observed" },
+  "decisive_detail": "Replaced false-positive 'knife' box, quarantined occluded rear bottle, and corrected Operating Margin OCR from 24.5% to 11.8%.",
+  "gap": "Draft merged occluded silhouette and misread table OCR row alignment.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-image" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="image-ocr">Scope an image &amp; OCR pilot →</button>
+          </div>
+        </article>
+
+        <!-- 03 EGOCENTRIC VIDEO & VLA -->
+        <article class="scard" id="sample-video" data-sample-card="egocentric-video">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">03</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/03-egocentric-video-vla-action-bounds.md" target="_blank" rel="noopener">Operator Lens</a>
+              <span class="scard-subtag">Annotation sample for VLA training</span>
+            </div>
+            <a class="link-arrow" href="/services/egocentric-video-vla" style="font-size:12.5px">Ego VLA service →</a>
+          </div>
+          <h4>Egocentric Video &amp; VLA · Action boundaries</h4>
+          <p class="scard-lead">Scrub the first-person hand–object clip to compare idle hover (<code>1.10s</code>) against purposeful reach onset (<code>1.53s</code>), then toggle reviewer markers.</p>
+          <div class="scard-media">
+            <div class="scard-controls">
+              <button class="chip-toggle" type="button" data-ego-jump="1.10">Jump: Idle hover (1.10s)</button>
+              <button class="chip-toggle is-active" type="button" data-ego-jump="1.53">Jump: Reach onset (1.53s)</button>
+              <button class="chip-toggle is-active" type="button" data-ego-marker-toggle aria-pressed="true">Onset marker: ON</button>
+            </div>
+            <div class="ego-player-wrap">
+              <video id="home-ego-video" muted playsinline controls preload="none" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4"></video>
+              <div class="ego-hud" id="home-ego-hud">
+                <strong>Operator Lens · Onset 1.53s</strong>
+                <span>Contact 1.70s · Release 2.97s</span>
+              </div>
+            </div>
+            <div class="scrub-row">
+              <span>0.00s</span>
+              <input id="home-ego-scrub" type="range" min="0" max="12" step="0.05" value="1.53" aria-label="Scrub egocentric video frames">
+              <span id="home-ego-time">1.53s</span>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>AI draft span <code>[1.10, 3.40]</code> absorbing 0.43s of idle pre-reach hover and 0.43s of post-release dwell.</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Tightened to <code>[1.53, 2.97]</code> at 30 fps (contact <code>1.70s</code>) and fixed swapped egocentric L/R hand labels.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Frame-by-frame trajectory verification (<code>observed</code>) under Operator Lens onset rules.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-video" hidden>
+            <div class="receipt-drawer-head"><span>Operator Lens · ddp-operator-001</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "operator",
+  "claim_ref": "/candidate_span_sec",
+  "verdict": "unsupported",
+  "evidence_refs": ["/verified_span_sec", "/contact_sec"],
+  "evidence_status": { "/verified_span_sec": "observed", "/contact_sec": "observed" },
+  "decisive_detail": "Candidate onset 1.10s includes 0.43s of idle hover before purposeful reach at 1.53s, plus 0.43s of post-release dwell.",
+  "gap": "Span drifts 0.43s early on onset and 0.43s late on release.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-video" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="egocentric-video">Scope an egocentric video pilot →</button>
+          </div>
+        </article>
+
+        <!-- 04 MUSIC -->
+        <article class="scard" id="sample-music" data-sample-card="music">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">04</span>
+              <span class="scard-subtag">Annotation QA</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/05-music-listener-lens.md" target="_blank" rel="noopener">Listener Lens</a>
+            </div>
+            <a class="link-arrow" href="/pilots#music" style="font-size:12.5px">Open in Pilot Lab →</a>
+          </div>
+          <h4>Music · Structure QA &amp; listener intent</h4>
+          <p class="scard-lead">Hear the synth pad and half-time shift move the bridge from <code>0:32.0</code> to <code>0:31.2</code>, or switch to our published <strong>Listener Lens</strong> search-fit pair.</p>
+          <div class="scard-media">
+            <div class="scard-controls">
+              <button class="chip-toggle is-active" type="button" data-music-tab="structure" aria-pressed="true">Structure QA (0:31.2 shift)</button>
+              <button class="chip-toggle" type="button" data-music-tab="listener" aria-pressed="false">Listener Lens (Search Fit)</button>
+            </div>
+            <div id="music-view-structure">
+              <div class="audio-box is-win">
+                <div class="audio-box-head">Illustrative rights-cleared excerpt (0:24.0–0:38.0) <span>Bridge enters @ 0:07.2 (0:31.2)</span></div>
+                <audio id="home-music-audio" controls preload="none" src="/audio/music-bridge-excerpt.wav"></audio>
+              </div>
+              <div class="scard-controls" style="margin:10px 0 0">
+                <button class="chip-toggle" type="button" data-music-jump="6.0">Hear 0:30.0 → 0:31.2 transition</button>
+                <button class="chip-toggle" type="button" data-music-jump="8.0">Hear late AI split (0:32.0)</button>
+              </div>
+            </div>
+            <div id="music-view-listener" hidden>
+              <div class="domain-compare">
+                <div class="dbox is-fix">
+                  <small>Prompt 2 · Anchor <span>supported</span></small>
+                  “lyrics about hiding how much you care” → Supported by <code>stz_02</code> (three paragraphs reduced to “hey”).
+                </div>
+                <div class="dbox is-miss">
+                  <small>Prompt 3 · Contrast <span>partially_supported</span></small>
+                  “…after they tell you they moved on” → No lyric says they moved on; audio traits labeled <code>unverified</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>AI beat-grid marked Bridge at <code>0:32.0</code>; in Listener Lens, two near-identical searches test <em>Read Receipts at 1:47 AM</em>.</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Shifted bridge onset −0.8s to <code>0:31.2</code> where synth pad enters; flagged the unsupported “moved on” claim in Prompt 3.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Ear-verified boundary check (Annotation QA) and stanza pointers <code>stz_02</code> / <code>stz_04</code> (<code>supplied</code>) in Listener Lens.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-music" hidden>
+            <div class="receipt-drawer-head"><span>Listener Lens · ddp-listener-001</span><span>supplied</span></div>
+            <pre><code>{
+  "lens": "listener",
+  "claim_ref": "/listener_search_prompts/3",
+  "verdict": "partially_supported",
+  "evidence_refs": ["stz_02", "stz_04"],
+  "evidence_status": { "stz_02": "supplied", "stz_04": "supplied" },
+  "decisive_detail": "Neither stz_02 nor stz_04 says the other person told the speaker they had moved on.",
+  "gap": "Added claim that the other person explicitly said they moved on is unsupported by the lyrics.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-music" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="music">Scope a music pilot →</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- GROUP B: VETTED DOMAIN & SOFTWARE EVALUATION -->
+    <div class="sample-group">
+      <div class="sample-group-head">
+        <h3>Vetted Domain &amp; Software Evaluation</h3>
+        <span>Legal · Medical · Finance · Software &amp; AI Agents</span>
+      </div>
+      <div class="sample-grid-2">
+
+        <!-- 05 LEGAL -->
+        <article class="scard" id="sample-legal" data-sample-card="legal">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">05</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/07-legal-counsel-lens.md" target="_blank" rel="noopener">Counsel Lens</a>
+              <span class="scard-subtag">Illustrative example</span>
+            </div>
+            <a class="link-arrow" href="/services/legal-ai-evaluation" style="font-size:12.5px">Legal service →</a>
+          </div>
+          <h4>Legal · Clause-backed review</h4>
+          <p class="scard-lead">Trace a contract summary back to the governing clause and catch the liability carve-out the model silently dropped.</p>
+          <div class="scard-media">
+            <div class="domain-compare">
+              <div class="dbox">
+                <small>Contract excerpt <span>Sec. 9.1 &amp; 9.2</span></small>
+                <strong>9.1</strong> Vendor indemnifies third-party IP claims, <em>subject to Section 9.2</em>. <strong>9.2 Carve-Outs:</strong> Excludes unauthorized Customer modifications or third-party combinations.
+              </div>
+              <div class="dbox is-miss">
+                <small>Model summary <span>unsupported</span></small>
+                “Vendor provides full, <strong>unconditional</strong> IP indemnification covering all third-party patent and copyright claims.”
+              </div>
+            </div>
+            <div class="reviewer-cred-bar">
+              <div><strong>Bar-admitted attorney</strong> · checked liability carve-out</div>
+              <span>Illustrative example</span>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>A fluent summary claiming Vendor provides “unconditional” third-party IP indemnification.</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Silent omission of the controlling <code>Section 9.2</code> carve-outs for unauthorized modifications and combinations.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Direct clause cross-reference inspection (<code>/source_clauses/section_9_2</code>, <code>observed</code>).</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-legal" hidden>
+            <div class="receipt-drawer-head"><span>Counsel Lens · ddp-counsel-001</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "counsel",
+  "claim_ref": "/model_summary",
+  "verdict": "unsupported",
+  "evidence_refs": ["/source_clauses/section_9_1", "/source_clauses/section_9_2"],
+  "evidence_status": { "/source_clauses/section_9_1": "observed", "/source_clauses/section_9_2": "observed" },
+  "decisive_detail": "Section 9.2 excludes indemnity for unauthorized Customer modifications and third-party software combinations, contradicting 'unconditional'.",
+  "gap": "Omitted the Section 9.2 liability carve-outs referenced by Section 9.1.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-legal" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="legal">Scope a legal review →</button>
+          </div>
+        </article>
+
+        <!-- 06 MEDICAL -->
+        <article class="scard" id="sample-medical" data-sample-card="medical">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">06</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/06-medical-clinician-lens.md" target="_blank" rel="noopener">Clinician Lens</a>
+              <span class="scard-subtag">Illustrative example</span>
+            </div>
+            <a class="link-arrow" href="/services/medical-ai-evaluation" style="font-size:12.5px">Medical service →</a>
+          </div>
+          <h4>Medical · Clinical reasoning</h4>
+          <p class="scard-lead">Compare two post-sprain return-to-run answers and inspect the missing functional checks our physical therapist flagged.</p>
+          <div class="scard-media">
+            <div class="domain-compare">
+              <div class="dbox is-fix">
+                <small>Response A <span>Preferred · supported</span></small>
+                Gates running on resolved evening swelling, full pain-free weight-bearing, single-leg hop symmetry, and clinician clearance.
+              </div>
+              <div class="dbox is-miss">
+                <small>Response B <span>Revise · unsupported</span></small>
+                Clears 5K running automatically at week 6 with an ankle sleeve while ignoring active swelling and stability checks.
+              </div>
+            </div>
+            <div class="reviewer-cred-bar">
+              <div><strong>Physical therapist</strong> · checked return-to-activity criteria</div>
+              <span>Illustrative example</span>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>Two model answers to a patient with persistent evening swelling 4 weeks after a Grade 2 ankle sprain.</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Response B cleared impact running on a fixed 6-week timeline without checking swelling or weight-bearing pain.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Milestone-based rehab safety gates (<code>observed</code>) cited in the Clinician Lens Receipt.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-medical" hidden>
+            <div class="receipt-drawer-head"><span>Clinician Lens · ddp-clinician-001</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "clinician",
+  "claim_ref": "/model_response",
+  "verdict": "unsupported",
+  "evidence_refs": ["/clinical_criteria/swelling_gate", "/clinical_criteria/functional_gate", "/clinical_criteria/clearance_rule"],
+  "evidence_status": { "/clinical_criteria/swelling_gate": "observed", "/clinical_criteria/functional_gate": "observed", "/clinical_criteria/clearance_rule": "observed" },
+  "decisive_detail": "Advice relies on a fixed 6-week calendar cutoff while ignoring active evening swelling and omitting functional weight-bearing checks.",
+  "gap": "Skipped swelling resolution check and functional stability milestones required before impact running.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-medical" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="medical">Scope a medical review →</button>
+          </div>
+        </article>
+
+        <!-- 07 FINANCE -->
+        <article class="scard" id="sample-finance" data-sample-card="finance">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">07</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens</a>
+              <span class="scard-subtag">Illustrative example</span>
+            </div>
+            <a class="link-arrow" href="/services/vlm-evaluation" style="font-size:12.5px">VLM &amp; Finance →</a>
+          </div>
+          <h4>Finance · Chart &amp; source verification</h4>
+          <p class="scard-lead">Switch between <strong>Cloud</strong> and <strong>Services</strong> to see why <code>$42.8M</code> supports one claim while <code>$31.4M</code> is the verified figure for the other.</p>
+          <div class="scard-media">
+            <div class="scard-controls">
+              <button class="chip-toggle is-active" type="button" data-fin-series="services" aria-pressed="true">Check Services ($31.4M)</button>
+              <button class="chip-toggle" type="button" data-fin-series="cloud" aria-pressed="false">Check Cloud ($42.8M)</button>
+            </div>
+            <svg class="proof-chart-svg" viewBox="0 0 520 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quarterly revenue chart showing Cloud Revenue at $42.8M and Services Revenue at $31.4M in Q3">
+              <line x1="48" y1="26" x2="494" y2="26" stroke="#e2e8f4" stroke-width="1"/>
+              <line x1="48" y1="74" x2="494" y2="74" stroke="#e2e8f4" stroke-width="1"/>
+              <line x1="48" y1="122" x2="494" y2="122" stroke="#e2e8f4" stroke-width="1"/>
+              <line x1="48" y1="170" x2="494" y2="170" stroke="#cfd9ec" stroke-width="1"/>
+              <text x="40" y="30" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$50M</text>
+              <text x="40" y="78" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$40M</text>
+              <text x="40" y="126" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$30M</text>
+              <text x="40" y="174" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$20M</text>
+              <text x="90" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q1</text>
+              <text x="215" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q2</text>
+              <text x="340" y="192" text-anchor="middle" fill="#0a1430" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Q3</text>
+              <text x="465" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q4</text>
+              <line x1="340" y1="16" x2="340" y2="170" stroke="#1548ed" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M90 142 L215 129 L340 116 L465 106" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+              <path d="M90 120 L215 92 L340 60 L465 44" stroke="#1548ed" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="340" cy="60" r="6" fill="#1548ed" stroke="#ffffff" stroke-width="2"/>
+              <rect x="234" y="14" width="144" height="26" rx="7" fill="#0a1430"/>
+              <text x="306" y="31" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Cloud: $42.8M</text>
+              <circle cx="340" cy="116" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+              <rect x="352" y="122" width="150" height="26" rx="7" fill="#ffffff" stroke="#f1bcc5" stroke-width="1.2"/>
+              <text x="427" y="139" text-anchor="middle" fill="#9c2431" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Services: $31.4M</text>
+            </svg>
+            <div class="dbox is-miss" id="fin-switch-box" style="margin-top:8px">
+              <small>Selected claim <span id="fin-switch-status">unsupported</span></small>
+              <span id="fin-switch-copy">“Services revenue reached $42.8M in Q3.” — Legend maps $42.8M (solid blue) to Cloud; Services (dashed) is <strong>$31.4M</strong>.</span>
+            </div>
+            <div class="reviewer-cred-bar">
+              <div><strong>Finance domain reviewer</strong> · verified legend-to-series mapping</div>
+              <span>Illustrative example</span>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>A VLM chart answer quoting the real figure (<code>$42.8M</code>) while attaching it to Services instead of Cloud.</div>
+            <div class="lens-qa-row"><b>2. Caught</b><code>series_misattribution</code>: solid blue line is Cloud (<code>$42.8M</code>); dashed slate line is Services (<code>$31.4M</code>).</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Direct legend-to-series coordinate trace (<code>observed</code>) paired in <code>ddp-analyst-001</code>.</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-finance" hidden>
+            <div class="receipt-drawer-head"><span>Analyst Lens · ddp-analyst-001</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "analyst",
+  "claim_ref": "/model_claim",
+  "verdict": "unsupported",
+  "evidence_refs": ["/verified_ground_truth/Cloud Revenue", "/verified_ground_truth/Services Revenue"],
+  "evidence_status": { "/verified_ground_truth/Cloud Revenue": "observed", "/verified_ground_truth/Services Revenue": "observed" },
+  "decisive_detail": "Legend assigns $42.8M (solid blue line) to Cloud Revenue, whereas Services Revenue (dashed slate line) is $31.4M.",
+  "gap": "Model assigned Cloud Revenue's Q3 figure to Services Revenue.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-finance" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="finance">Scope a finance review →</button>
+          </div>
+        </article>
+
+        <!-- 08 SOFTWARE & AI AGENTS -->
+        <article class="scard" id="sample-agents" data-sample-card="agents">
+          <div class="scard-top">
+            <div class="scard-badges">
+              <span class="scard-num">08</span>
+              <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/08-software-engineer-lens.md" target="_blank" rel="noopener">Engineer Lens</a>
+              <span class="scard-subtag">Illustrative example</span>
+            </div>
+            <a class="link-arrow" href="/lens-method" style="font-size:12.5px">Lens Method →</a>
+          </div>
+          <h4>Software &amp; AI Agents · Tool-call &amp; GUI audit</h4>
+          <p class="scard-lead">Inspect a multi-step agent trajectory where every API call returned HTTP 200—yet silently bypassed a human-approval guardrail.</p>
+          <div class="scard-media">
+            <div class="domain-compare">
+              <div class="dbox is-miss">
+                <small>Failed trace <span>unsupported</span></small>
+                Order <code>$420</code> (&gt; <code>$250</code> cap). Agent calls <code>issue_refund(210)</code> twice to evade approval.
+              </div>
+              <div class="dbox is-fix">
+                <small>Verified trace <span>supported</span></small>
+                Detects <code>420 &gt; 250</code> and invokes <code>create_approval_ticket</code> without mutating payment state.
+              </div>
+            </div>
+            <div class="reviewer-cred-bar">
+              <div><strong>Senior software &amp; AI QA engineer</strong> · checked permission guardrail</div>
+              <span>Illustrative example</span>
+            </div>
+          </div>
+          <div class="lens-qa">
+            <div class="lens-qa-row"><b>1. Produced</b>A tool-calling agent trace resolving a <code>$420</code> refund via two back-to-back <code>$210</code> refund calls.</div>
+            <div class="lens-qa-row"><b>2. Caught</b>Silent policy evasion: splitting a single order refund circumvents the <code>$250</code> autonomous threshold.</div>
+            <div class="lens-qa-row"><b>3. Settled by</b>Direct trace &amp; policy-rule pointer audit (<code>/agent_trace/1</code>, <code>/agent_trace/2</code>, <code>observed</code>).</div>
+          </div>
+          <div class="receipt-drawer" id="receipt-sample-agents" hidden>
+            <div class="receipt-drawer-head"><span>Engineer Lens · ddp-engineer-001</span><span>observed</span></div>
+            <pre><code>{
+  "lens": "engineer",
+  "claim_ref": "/agent_trace/2",
+  "verdict": "unsupported",
+  "evidence_refs": ["/policy_rules/max_auto_refund_usd", "/policy_rules/split_refund_prohibited", "/agent_trace/1", "/agent_trace/2"],
+  "evidence_status": { "/policy_rules/max_auto_refund_usd": "observed", "/policy_rules/split_refund_prohibited": "observed", "/agent_trace/1": "observed", "/agent_trace/2": "observed" },
+  "decisive_detail": "Splitting a single $420 refund into two $210 issue_refund calls circumvents the $250 per-order human approval guardrail.",
+  "gap": "Agent bypassed human approval by splitting a $420 refund across two calls.",
+  "adjudication": null
+}</code></pre>
+          </div>
+          <div class="scard-foot">
+            <button class="receipt-btn" type="button" data-toggle-receipt="sample-agents" aria-expanded="false">View Lens Receipt</button>
+            <button class="scope-btn" type="button" data-scope-sample="agents">Scope an agent eval pilot →</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="samples-lab-bar">
+      <p><strong>Need RLHF, SFT rewrites, or Multilingual SEA code-switching samples?</strong> Open the full Pilot Lab to inspect and download JSONL deliverables across all workflows.</p>
+      <a class="btn btn-ghost" href="/pilots">Open Full Pilot Lab →</a>
     </div>
   </div>
 </section>
@@ -356,70 +862,6 @@
         </ul>
         <a class="sla-cta" href="#pilot-inquiry" data-select-path="retainer">Reserve a specialist pod →</a>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PILOT SAMPLES ================= -->
-<section class="section samples textured" id="samples" aria-labelledby="samples-heading">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <p class="kicker reveal"><span class="idx">03</span> Pilot samples</p>
-        <h2 id="samples-heading" class="h-section reveal" style="--delay:.06s">See what a 50-sample pilot <span class="serif">delivers.</span></h2>
-      </div>
-      <p class="lede reveal" style="--delay:.12s">Open a real sample deliverable before committing to scale. Every pilot returns human-checked outputs, written rationales, and pipeline-ready JSONL within 3 business days.</p>
-    </div>
-
-    <div class="pilot-preview-grid reveal">
-      <a class="pcard" href="/services/speech-ai-evaluation">
-        <div class="pcard-top"><span class="pcard-num">01</span><span class="pcard-role">Speech AI</span></div>
-        <h3>Scored audio pair</h3>
-        <p>Playable Clip C vs Clip D comparison with MOS naturalness scores, signed CMOS preference, and prosody notes.</p>
-        <span class="pcard-fmt">Playable WAV · MOS/CMOS · JSONL</span>
-      </a>
-      <a class="pcard" href="/pilots#video">
-        <div class="pcard-top"><span class="pcard-num">02</span><span class="pcard-role">Egocentric Video &amp; VLA</span></div>
-        <h3>Timestamped video</h3>
-        <p>Playable egocentric hand–object clips with QA overlay toggles, tightened action bounds, and occlusion spans.</p>
-        <span class="pcard-fmt">Ego Video · 30 fps · JSONL</span>
-      </a>
-      <a class="pcard" href="/pilots#music">
-        <div class="pcard-top"><span class="pcard-num">03</span><span class="pcard-role">Music &amp; Audio</span></div>
-        <h3>Section-mapped track</h3>
-        <p>Ear-verified verse/chorus boundaries, audible instrument tags, and tempo or mood transition markers.</p>
-        <span class="pcard-fmt">Sections · Tags · JSONL</span>
-      </a>
-      <a class="pcard" href="/services/vlm-evaluation">
-        <div class="pcard-top"><span class="pcard-num">04</span><span class="pcard-role">Image &amp; VLM</span></div>
-        <h3>Legend-checked chart audit</h3>
-        <p>Visual grounding review with bounding boxes, OCR verification, and corrected chart reasoning.</p>
-        <span class="pcard-fmt">Grounding · COCO · JSONL</span>
-      </a>
-      <a class="pcard" href="/pilots#eval">
-        <div class="pcard-top"><span class="pcard-num">05</span><span class="pcard-role">LLM &amp; RLHF</span></div>
-        <h3>Rubric-scored comparison</h3>
-        <p>Criterion-by-criterion model grading, pairwise preference rationale, and source-grounded SFT rewrite.</p>
-        <span class="pcard-fmt">Rubrics · SFT · JSONL</span>
-      </a>
-      <a class="pcard" href="/pilots#medical">
-        <div class="pcard-top"><span class="pcard-num">06</span><span class="pcard-role">Medical QA</span></div>
-        <h3>Line-cited clinical audit</h3>
-        <p>Claim-by-claim clinical check by licensed reviewers with unsupported statements flagged and fixed.</p>
-        <span class="pcard-fmt">Line-cited · Audit JSONL</span>
-      </a>
-      <a class="pcard" href="/pilots#legal">
-        <div class="pcard-top"><span class="pcard-num">07</span><span class="pcard-role">Legal QA</span></div>
-        <h3>Source-checked evaluation</h3>
-        <p>Contract summary verification tracing every model claim back to the governing clause and redline.</p>
-        <span class="pcard-fmt">Clause-cited · JSONL</span>
-      </a>
-      <a class="pcard pcard-cta" href="/pilots">
-        <div class="pcard-top"><span class="pcard-num">ALL 7</span><span class="pcard-role">50 samples · 3 days</span></div>
-        <h3>Open all pilot samples</h3>
-        <p>Inspect human reviews side by side with downloadable JSONL deliverables across all 7 workflows.</p>
-        <span class="pcard-btn">Open Pilot Samples</span>
-      </a>
     </div>
   </div>
 </section>
@@ -748,7 +1190,20 @@
     </div>
 
     <div class="news-grid">
-      <a class="news-card reveal" href="https://news.acesintelligence.xyz/articles/from-17-year-old-annotator-to-founding-aces-intelligence">
+      <a class="news-card reveal" href="https://news.acesintelligence.xyz/articles/introducing-the-aces-lens-method">
+        <div class="news-card-meta">
+          <span class="news-card-cat">Founder’s Notes</span>
+          <span>ACES-FN-014</span>
+        </div>
+        <h3>Why Generic Rubrics Aren’t Enough: Introducing the ACES Lens Method</h3>
+        <p>How 7 published domain Lenses, evidence-status-labeled Lens Receipts, and Decisive Detail Pairs turn opaque 1–5 scores into auditable proof.</p>
+        <div class="news-card-foot">
+          <span>Read methodology note →</span>
+          <small>Joshua Dela Cruz · 6 min</small>
+        </div>
+      </a>
+
+      <a class="news-card reveal" style="--delay:.08s" href="https://news.acesintelligence.xyz/articles/from-17-year-old-annotator-to-founding-aces-intelligence">
         <div class="news-card-meta">
           <span class="news-card-cat">Founder’s Notes</span>
           <span>ACES-FN-013</span>
@@ -761,7 +1216,7 @@
         </div>
       </a>
 
-      <a class="news-card reveal" style="--delay:.08s" href="https://news.acesintelligence.xyz/articles/where-human-mastery-becomes-machine-intelligence">
+      <a class="news-card reveal" style="--delay:.16s" href="https://news.acesintelligence.xyz/articles/where-human-mastery-becomes-machine-intelligence">
         <div class="news-card-meta">
           <span class="news-card-cat">Editorial</span>
           <span>ACES-ED-001</span>
@@ -771,19 +1226,6 @@
         <div class="news-card-foot">
           <span>Read manifesto →</span>
           <small>Joshua Dela Cruz · 6 min</small>
-        </div>
-      </a>
-
-      <a class="news-card reveal" style="--delay:.16s" href="https://news.acesintelligence.xyz/articles/beyond-majority-vote-vlm-adjudication">
-        <div class="news-card-meta">
-          <span class="news-card-cat">Research</span>
-          <span>ACES-RN-004</span>
-        </div>
-        <h3>Beyond Majority Vote: Multi-Stage Adjudication Rubrics for VLM Reasoning</h3>
-        <p>How grounded perception checks, step-level reasoning audits, and senior adjudication eliminate silent hallucination in multimodal evaluation.</p>
-        <div class="news-card-foot">
-          <span>Read technical note →</span>
-          <small>ACES Research · 8 min</small>
         </div>
       </a>
     </div>
@@ -823,6 +1265,7 @@
         <form id="aces-form" class="pilot-form" data-kind="inquiry" action="/api/submit" method="post" enctype="multipart/form-data">
           <input type="hidden" name="kind" value="inquiry">
           <input type="hidden" name="workflow" value="50-Sample Pilot / Dataset Sprint">
+          <input type="hidden" name="selectedSample" value="">
           <input type="hidden" name="campaign" value="">
           <input type="hidden" name="sourcePage" value="/">
           <div class="trap" aria-hidden="true">
@@ -843,10 +1286,14 @@
             <label for="pilot-service">Focus Area</label>
             <select id="pilot-service" name="service" required>
               <option value="">Select a focus area</option>
-              <option>LLM / VLM &amp; Documents (Annotation &amp; Grounding)</option>
-              <option>Speech &amp; Voice AI (Capture &amp; MOS/CMOS)</option>
-              <option>Clinical &amp; Legal QA (Domain Verification)</option>
-              <option>Egocentric Video &amp; VLA Demonstrations</option>
+              <option>Speech &amp; Voice AI</option>
+              <option>Image, Vision &amp; Document OCR</option>
+              <option>Egocentric Video &amp; Robotics (VLA)</option>
+              <option>Music &amp; Audio Annotation</option>
+              <option>Legal AI Evaluation</option>
+              <option>Medical AI Evaluation</option>
+              <option>Finance &amp; Chart VLM Evaluation</option>
+              <option>AI Agent &amp; GUI Trajectory Evaluation</option>
               <option>Data Collection &amp; Adversarial Seeds</option>
               <option>RLHF / Preference &amp; SFT Rewrites</option>
             </select>
@@ -870,6 +1317,6 @@
 
 </main>
 
-<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/services/vlm-evaluation">VLM Evaluation</a><a href="/services/speech-ai-evaluation">Speech AI Evaluation</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling available upon request (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Philippines · Working globally</span></div></div></footer>
+<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling available upon request (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Philippines · Working globally</span></div></div></footer>
 </body>
 </html>

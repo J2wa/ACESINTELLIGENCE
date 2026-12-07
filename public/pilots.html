@@ -37,7 +37,7 @@
 <body>
   <a class="skip-link" href="#pilot-workbench">Skip to pilot samples</a>
 
-  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="/#services">Services</a><a href="/#engagement-models">SLAs</a><a href="/pilots" aria-current="page">Pilot Samples</a><a href="/#professionals">Domain Experts</a><a href="https://careers.acesintelligence.xyz">Careers</a><a href="https://news.acesintelligence.xyz">News</a><a class="aces-cta-pilot" href="/#pilot-inquiry">Request a Pilot</a></nav></div></header>
+  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="/#services">Services</a><a href="/pilots" aria-current="page">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="/#professionals">Domain Experts</a><a href="https://careers.acesintelligence.xyz">Careers</a><a href="https://news.acesintelligence.xyz">News</a><a class="aces-cta-pilot" href="/#pilot-inquiry">Request a Pilot</a></nav></div></header>
 
   <main class="pilots-main" id="top" tabindex="-1">
     <section class="pilots-hero" aria-labelledby="pilots-title">
@@ -343,7 +343,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="callout"><small>Boundary correction</small>Bridge onset moved from 0:32.0 to <strong>0:31.2</strong> where the synth pad enters and the drum groove shifts into half-time feel.</div>
+            <div class="callout"><small>Boundary correction (Annotation QA) · <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/05-music-listener-lens.md" target="_blank" rel="noopener">Listener Lens Rubric</a></small>Bridge onset moved from 0:32.0 to <strong>0:31.2</strong> where the synth pad enters and the drum groove shifts into half-time feel. Listen to the illustrative rights-cleared excerpt below (bridge enters at 0:07.2, representing 0:31.2):<audio controls preload="none" src="/audio/music-bridge-excerpt.wav" style="width:100%;height:34px;margin-top:8px;display:block"></audio></div>
           </div>
           <div class="jsonl-view" data-jsonl-view hidden>
             <div class="wb-stage-head">
@@ -357,24 +357,24 @@
           </div>
         </div>
         <div class="wb-footer">
-          <div class="wb-catch"><strong>Human catch:</strong> Corrected the 0.8s late AI beat-grid split and logged half-time groove shift.<span class="wb-format">JSONL · Section map · CSV</span></div>
+          <div class="wb-catch"><strong>Human catch:</strong> Corrected the 0.8s late AI beat-grid split and logged half-time groove shift.<span class="wb-format">JSONL · Section map · Listener Lens</span></div>
           <button class="wb-cta" type="button" data-pilot-cta>Start a 3-day Music pilot</button>
         </div>
       </article>
 
-      <!-- 04 IMAGE -->
+      <!-- 04 IMAGE & DOCUMENT OCR -->
       <article class="workbench" id="ppanel-image" role="tabpanel" aria-labelledby="ptab-image" data-pilot-panel="image" data-jsonl-key="image" hidden>
         <div class="wb-spec">
           <div class="wb-spec-items">
-            <span class="wb-spec-item"><b>Specialist</b><span>Multimodal &amp; VLM QA Lead · CV Specialist</span></span>
-            <span class="wb-spec-item"><b>QA layer</b><span>Gold-set adjudication + exception queue</span></span>
+            <span class="wb-spec-item"><b>Specialist</b><span>Multimodal &amp; VLM QA Lead · CV &amp; OCR Specialist</span></span>
+            <span class="wb-spec-item"><b>Lens</b><span><a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens</a> · Gold-set adjudication + exception queue</span></span>
           </div>
           <span class="wb-sla">50 samples · 3 business days</span>
         </div>
         <div class="wb-header">
           <div>
-            <h2>Image &amp; VLM Bounding-Box QA</h2>
-            <p>Tighten loose pre-labels to exact visible edges, verify object classes, and quarantine partially occluded objects instead of guessing.</p>
+            <h2>Image &amp; Document OCR Bounding-Box QA</h2>
+            <p>Tighten loose pre-labels to exact visible edges, verify object classes and printed/table OCR text, and quarantine partially occluded objects instead of guessing.</p>
           </div>
           <div class="wb-controls">
             <div class="view-switch" role="group" aria-label="Output view mode">
@@ -651,6 +651,7 @@
           <form id="aces-form" data-kind="inquiry" action="/api/submit" method="post" enctype="multipart/form-data">
             <input type="hidden" name="kind" value="inquiry">
             <input type="hidden" name="workflow" value="Speech &amp; Voice AI Evaluation">
+            <input type="hidden" name="selectedSample" value="pilots-speech">
             <input type="hidden" name="campaign" value="">
             <input type="hidden" name="sourcePage" value="/pilots">
             <div class="trap" aria-hidden="true">
@@ -672,10 +673,14 @@
                   <option value="">Select a focus area</option>
                   <option>Speech &amp; Voice AI Evaluation</option>
                   <option>Egocentric Video &amp; Robotics (VLA)</option>
+                  <option>Music &amp; Audio Annotation</option>
+                  <option>Image, Vision &amp; Document OCR</option>
                   <option>VLM &amp; Multimodal Data Annotation</option>
                   <option>Multilingual &amp; Code-Switching Evaluation</option>
                   <option>Medical AI Evaluation</option>
                   <option>Legal AI Evaluation</option>
+                  <option>Finance &amp; Chart VLM Evaluation</option>
+                  <option>AI Agent &amp; GUI Trajectory Evaluation</option>
                   <option>RLHF / Preference &amp; Reasoning Data</option>
                   <option>Managed Pre-Release Eval Retainer (&lt;24h SLA)</option>
                 </select>
