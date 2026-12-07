@@ -55,7 +55,8 @@ if (form && status) {
     workflowInput.value = requestedKey;
   }
 
-  // Accessible focusable error summary + aria-invalid on failed submit
+  // Accessible focusable error summary + aria-invalid on failed submit (progressive enhancement)
+  form.setAttribute('novalidate', '');
   const errorSummary = document.createElement('div');
   errorSummary.className = 'form-error-summary';
   errorSummary.setAttribute('role', 'alert');
