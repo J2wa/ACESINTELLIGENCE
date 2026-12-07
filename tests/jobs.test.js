@@ -563,6 +563,37 @@ test('new high-moat service pages include canonical URLs, Service + FAQPage JSON
   assert.match(llmsTxt, /https:\/\/github\.com\/J2wa\/aces-eval-rubrics/, 'llms.txt references open-source eval rubrics repo');
 });
 
+test('ACES Lens Method is showcased on homepage, all 6 service pages, and llms.txt', () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+
+  assert.match(indexHtml, /id="lens-method"/, 'index.html includes #lens-method panel');
+  assert.match(indexHtml, /Lens Receipts/, 'index.html explains Lens Receipts');
+  assert.match(indexHtml, /Decisive Detail Pairs/, 'index.html explains Decisive Detail Pairs');
+  assert.match(indexHtml, /Decisive Detail Accuracy \(DDA\)/, 'index.html mentions DDA metric');
+  assert.match(indexHtml, /https:\/\/github\.com\/J2wa\/aces-eval-rubrics\/blob\/main\/METHOD\.md/, 'index.html links to METHOD.md');
+
+  assert.match(llmsTxt, /ACES Lens Method/, 'llms.txt documents ACES Lens Method');
+  assert.match(llmsTxt, /Lens Receipts/, 'llms.txt documents Lens Receipts');
+  assert.match(llmsTxt, /Decisive Detail Accuracy \(DDA\)/, 'llms.txt documents DDA');
+
+  const expectedLenses = [
+    ['vlm-evaluation', 'Analyst Lens'],
+    ['speech-ai-evaluation', 'Native Ear Lens'],
+    ['egocentric-video-vla', 'Operator Lens'],
+    ['multilingual-sea-data', 'Native Ear Lens'],
+    ['medical-ai-evaluation', 'Clinician Lens'],
+    ['legal-ai-evaluation', 'Counsel Lens'],
+  ];
+  for (const [slug, lensName] of expectedLenses) {
+    const html = readFileSync(new URL(`../public/services/${slug}.html`, import.meta.url), 'utf8');
+    assert.match(html, new RegExp(lensName), `${slug} names its ${lensName}`);
+    assert.match(html, /Lens Receipt/, `${slug} explains Lens Receipt`);
+    assert.match(html, /Decisive Detail Pair/, `${slug} explains Decisive Detail Pair`);
+    assert.match(html, /https:\/\/github\.com\/J2wa\/aces-eval-rubrics\/blob\/main\/METHOD\.md/, `${slug} links to METHOD.md`);
+  }
+});
+
 
 
 

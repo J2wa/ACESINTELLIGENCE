@@ -204,6 +204,19 @@
     </section>
 
     <!-- Speech Pilot Form -->
+    <!-- ACES Lens Method -->
+    <section class="shell cadence" aria-labelledby="speech-lens-title" style="padding-top:16px">
+      <div class="cadence-head">
+        <h2 id="speech-lens-title">Evaluated under the ACES Native Ear Lens</h2>
+        <span><a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/METHOD.md" target="_blank" rel="noopener">ACES Lens Method</a> · <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/02-multilingual-speech-mos-cmos.md" target="_blank" rel="noopener">Native Ear Lens Rubric (GitHub)</a></span>
+      </div>
+      <div class="cadence-grid">
+        <div class="cday"><span class="cday-tag">Lens Receipt</span><h3>Timestamped acoustic proof</h3><p>Every non-zero CMOS preference or MOS score below 4.0 attaches a <code>lens_receipt</code> citing exact timestamped notes labeled <code>observed</code> against the audio.</p></div>
+        <div class="cday"><span class="cday-tag">Decisive Detail Pair</span><h3>One negation flips intent</h3><p>Paired Taglish transcripts test whether evaluators catch a dropped negation like <em>“Hindi ko naman”</em> that turns a reschedule into a cancellation.</p></div>
+        <div class="cday"><span class="cday-tag">Open Metrics</span><h3>DDA &amp; Receipt Coverage</h3><p>Benchmark human listening pods and audio LLM judges on Decisive Detail Accuracy (DDA) and Receipt Coverage using our open <code>score.mjs</code> CLI.</p></div>
+      </div>
+    </section>
+
     <section class="shell pilot-request" id="speech-pilot" aria-labelledby="speech-pilot-title">
       <div class="pilot-box">
         <div>

@@ -616,6 +616,62 @@
       <article class="step"><span class="step-dot">03</span><div><h3>Adjudicate disagreements, don’t average them</h3><p>When two experienced reviewers disagree, a senior lead inspects what each reviewer saw or heard instead of flattening it by majority vote.</p></div></article>
       <article class="step"><span class="step-dot">04</span><div><h3>Deliver data plus rubric revisions</h3><p>Whenever edge cases expose a gap in the instructions, you receive structured outputs alongside documented guideline updates and failure notes.</p></div></article>
     </div>
+
+    <div class="lens-panel reveal" id="lens-method">
+      <div>
+        <p class="kicker">Open Evaluation Standard · MIT Licensed</p>
+        <h3>The ACES <span class="serif">Lens Method.</span></h3>
+        <p class="lens-panel-copy">A generic rubric checks whether an answer looks right. A <strong>Lens</strong> checks whether the practitioner who relies on that answer would accept it—and attaches an evidence-linked receipt explaining why.</p>
+        <div class="lens-pillars">
+          <div class="lens-pillar">
+            <small>01 · Perspective</small>
+            <strong>Named Domain Lenses</strong>
+            <p>Analyst, Native Ear, Operator, Listener, Clinician, and Counsel Lenses anchored to real craft.</p>
+          </div>
+          <div class="lens-pillar">
+            <small>02 · Provenance</small>
+            <strong>Lens Receipts</strong>
+            <p>JSON-Pointer evidence links labeled <code>observed</code>, <code>supplied</code>, <code>inferred</code>, or <code>unverified</code>.</p>
+          </div>
+          <div class="lens-pillar">
+            <small>03 · Calibration</small>
+            <strong>Decisive Detail Pairs</strong>
+            <p>Two near-identical prompts where one detail flips the verdict—scored on both label and cited reason.</p>
+          </div>
+        </div>
+        <div class="lens-actions">
+          <a class="btn btn-primary" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/METHOD.md" target="_blank" rel="noopener">Read METHOD.md on GitHub</a>
+          <a class="link-arrow" href="https://github.com/J2wa/aces-eval-rubrics" target="_blank" rel="noopener">Explore rubrics &amp; scorer CLI</a>
+        </div>
+      </div>
+      <div class="lens-code-card" aria-label="Sample ACES Lens Receipt JSON">
+        <div class="lens-code-head">
+          <span>schemas/lens-receipt.schema.json</span>
+          <span>Analyst Lens · ddp-analyst-001</span>
+        </div>
+        <pre class="lens-code-pre"><code>{
+  "lens": "analyst",
+  "claim_ref": "/model_claim",
+  "verdict": "unsupported",
+  "evidence_refs": [
+    "/verified_ground_truth/Cloud Revenue",
+    "/verified_ground_truth/Services Revenue"
+  ],
+  "evidence_status": {
+    "/verified_ground_truth/Cloud Revenue": "observed",
+    "/verified_ground_truth/Services Revenue": "observed"
+  },
+  "decisive_detail": "Legend maps $42.8M (solid blue) to Cloud Revenue, not Services ($31.4M dashed).",
+  "gap": "Model assigned Cloud Revenue's Q3 figure to Services Revenue.",
+  "adjudication": null
+}</code></pre>
+        <div class="lens-metrics-bar">
+          <span>Metrics: Decisive Detail Accuracy (DDA)</span>
+          <span>·</span>
+          <span>Receipt Coverage</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -288,6 +288,19 @@
       </div>
     </section>
 
+    <!-- ACES Lens Method -->
+    <section class="shell cadence" aria-labelledby="vlm-lens-title" style="padding-top:16px">
+      <div class="cadence-head">
+        <h2 id="vlm-lens-title">Evaluated under the ACES Analyst Lens</h2>
+        <span><a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/METHOD.md" target="_blank" rel="noopener">ACES Lens Method</a> · <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens Rubric (GitHub)</a></span>
+      </div>
+      <div class="cadence-grid">
+        <div class="cday"><span class="cday-tag">Lens Receipt</span><h3>Evidence-linked verdicts</h3><p>Every VLM claim ships with a JSON-Pointer <code>lens_receipt</code> referencing verified chart series, table rows, or coordinates labeled <code>observed</code> or <code>supplied</code>.</p></div>
+        <div class="cday"><span class="cday-tag">Decisive Detail Pair</span><h3>Same number, swapped legend</h3><p>We test reviewers and AI judges with paired claims—one assigned to the right legend series (<code>supported</code>) and one to the wrong series (<code>unsupported</code>).</p></div>
+        <div class="cday"><span class="cday-tag">Open Metrics</span><h3>DDA &amp; Receipt Coverage</h3><p>Measure both human pods and automated VLM judges using Decisive Detail Accuracy (DDA) and Receipt Coverage via our MIT-licensed <code>score.mjs</code> CLI.</p></div>
+      </div>
+    </section>
+
     <!-- VLM Pilot Form -->
     <section class="shell pilot-request" id="vlm-pilot" aria-labelledby="vlm-pilot-title">
       <div class="pilot-box">

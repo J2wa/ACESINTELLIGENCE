@@ -155,6 +155,18 @@
       </div>
     </section>
 
+    <section class="shell cadence" aria-labelledby="ego-lens-title" style="padding-top:16px">
+      <div class="cadence-head">
+        <h2 id="ego-lens-title">Annotated under the ACES Operator Lens</h2>
+        <span><a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/METHOD.md" target="_blank" rel="noopener">ACES Lens Method</a> · <a href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/03-egocentric-video-vla-action-bounds.md" target="_blank" rel="noopener">Operator Lens Rubric (GitHub)</a></span>
+      </div>
+      <div class="cadence-grid">
+        <div class="cday"><span class="cday-tag">Lens Receipt</span><h3>Observed frames vs. occlusion</h3><p>Every action span carries a <code>lens_receipt</code> marking directly inspected onset/contact frames as <code>observed</code> and occluded windows explicitly without guessing hidden states.</p></div>
+        <div class="cday"><span class="cday-tag">Decisive Detail Pair</span><h3>Reach onset vs. idle hover</h3><p>Paired timing candidates test whether reviewers distinguish purposeful reach onset (<code>1.53s</code>) from loose pre-reach hover (<code>1.10s</code>) and cite the boundary rule.</p></div>
+        <div class="cday"><span class="cday-tag">Adjudication Record</span><h3>Preserved edge-case rulings</h3><p>When two specialists disagree on splitting an occluded action, the senior ruling is stored inside <code>lens_receipt.adjudication</code> rather than averaged away.</p></div>
+      </div>
+    </section>
+
     <section class="shell pilot-request" id="svc-pilot" aria-labelledby="svc-pilot-title">
       <div class="pilot-box">
         <div>

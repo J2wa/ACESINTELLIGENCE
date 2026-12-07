@@ -25,8 +25,10 @@
 - [Legal AI Evaluation](https://acesintelligence.xyz/services/legal-ai-evaluation): Contract redlining, clause-cited hallucination detection, and statutory grounding by Bar-admitted attorneys.
 - [ACES Ecosystem Directory](https://acesintelligence.xyz/ecosystem): Directory separating ACES Core AI Talent & Research from the separate Business Software & Agents Studio.
 
-## Open-Source Evaluation Rubrics
-- [ACES Eval Rubrics (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed evaluation rubrics and sample JSONL schemas for VLM financial chart grounding, multilingual speech MOS/CMOS, egocentric video VLA action bounds, and senior QA disagreement adjudication.
+## Open-Source Evaluation Standard: The ACES Lens Method
+- [ACES Eval Rubrics & Lens Method (GitHub)](https://github.com/J2wa/aces-eval-rubrics): MIT-licensed specification (`METHOD.md`), JSON Schema (`schemas/lens-receipt.schema.json`), zero-dependency scorer CLI (`scripts/score.mjs`), and worked JSONL deliverables.
+- **Core Primitives**: Domain-expert **Lenses** (Analyst, Native Ear, Operator, Listener, plus planned Clinician and Counsel Lenses), evidence-status-labeled **Lens Receipts** (`observed` / `supplied` / `inferred` / `unverified`), **Decisive Detail Pairs** graded on both verdict and cited reason, and cross-lens **Adjudication Records**.
+- **Open Metrics**: **Decisive Detail Accuracy (DDA)** and **Receipt Coverage**, usable for scoring both human specialist pods and automated LLM-as-a-judge pipelines.
 
 ## Connected ACES Ecosystem Websites
 
