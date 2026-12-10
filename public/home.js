@@ -439,7 +439,7 @@
           'Medical AI Evaluation',
           'Finance & Chart VLM Evaluation',
           'AI Agent & GUI Trajectory Evaluation',
-          'Data Collection & Adversarial Seeds',
+          'Data Collection',
           'RLHF / Preference & SFT Rewrites'
         ]
       },

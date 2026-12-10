@@ -11,6 +11,7 @@ if (form && status) {
   let startedAt = Date.now();
 
   const SERVICE_ALIASES = {
+    'data-collection': 'Data Collection',
     speech: 'Speech & Voice AI Evaluation',
     voice: 'Speech & Voice AI Evaluation',
     vlm: 'VLM & Multimodal Data Annotation',
