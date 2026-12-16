@@ -469,9 +469,47 @@
 .ego-workload-bar p{margin:0;flex:1;min-width:220px;font-size:12.5px;line-height:1.48;color:var(--ink-2)}
 .ego-workload-bar strong{color:var(--navy)}
 
+/* ---------- Static 6-Service Directory & Shared Service Page Helpers ---------- */
+#pilot-workbench,#pilot-request,#speech-pilot,#vlm-pilot,#svc-pilot,#listening-pair,#vlm-audit,#svc-proof,#services-directory{scroll-margin-top:84px}
+.pilot-services-dir{margin-top:clamp(28px,4vw,44px);padding:24px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.pilot-services-dir-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 18px;flex-wrap:wrap;margin-bottom:16px}
+.pilot-services-dir-head h2{margin:0;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.025em;color:var(--navy)}
+.pilot-services-dir-head span{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.pilot-services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pilot-svc-link{display:flex;flex-direction:column;gap:5px;padding:15px 17px;border-radius:14px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
+.pilot-svc-link:hover{border-color:var(--blue);background:#fff;transform:translateY(-1px)}
+.pilot-svc-link small{font:600 10.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.pilot-svc-link strong{font-size:15.5px;line-height:1.25;color:var(--navy)}
+.pilot-svc-link span{font-size:13px;line-height:1.45;color:var(--muted)}
+
+.svc-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.svc-meta-box{padding:15px 17px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.svc-meta-box small{display:block;margin-bottom:5px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.svc-meta-box strong{color:var(--navy)}
+.svc-meta-box ul{margin:6px 0 0;padding-left:18px}
+.svc-meta-box li{margin-bottom:4px}
+.svc-badge-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff4e2;border:1px solid #f0d4a4;color:#8a4f06;font:600 11px/1.2 var(--mono);letter-spacing:.04em}
+
+.svc-ocr-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.svc-ocr-frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#dfe5ef;aspect-ratio:16/9}
+.svc-ocr-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-ocr-box{position:absolute;border:2px solid;border-radius:4px;pointer-events:none;transition:opacity .2s}
+.svc-ocr-box.is-hidden{opacity:0}
+.svc-ocr-box span{position:absolute;top:-20px;left:-2px;z-index:4;padding:2px 6px;border-radius:4px;font:600 10px/1.2 var(--mono);white-space:nowrap;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.svc-ocr-box.is-verified{border-color:#0e7a56;background:rgba(14,122,86,.13)}
+.svc-ocr-box.is-verified span{background:#0e7a56}
+.svc-ocr-box.is-ocr{border-color:var(--blue);background:rgba(21,72,237,.14)}
+.svc-ocr-box.is-ocr span{background:var(--blue)}
+.svc-ocr-box.is-occluded{border-color:#b45309;border-style:dashed;background:rgba(217,119,6,.16)}
+.svc-ocr-box.is-occluded span{background:#b45309}
+.svc-ocr-box.is-draft{border-color:#dc2626;border-style:dashed;background:rgba(220,38,38,.14)}
+.svc-ocr-box.is-draft span{background:#dc2626}
+.svc-ocr-box.tag-bottom span{top:auto;bottom:-20px}
+.svc-ocr-box.tag-right span{left:auto;right:-2px}
+
 @media(max-width:960px){
-  .pilots-hero-grid,.pilot-box,.svc-grid-2{grid-template-columns:1fr}
-  .pilots-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilots-hero-grid,.pilot-box,.svc-grid-2,.svc-meta-grid,.svc-ocr-wrap{grid-template-columns:1fr}
+  .pilots-stats,.pilot-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cadence-grid{grid-template-columns:1fr}
   .image-split,.rubric,.prosody-strip,.vlm-chart-strip,.ego-grid{grid-template-columns:1fr}
   .ego-workloads{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -488,11 +526,13 @@
   .wb-spec,.wb-header,.wb-footer{padding-left:16px;padding-right:16px}
   .wb-stage{margin:0 12px;padding:14px}
   .pilots-stats{grid-template-columns:1fr 1fr}
+  .pilot-services-grid{grid-template-columns:1fr}
   .music-map{flex-direction:column}
   .tl-row{grid-template-columns:68px 1fr;gap:8px;font-size:12px}
   .tl-ruler{margin-left:76px}
   .ego-hands-grid,.ego-workloads{grid-template-columns:1fr}
   .wb-cta{width:100%}
+  .pilot-box{padding:20px 16px;gap:16px}
 }
 @media(max-width:540px){
   .ptable-wrap{overflow-x:visible}

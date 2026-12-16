@@ -12,8 +12,8 @@
       human_catch: 'Clip C prosody break at 0:01.8; Clip D preferred (−1 CMOS; + favors first clip, − favors second clip)',
       deliverable: {
         clips: [
-          { id: 'clip_a', mos: 4.4, status: 'verified', note: 'Natural pause before "Friday"; slight sibilance on "scheduled."' },
-          { id: 'clip_b', mos: 3.0, status: 'flagged', note: 'Final syllable of "Friday" carries unnatural stress.' }
+          { id: 'clip_a', mos: 4.4, status: 'verified', note: 'Smooth delivery across the clause; natural inflection.' },
+          { id: 'clip_b', mos: 3.0, status: 'flagged', note: 'Final syllable carries unnatural pitch stress and abrupt cutoff.' }
         ],
         ab_comparison: {
           pair: ['clip_c', 'clip_d'],
@@ -325,8 +325,9 @@
       btn.addEventListener('click', () => {
         const isActive = btn.classList.toggle('is-active');
         btn.setAttribute('aria-pressed', String(isActive));
-        const box = boxScope.querySelector(`[data-box="${btn.dataset.boxToggle}"]`);
-        if (box) box.classList.toggle('is-hidden', !isActive);
+        boxScope.querySelectorAll(`[data-box="${btn.dataset.boxToggle}"]`).forEach((box) => {
+          box.classList.toggle('is-hidden', !isActive);
+        });
       });
     });
   });

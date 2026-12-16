@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VLM &amp; Document OCR Annotation | ACES Intelligence PH</title>
-  <meta name="description" content="Calibrated human evaluation and annotation for Vision-Language Models (VLMs): visual grounding, chart &amp; document OCR audits, GUI agent trajectories, tight bounding boxes, and JSONL/COCO exports in 3 business days.">
+  <title>Document OCR Annotation and VLM Evaluation — ACES</title>
+  <meta name="description" content="Human document OCR annotation and VLM evaluation: pixel-tight bounding boxes, OCR field fixes, dense chart grounding audits, and COCO/JSONL in 3 business days.">
   <meta name="theme-color" content="#1548ed">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://acesintelligence.xyz/services/vlm-evaluation">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACES Intelligence Philippines">
   <meta property="og:url" content="https://acesintelligence.xyz/services/vlm-evaluation">
-  <meta property="og:title" content="VLM &amp; Document OCR Annotation | ACES Intelligence PH">
-  <meta property="og:description" content="Visual grounding audits, dense chart &amp; PDF OCR QA, GUI agent trajectory verification, tight bounding boxes, and JSONL/COCO deliverables in 3 business days.">
+  <meta property="og:title" content="Document OCR Annotation and VLM Evaluation — ACES">
+  <meta property="og:description" content="Inspect invoice OCR corrections, bbox_xyxy coordinates, chart grounding audits, and COCO/JSONL deliverables in 3 business days.">
   <meta property="og:image" content="https://acesintelligence.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@acesintelHQ">
-  <meta name="twitter:title" content="VLM &amp; Document OCR Annotation | ACES Intelligence PH">
-  <meta name="twitter:description" content="Visual grounding audits, dense chart &amp; PDF OCR QA, GUI agent trajectory verification, and JSONL/COCO exports in 3 business days.">
+  <meta name="twitter:site" content="@acesintelHQ">
+  <meta name="twitter:title" content="Document OCR Annotation and VLM Evaluation — ACES">
+  <meta name="twitter:description" content="Document OCR and VLM evaluation with verified bounding boxes, OCR corrections, chart grounding, and COCO/JSONL exports in 3 days.">
   <meta name="twitter:image" content="https://acesintelligence.xyz/og-image.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"VLM Evaluation & Multimodal Data Annotation","serviceType":"Vision-Language Model (VLM) Evaluation, Visual Grounding, Document & Chart OCR QA, GUI Agent Trajectory Review, and Bounding-Box Annotation","url":"https://acesintelligence.xyz/services/vlm-evaluation","description":"Calibrated human evaluation and multimodal annotation for Vision-Language Models (VLMs), including visual hallucination audits, dense chart/PDF OCR verification, GUI agent trajectories, pixel-tight bounding boxes, and JSONL/COCO delivery within 3 business days.","provider":{"@type":"Organization","name":"ACES Intelligence — AI Data Annotation & Model Evaluation","alternateName":"ACES Intelligence","url":"https://acesintelligence.xyz","address":{"@type":"PostalAddress","addressLocality":"Quezon City","addressRegion":"Metro Manila","addressCountry":"PH"},"sameAs":["https://www.linkedin.com/company/aces-intelligence/","https://x.com/acesintelHQ"]},"areaServed":"Worldwide"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ACES verify in VLM, chart, and document OCR evaluations?","acceptedAnswer":{"@type":"Answer","text":"Under the ACES Analyst Lens, specialists verify legend-to-series chart claims, dense invoice and financial table OCR digits, row alignment, pixel-tight bounding boxes, and unknown_occluded quarantine rules—exporting pipeline-ready JSONL and COCO annotations."}},{"@type":"Question","name":"How fast is a 50-sample VLM and OCR pilot delivered?","acceptedAnswer":{"@type":"Answer","text":"Every 50-sample Proof Before Scale pilot carries a 3-business-day delivery commitment starting once inputs and rubric are accepted, returning adjudicated labels, Lens Receipts, and rubric revision notes."}}]}</script>
@@ -39,7 +39,7 @@
 <body>
   <a class="skip-link" href="#vlm-audit">Skip to VLM grounding audit</a>
 
-  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><a href="/#services">Services</a><a href="/pilots">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="/research">Research</a><a href="/about">About</a><a href="https://careers.acesintelligence.xyz">Careers</a><a class="aces-cta-pilot" href="#vlm-pilot">Request a Pilot</a></nav></div></header>
+  <header class="aces-header"><div class="aces-bar"><a class="aces-brand" href="/" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-mark" wordmark="hide" animate="none" aria-hidden="true"><img src="/logo.svg" alt="" width="50" height="39"></aces-logo><span>ACES<br>INTELLIGENCE</span></a><button class="aces-menu" type="button" aria-expanded="false" aria-controls="aces-navigation">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="aces-navigation" id="aces-navigation" aria-label="Main navigation"><div class="aces-nav-group" data-services-menu><button class="aces-nav-trigger" type="button" aria-expanded="false" aria-controls="aces-services-menu" aria-current="page">Services <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="aces-nav-dropdown" id="aces-services-menu"><a href="/services/speech-ai-evaluation">Speech AI Evaluation &amp; MOS Testing</a><a href="/services/multilingual-sea-data">Tagalog &amp; Taglish AI Data Annotation</a><a href="/services/vlm-evaluation" aria-current="page">Document OCR &amp; VLM Evaluation</a><a href="/services/egocentric-video-vla">Egocentric Video for Robotics &amp; VLA</a><a href="/services/medical-ai-evaluation">Medical AI &amp; Clinical Note Review</a><a href="/services/legal-ai-evaluation">Legal AI &amp; Contract Review QA</a><a class="aces-nav-overview" href="/#services">All Services Overview</a></div></div><a href="/pilots">Pilot Samples</a><a href="/lens-method">Lens Method</a><a href="/research">Research</a><a href="/about">About</a><a href="https://careers.acesintelligence.xyz">Careers</a><a class="aces-cta-pilot" href="#vlm-pilot">Request a Pilot</a></nav></div></header>
 
   <main class="pilots-main" id="top" tabindex="-1">
     <!-- Hero -->
@@ -51,18 +51,18 @@
         </div>
         <div class="pilots-hero-grid">
           <div>
-            <h1 id="vlm-svc-title">VLM Evaluation &amp; <em>Multimodal Annotation.</em></h1>
+            <h1 id="vlm-svc-title">Document OCR Annotation and <em>VLM Evaluation.</em></h1>
             <div class="svc-hero-actions">
               <a class="wb-cta" href="#vlm-pilot">Request a 50-sample VLM pilot</a>
-              <a class="svc-btn-ghost" href="#vlm-audit">Inspect visual grounding audit</a>
+              <a class="svc-btn-ghost" href="#vlm-audit">Inspect invoice OCR &amp; grounding audit</a>
             </div>
           </div>
-          <p class="pilots-hero-copy">Calibrated human evaluation and training data for <strong>Vision-Language Models (VLMs), dense chart &amp; document OCR, GUI/computer-use agents, and spatial grounding</strong>. Receive verified coordinates, hallucination audits, grounded chain-of-thought rewrites, and <strong>JSONL / COCO exports in 3 business days</strong>.</p>
+          <p class="pilots-hero-copy">Calibrated human evaluation and annotation for <strong>document OCR pipelines, Vision-Language Models (VLMs), dense charts, GUI trajectories, and spatial bounding boxes</strong>. Receive verified OCR field fixes, pixel-tight <code>bbox_xyxy</code> coordinates, grounded rewrites, and <strong>JSONL / COCO exports in 3 business days</strong>.</p>
         </div>
         <div class="pilots-stats" aria-label="VLM evaluation pilot summary">
           <div class="pstat"><strong>50 items / pairs</strong><span>Standard pilot batch</span></div>
           <div class="pstat"><strong>3 business days</strong><span>Gold-adjudicated turnaround</span></div>
-          <div class="pstat"><strong>Grounding + CoT</strong><span>Visual hallucination audits</span></div>
+          <div class="pstat"><strong>OCR + Grounding</strong><span>Pixel bbox &amp; row alignment QA</span></div>
           <div class="pstat"><strong>JSONL + COCO</strong><span>Pipeline-ready delivery</span></div>
         </div>
       </div>
@@ -73,25 +73,69 @@
       <article class="workbench" data-box-scope>
         <div class="wb-spec">
           <div class="wb-spec-items">
-            <span class="wb-spec-item"><b>Specialist</b><span>Multimodal &amp; VLM QA Lead · Computer Vision Reviewer</span></span>
+            <span class="wb-spec-item"><b>Specialist</b><span>Multimodal &amp; VLM QA Lead · Document OCR &amp; Computer Vision Reviewer</span></span>
             <span class="wb-spec-item"><b>QA layer</b><span>2-pass visual review + gold-set IoU &amp; OCR adjudication</span></span>
           </div>
           <span class="wb-sla">50 samples · 3 business days</span>
         </div>
         <div class="wb-header">
           <div>
-            <h2 id="vlm-audit-title">Interactive VLM Grounding &amp; Hallucination Audit</h2>
-            <p>Toggle AI draft vs. human-verified bounding boxes and inspect how ACES catches visual hallucinations across spatial scenes, dense charts, and GUI trajectories.</p>
+            <h2 id="vlm-audit-title">Document OCR Crop, Bounding-Box &amp; VLM Grounding Audit</h2>
+            <p>Toggle AI draft vs. human-verified bounding boxes across our scanned commercial invoice crop and spatial grounding checks.</p>
           </div>
         </div>
         <div class="wb-stage">
           <div class="wb-stage-head">
-            <span>Spatial Grounding · 1,000 × 600 px Scene</span>
-            <div class="wb-subcontrols" role="group" aria-label="Toggle bounding box layers">
+            <span>Scanned Commercial Invoice Crop · 1,280 × 720 px</span>
+            <div class="wb-subcontrols" role="group" aria-label="Toggle OCR and spatial bounding box layers">
               <button class="chip-btn is-active" type="button" data-box-toggle="draft" aria-pressed="true">Draft box</button>
               <button class="chip-btn is-active" type="button" data-box-toggle="verified" aria-pressed="true">Verified box</button>
               <button class="chip-btn is-active" type="button" data-box-toggle="flag" aria-pressed="true">Flagged box</button>
             </div>
+          </div>
+
+          <div class="svc-ocr-wrap">
+            <figure class="svc-ocr-frame">
+              <img src="/images/ocr-invoice-sample.png" alt="Scanned commercial invoice and margin schedule annotated with verified OCR bounding boxes and stamp occlusion quarantine" loading="lazy">
+              <div class="svc-ocr-box is-draft" data-box="draft" style="left:75.6%;top:27.5%;width:13.3%;height:5.6%"><span>AI Draft: $1,340.00</span></div>
+              <div class="svc-ocr-box is-draft" data-box="draft" style="left:54.4%;top:58.3%;width:34.2%;height:6.1%"><span>AI Draft: 24.5% [ROW SHIFT]</span></div>
+              <div class="svc-ocr-box is-verified tag-right" data-box="verified" style="left:75.6%;top:27.5%;width:13.3%;height:5.6%"><span>OCR: $1,840.00</span></div>
+              <div class="svc-ocr-box is-ocr tag-bottom" data-box="verified" style="left:54.4%;top:66.7%;width:34.2%;height:6.4%"><span>Operating Margin: 11.8%</span></div>
+              <div class="svc-ocr-box is-occluded tag-bottom" data-box="flag" style="left:19.1%;top:67.2%;width:16.6%;height:7.8%"><span>unknown_occluded</span></div>
+            </figure>
+            <ul class="image-list">
+              <li>
+                <div class="image-list-head"><strong>Invoice Total · Digit Misread</strong><span class="pill ok">Corrected</span></div>
+                <div class="mono">bbox_xyxy: [968, 198, 1138, 238]</div>
+                Incorrect AI draft: <code>$1,340.00</code> → Corrected OCR text: <strong>$1,840.00</strong> (<code>ocr_digit_substitution</code>).
+              </li>
+              <li>
+                <div class="image-list-head"><strong>Operating Margin · Row Shift</strong><span class="pill ok">Aligned</span></div>
+                <div class="mono">bbox_xyxy: [696, 480, 1134, 526]</div>
+                Incorrect AI draft: <code>24.5%</code> (Gross Margin row) → Corrected OCR text: <strong>11.8%</strong> (Operating Margin row).
+              </li>
+              <li>
+                <div class="image-list-head"><strong>Stamped Approval Code</strong><span class="pill fix">Quarantined</span></div>
+                <div class="mono">bbox_xyxy: [244, 484, 457, 540]</div>
+                Incorrect AI draft: <code>AUTH-829</code> (hallucinated) → Verified status: <code>unknown_occluded</code> behind red ink stamp.
+              </li>
+            </ul>
+          </div>
+
+          <div class="svc-meta-box" style="margin-top:16px">
+            <small>What the Export Includes</small>
+            <ul>
+              <li><strong>Pixel coordinates &amp; COCO boxes:</strong> Tight <code>bbox_xyxy</code> arrays at source resolution alongside optional COCO JSON segmentation or normalized [0–1000] boxes.</li>
+              <li><strong>OCR field corrections &amp; taxonomy tags:</strong> Paired <code>ai_draft_text</code>, <code>verified_text</code>, failure taxonomy labels (e.g., <code>ocr_digit_substitution</code>, <code>row_alignment_shift</code>), and explicit <code>unknown_occluded</code> flags.</li>
+              <li><strong>Grounded SFT rewrites &amp; Lens Receipts:</strong> Evidence-linked chain-of-thought rewrites referencing inspected fields (<code>observed</code>) plus 2-pass IAA and IoU QA metrics in JSONL, COCO JSON, or Parquet.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wb-stage" style="margin-top:16px">
+          <div class="wb-stage-head">
+            <span>Spatial Grounding · 1,000 × 600 px Scene</span>
+            <span class="pill ok">0.96 IoU after tightness QA</span>
           </div>
 
           <div class="image-split">
@@ -338,11 +382,14 @@
                 <label for="service">Focus Area</label>
                 <select id="service" name="service" required>
                   <option value="">Select a focus area</option>
+                  <option>Data Collection</option>
                   <option>Speech &amp; Voice AI Evaluation</option>
-                  <option selected>VLM &amp; Multimodal Data Annotation</option>
                   <option>Multilingual &amp; Code-Switching Evaluation</option>
+                  <option selected>VLM &amp; Multimodal Data Annotation</option>
+                  <option>Egocentric Video &amp; Robotics (VLA)</option>
                   <option>Medical AI Evaluation</option>
                   <option>Legal AI Evaluation</option>
+                  <option>AI Agent &amp; GUI Trajectory Evaluation</option>
                   <option>RLHF / Preference &amp; Reasoning Data</option>
                   <option>Managed Pre-Release Eval Retainer (&lt;24h SLA)</option>
                 </select>
@@ -365,6 +412,6 @@
     </section>
   </main>
 
-  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — AI Data Annotation &amp; Model Evaluation<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/services/vlm-evaluation">VLM Evaluation</a><a href="/services/speech-ai-evaluation">Speech AI Evaluation</a><a href="/pilots">Pilot Samples</a><a href="/#professionals">Domain Experts</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — AI Data Annotation &amp; Model Evaluation.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
+  <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — AI Data Annotation &amp; Model Evaluation<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="/#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — AI Data Annotation &amp; Model Evaluation.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
 </body>
 </html>
