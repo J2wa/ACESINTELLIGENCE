@@ -984,6 +984,10 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
     { env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' } }
   );
   assert.equal(invalidRes.status, 400);
+
+  const pagesCss = readFileSync(new URL('../public/pages.css', import.meta.url), 'utf8');
+  assert.match(pagesCss, /\.pg-prose a:not\(\.pg-btn\)/, 'pages.css prevents prose links from overriding .pg-btn button styles');
+  assert.match(pagesCss, /\.pg-btn-primary:hover\{[^}]*color:#fff/, 'pages.css keeps white text on .pg-btn-primary:hover');
 });
 
 
