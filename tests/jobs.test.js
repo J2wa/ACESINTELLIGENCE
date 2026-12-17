@@ -831,6 +831,165 @@ test('ui-ux-pro-max accessibility and conversion upgrades (roving tabindex, erro
   assert.match(formsJs, /aria-invalid/, 'forms.js marks invalid fields with aria-invalid');
 });
 
+test('30-day visibility plan changes, internal links, tuned service pages, selective sitemap lastmod, and clean tracking pass all checks', async () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const homeCss = readFileSync(new URL('../public/home.css', import.meta.url), 'utf8');
+  const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
+  const researchHtml = readFileSync(new URL('../public/research/index.html', import.meta.url), 'utf8');
+  const taglishHtml = readFileSync(new URL('../public/research/taglish-code-switching-eval.html', import.meta.url), 'utf8');
+  const aboutHtml = readFileSync(new URL('../public/about.html', import.meta.url), 'utf8');
+  const sitemapXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const formsJs = readFileSync(new URL('../public/forms.js', import.meta.url), 'utf8');
+  const homeJs = readFileSync(new URL('../public/home.js', import.meta.url), 'utf8');
+
+  const serviceSlugs = [
+    'speech-ai-evaluation',
+    'multilingual-sea-data',
+    'vlm-evaluation',
+    'egocentric-video-vla',
+    'medical-ai-evaluation',
+    'legal-ai-evaluation',
+  ];
+
+  // Shared plain-HTML Services dropdown across header nav + clean internal links (zero UTMs)
+  const htmlFiles = [
+    'index.html', 'pilots.html', 'lens-method.html', 'research/index.html',
+    'research/taglish-code-switching-eval.html', 'about.html', 'security.html',
+    'legal.html', 'ecosystem.html', 'inquiry.html', 'careers.html',
+    ...serviceSlugs.map((s) => `services/${s}.html`),
+  ];
+  for (const rel of htmlFiles) {
+    const html = readFileSync(new URL(`../public/${rel}`, import.meta.url), 'utf8');
+    if (rel !== 'inquiry.html') {
+      assert.match(html, /data-services-menu/, `${rel} includes plain-HTML Services dropdown`);
+      for (const slug of serviceSlugs) {
+        assert.match(html, new RegExp(`href="/services/${slug}"`), `${rel} links to /services/${slug}`);
+      }
+    }
+    assert.doesNotMatch(html, /utm_source=|utm_medium=|utm_campaign=/, `${rel} keeps internal links free of UTM query params`);
+    const titleMatch = html.match(/<title>(.*?)<\/title>/i);
+    assert.ok(titleMatch, `${rel} has a title`);
+    const decodedTitle = titleMatch[1].replace(/&amp;/g, '&').replace(/&mdash;/g, '—');
+    assert.ok(decodedTitle.length <= 60, `${rel} title length <= 60 (got ${decodedTitle.length}: ${decodedTitle})`);
+  }
+
+  // Homepage copy, section order, mobile form-first placement, and moved secondary sections
+  assert.match(indexHtml, /<title>AI Data Annotation &amp; Model Evaluation \| ACES Intelligence<\/title>/);
+  assert.match(indexHtml, /AI data annotation and model evaluation\s*<span class="serif">in the Philippines<\/span>/);
+  assert.doesNotMatch(indexHtml, /id="ecosystem"/, 'homepage removes separate ecosystem band');
+  assert.doesNotMatch(indexHtml, /id="news-dispatches"/, 'homepage removes news dispatches band');
+  assert.ok(indexHtml.indexOf('id="services"') < indexHtml.indexOf('id="samples"'), 'services directory precedes samples');
+  assert.ok(indexHtml.indexOf('class="pilot-form-card"') < indexHtml.indexOf('class="contact-details"'), 'pilot form precedes contact details in DOM/mobile');
+  assert.match(homeCss, /grid-template-areas:\s*"head"\s*"form"\s*"details"/, 'home.css places form above details on mobile');
+
+  // Impression-receiving pages link cleanly to services
+  assert.match(pilotsHtml, /id="services-directory"/, 'pilots.html includes static Services Directory outside tabs');
+  assert.match(pilotsHtml, /href="\/services\/egocentric-video-vla"/);
+  assert.match(pilotsHtml, /href="\/services\/medical-ai-evaluation"/);
+  assert.match(pilotsHtml, /href="\/services\/legal-ai-evaluation"/);
+  assert.doesNotMatch(pilotsHtml, /CMU Flite/i, 'pilots.html removes stale CMU Flite reference');
+  assert.match(researchHtml, /href="\/services\/multilingual-sea-data"/);
+  assert.match(researchHtml, /href="\/services\/speech-ai-evaluation"/);
+  assert.match(researchHtml, /50 Validated Receipts/, 'research hub reflects 50 validated receipts');
+  assert.match(aboutHtml, /About ACES Intelligence and\s*<em>our evaluation team\.<\/em>/);
+  assert.match(aboutHtml, /id="specialist-bench"/, 'about.html hosts specialist bench profiles');
+  assert.match(taglishHtml, /Illustrative starter data vs\. measured model results/, 'Taglish note distinguishes illustrative sample from model results');
+  assert.match(taglishHtml, /href="\/services\/speech-ai-evaluation"/);
+
+  // Tuned 6 service pages + VLA sample JSONL
+  const speechHtml = readFileSync(new URL('../public/services/speech-ai-evaluation.html', import.meta.url), 'utf8');
+  assert.match(speechHtml, /When to Use MOS/i);
+  assert.match(speechHtml, /When to Use CMOS/i);
+  assert.match(speechHtml, /Same routine for this side/);
+  assert.doesNotMatch(speechHtml, /CMU Flite|Friday morning/i, 'speech page removes stale CMU Flite / Friday copy');
+
+  const multiHtml = readFileSync(new URL('../public/services/multilingual-sea-data.html', import.meta.url), 'utf8');
+  assert.match(multiHtml, /negation_inversion/, 'multilingual page names Rubric 09 negation_inversion');
+  assert.match(multiHtml, /taglish-eval-sample-v1\.jsonl/);
+
+  const vlmHtml = readFileSync(new URL('../public/services/vlm-evaluation.html', import.meta.url), 'utf8');
+  assert.match(vlmHtml, /\/images\/ocr-invoice-sample\.png/, 'VLM page shows real commercial invoice crop');
+  assert.match(vlmHtml, /bbox_xyxy/, 'VLM page lists pixel bbox_xyxy coordinates');
+  assert.match(vlmHtml, /What the Export Includes/i);
+
+  const egoHtml = readFileSync(new URL('../public/services/egocentric-video-vla.html', import.meta.url), 'utf8');
+  assert.match(egoHtml, /frame 46/i);
+  assert.match(egoHtml, /frame 89/i);
+  assert.match(egoHtml, /\/datasets\/egocentric-vla-sample-v1\.jsonl/);
+  const vlaDatasetPath = new URL('../public/datasets/egocentric-vla-sample-v1.jsonl', import.meta.url);
+  assert.equal(existsSync(vlaDatasetPath), true, 'egocentric-vla-sample-v1.jsonl exists');
+  assert.equal(readFileSync(vlaDatasetPath, 'utf8').trim().split('\n').length, 3, 'egocentric-vla-sample-v1.jsonl contains 3 sample records');
+
+  const medHtml = readFileSync(new URL('../public/services/medical-ai-evaluation.html', import.meta.url), 'utf8');
+  assert.match(medHtml, /Synthetic Clinical Note Example/i);
+  assert.match(medHtml, /Reviewer Verification/i);
+  assert.match(medHtml, /Review Scope/i);
+  assert.doesNotMatch(medHtml, /Business AI Systems &amp; Agents/);
+
+  const legalHtml = readFileSync(new URL('../public/services/legal-ai-evaluation.html', import.meta.url), 'utf8');
+  assert.match(legalHtml, /Fictional Commercial Clause Example/i);
+  assert.match(legalHtml, /Example Jurisdiction/i);
+  assert.match(legalHtml, /Reviewer Scope/i);
+  assert.doesNotMatch(legalHtml, /Business AI Systems &amp; Agents/);
+
+  // Selective sitemap lastmod: 11 updated at 2026-12-16, 5 unchanged at 2026-12-07
+  assert.equal((sitemapXml.match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length, 11);
+  assert.equal((sitemapXml.match(/<lastmod>2026-12-07<\/lastmod>/g) || []).length, 5);
+
+  // Tracking separation & server handleSubmission fields
+  assert.match(formsJs, /pilot_form_validation_error/);
+  assert.match(formsJs, /pilot_request_accepted/);
+  assert.doesNotMatch(homeJs, /track\('inquiry_submitted'/);
+
+  const validForm = new FormData();
+  validForm.set('kind', 'inquiry');
+  validForm.set('name', 'Dana Cruz');
+  validForm.set('email', 'dana@acme.ai');
+  validForm.set('service', 'Multilingual & Code-Switching Evaluation');
+  validForm.set('sourcePage', '/services/multilingual-sea-data');
+  validForm.set('message', 'Need Taglish evaluation across 50 support transcripts.');
+  validForm.set('consent', 'yes');
+  validForm.set('submissionId', '55555555-6666-4777-8888-999999999999');
+  validForm.set('startedAt', String(Date.now() - 4000));
+  const acceptedRes = await handleSubmission(
+    new Request('https://acesintelligence.xyz/api/submit', { method: 'POST', headers: { origin: 'https://acesintelligence.xyz' }, body: validForm }),
+    {
+      env: {
+        RESEND_API_KEY: 're_test_key',
+        RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz',
+        ACES_LEADS_WEBHOOK_URL: 'https://leads.acesintelligence.xyz/api/inbound-lead',
+        ACES_INBOUND_LEAD_SECRET: 'secret',
+      },
+      send: async (url) => (url.includes('resend.com')
+        ? Response.json({ id: 'em_789' }, { status: 200 })
+        : Response.json({ ok: true, duplicate: false }, { status: 201 })),
+    }
+  );
+  assert.equal(acceptedRes.status, 200);
+  const acceptedBody = await acceptedRes.json();
+  assert.equal(acceptedBody.submissionId, '55555555-6666-4777-8888-999999999999');
+  assert.equal(acceptedBody.sourcePage, '/services/multilingual-sea-data');
+  assert.equal(acceptedBody.service, 'Multilingual & Code-Switching Evaluation');
+  assert.equal(acceptedBody.leadsSynced, true);
+
+  const badForm = new FormData();
+  badForm.set('kind', 'inquiry');
+  badForm.set('name', 'Dana Cruz');
+  badForm.set('email', 'not-an-email');
+  badForm.set('consent', 'yes');
+  badForm.set('submissionId', '66666666-7777-4888-8999-000000000000');
+  badForm.set('startedAt', String(Date.now() - 4000));
+  const invalidRes = await handleSubmission(
+    new Request('https://acesintelligence.xyz/api/submit', { method: 'POST', headers: { origin: 'https://acesintelligence.xyz' }, body: badForm }),
+    { env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' } }
+  );
+  assert.equal(invalidRes.status, 400);
+
+  const pagesCss = readFileSync(new URL('../public/pages.css', import.meta.url), 'utf8');
+  assert.match(pagesCss, /\.pg-prose a:not\(\.pg-btn\)/, 'pages.css prevents prose links from overriding .pg-btn button styles');
+  assert.match(pagesCss, /\.pg-btn-primary:hover\{[^}]*color:#fff/, 'pages.css keeps white text on .pg-btn-primary:hover');
+});
+
 
 
 

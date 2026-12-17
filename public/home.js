@@ -550,9 +550,6 @@
         formStarted = true;
         track('inquiry_form_started', { selectedSample: sampleHidden?.value || 'direct' });
       });
-      formEl.addEventListener('submit', () => {
-        track('inquiry_submitted', { selectedSample: sampleHidden?.value || 'direct', service: serviceSelect.value || 'unset' });
-      });
     }
 
     const urlParams = new URLSearchParams(window.location.search);

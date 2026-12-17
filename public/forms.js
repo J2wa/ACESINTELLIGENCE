@@ -15,6 +15,7 @@ if (form && status) {
     speech: 'Speech & Voice AI Evaluation',
     voice: 'Speech & Voice AI Evaluation',
     vlm: 'VLM & Multimodal Data Annotation',
+    ocr: 'VLM & Multimodal Data Annotation',
     multimodal: 'VLM & Multimodal Data Annotation',
     video: 'Egocentric Video & Robotics (VLA)',
     ego: 'Egocentric Video & Robotics (VLA)',
@@ -25,6 +26,8 @@ if (form && status) {
     medical: 'Medical AI Evaluation',
     legal: 'Legal AI Evaluation',
     multilingual: 'Multilingual & Code-Switching Evaluation',
+    taglish: 'Multilingual & Code-Switching Evaluation',
+    tagalog: 'Multilingual & Code-Switching Evaluation',
     retainer: 'Managed Pre-Release Eval Retainer (<24h SLA)'
   };
 
@@ -40,12 +43,13 @@ if (form && status) {
   const campaignInput = form.elements.campaign;
   const workflowInput = form.elements.workflow;
   const sourcePageInput = form.elements.sourcePage;
+  const initialSourcePage = (sourcePageInput?.value || `${location.pathname}${location.hash}`).slice(0, 150);
   const detectedCampaign = getCampaign();
   if (campaignInput && detectedCampaign && !campaignInput.value) {
     campaignInput.value = detectedCampaign;
   }
   if (sourcePageInput && !sourcePageInput.value) {
-    sourcePageInput.value = `${location.pathname}${location.hash}`.slice(0, 150);
+    sourcePageInput.value = initialSourcePage;
   }
 
   const requestedKey = (params.get('workflow') || params.get('service') || '').toLowerCase();
@@ -54,6 +58,17 @@ if (form && status) {
   }
   if (workflowInput && requestedKey && !workflowInput.value) {
     workflowInput.value = requestedKey;
+  }
+
+  function emitEvent(name, detail) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, ...detail });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, detail);
+    }
+    try {
+      if (typeof window.va === 'function') window.va('event', { name, data: detail });
+    } catch (_) {}
   }
 
   // Accessible focusable error summary + aria-invalid on failed submit (progressive enhancement)
@@ -112,6 +127,12 @@ if (form && status) {
         if (target) target.focus();
       });
     });
+    emitEvent('pilot_form_validation_error', {
+      source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
+      service: form.elements.service?.value || 'unset',
+      invalid_count: invalid.length,
+      invalid_fields: invalid.map((el) => el.name || el.id || 'field').slice(0, 8).join(',')
+    });
     errorSummary.focus();
     return false;
   }
@@ -122,6 +143,7 @@ if (form && status) {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'generate_lead', detail);
     }
+    emitEvent('pilot_request_accepted', detail);
     window.dispatchEvent(new CustomEvent('aces:submission_success', { detail }));
   }
 
@@ -130,6 +152,12 @@ if (form && status) {
     if (!validateWithSummary()) return;
     const file = form.elements.resume?.files[0];
     if (file && (!/\.pdf$/i.test(file.name) || file.size > 3 * 1024 * 1024 || !file.size)) {
+      emitEvent('pilot_form_validation_error', {
+        source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
+        service: form.elements.service?.value || 'unset',
+        invalid_count: 1,
+        invalid_fields: 'resume'
+      });
       show('Please upload a PDF résumé no larger than 3 MB.', 'error');
       return;
     }
@@ -142,7 +170,7 @@ if (form && status) {
     if (form.dataset.kind === 'inquiry') {
       const workflow = String(data.get('workflow') || form.dataset.workflow || '').trim();
       const campaign = String(data.get('campaign') || detectedCampaign || '').trim();
-      const sourcePage = String(data.get('sourcePage') || `${location.pathname}${location.hash}`).trim().slice(0, 150);
+      const sourcePage = String(data.get('sourcePage') || initialSourcePage).trim().slice(0, 150);
       if (workflow) data.set('workflow', workflow);
       if (campaign) data.set('campaign', campaign);
       if (sourcePage) data.set('sourcePage', sourcePage);
@@ -163,14 +191,22 @@ if (form && status) {
         workflow: String(data.get('workflow') || 'general'),
         service: String(data.get('service') || ''),
         campaign: String(data.get('campaign') || 'direct'),
-        source_page: String(data.get('sourcePage') || location.pathname)
+        source_page: String(data.get('sourcePage') || initialSourcePage || location.pathname),
+        submission_id: result.submissionId || submissionId,
+        leads_synced: result.leadsSynced ?? null
       });
+      const preservedSourcePage = sourcePageInput?.value || initialSourcePage;
       form.reset();
       if (campaignInput && detectedCampaign) campaignInput.value = detectedCampaign;
-      if (sourcePageInput) sourcePageInput.value = `${location.pathname}${location.hash}`.slice(0, 150);
+      if (sourcePageInput) sourcePageInput.value = preservedSourcePage;
       submissionId = crypto.randomUUID();
       startedAt = Date.now();
     } catch (error) {
+      emitEvent('pilot_request_error', {
+        source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
+        service: form.elements.service?.value || 'unset',
+        error_type: error.message === 'Failed to fetch' ? 'network_error' : 'submit_rejected'
+      });
       show(error.message === 'Failed to fetch' ? 'Connection interrupted. Your entries are still here. Please retry; duplicate sends are prevented.' : error.message, 'error');
     } finally {
       button.disabled = false;
