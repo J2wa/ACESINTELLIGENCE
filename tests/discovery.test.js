@@ -102,3 +102,11 @@ test('the service-only text sitemap covers the directory and every canonical off
   assert.deepEqual(list, services.sort());
   assert.ok(list.includes(root+'/services'));
 });
+
+test('the two text sitemaps partition the XML entries once and are advertised', () => {
+  const files = ['/sitemap-services.txt','/sitemap-pages.txt'];
+  const paths = files.flatMap(file=>read(file).trim().split('\n'));
+  assert.deepEqual(paths.sort(), [...urls].sort());
+  const sitemapLines=read('/robots.txt').split('\n').filter(s=>s.startsWith('Sitemap: '));
+  assert.deepEqual(sitemapLines.sort(),[...files,'/sitemap.xml'].map(f=>'Sitemap: '+root+f).sort());
+});

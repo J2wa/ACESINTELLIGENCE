@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://acesintelligence.xyz/sitemap.xml
 Sitemap: https://acesintelligence.xyz/sitemap-services.txt
+Sitemap: https://acesintelligence.xyz/sitemap-pages.txt
