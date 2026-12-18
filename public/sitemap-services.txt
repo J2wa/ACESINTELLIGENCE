@@ -1,0 +1,14 @@
+https://acesintelligence.xyz/services
+https://acesintelligence.xyz/services/ai-data-annotation
+https://acesintelligence.xyz/services/ai-red-teaming
+https://acesintelligence.xyz/services/egocentric-video-vla
+https://acesintelligence.xyz/services/legal-ai-evaluation
+https://acesintelligence.xyz/services/llm-evaluation
+https://acesintelligence.xyz/services/medical-ai-evaluation
+https://acesintelligence.xyz/services/multilingual-sea-data
+https://acesintelligence.xyz/services/music-ai-evaluation
+https://acesintelligence.xyz/services/rlhf-evaluation
+https://acesintelligence.xyz/services/robotics-data-collection
+https://acesintelligence.xyz/services/speech-ai-evaluation
+https://acesintelligence.xyz/services/speech-data-collection
+https://acesintelligence.xyz/services/vlm-evaluation
