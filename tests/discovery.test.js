@@ -95,3 +95,10 @@ test('inquiry includes the governing law and original page without contacting a 
   assert.match(mail.text,/Landing Page: \/research/);
   assert.match(mail.text,/Governing law: Philippines/);
 });
+
+test('the service-only text sitemap covers the directory and every canonical offer', () => {
+  const list = read('/sitemap-services.txt').trim().split('\n');
+  const services = urls.filter(url => /^\/services(\/|$)/.test(new URL(url).pathname));
+  assert.deepEqual(list, services.sort());
+  assert.ok(list.includes(root+'/services'));
+});
