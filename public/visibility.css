@@ -1,0 +1,22 @@
+/* Shared reading measure for evidence, Q&A and the service directory. */
+.ax-wrap{width:min(1120px,90%);margin:0 auto;overflow-wrap:anywhere;color:#122644;text-align:left}
+.ax-editorial{max-width:1020px;padding-bottom:50px}
+.ax-block{padding:clamp(28px,4vw,56px) 0;border-bottom:1px solid #d3deef;scroll-margin-top:95px}
+.ax-block h2{font:700 clamp(25px,3vw,38px)/1.14 Satoshi,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 20px;color:#102548}
+.ax-block h3{font:700 21px/1.25 Satoshi,Arial,sans-serif;margin:0 0 10px}
+.ax-block p,.ax-block blockquote,.ax-hint{font:400 17px/1.65 Satoshi,Arial,sans-serif;color:#40536d;margin:10px 0;max-width:76ch}
+.ax-block blockquote{padding:18px 24px;background:#f2f6ff;border-left:3px solid #1748ed}
+.ax-block a,.ax-hint a,#services .lede a{color:#1246cd;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.ax-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px}
+.ax-directory article{padding:24px;border:1px solid #d7e1f4;background:#f8faff;border-radius:16px}
+.ax-directory p{font-size:16px}
+.ax-faq{border-top:1px solid #d3deef;padding:18px 0}
+.ax-faq summary{font:700 18px/1.4 Satoshi,Arial,sans-serif;cursor:pointer;list-style:revert}
+.ax-faq summary::marker{color:#1648ed}
+.ax-links{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;margin-top:20px;font-size:16px}
+.ax-block pre{padding:20px;background:#102548;color:white;overflow:auto;line-height:1.6;border-radius:12px;font-size:14px}
+.ax-block audio{display:block;width:min(100%,520px)}
+.ax-block .ax-digest{font:12px/1.5 monospace}
+.ax-hint{font-size:14px;margin:0 0 18px;grid-column:1/-1}
+#founder,#packing-demo,#disassembly-demo,#ddp-title{scroll-margin-top:105px}
+[data-source="taglish"]{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25rem}

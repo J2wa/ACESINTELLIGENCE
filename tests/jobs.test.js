@@ -932,9 +932,12 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
   assert.match(legalHtml, /Reviewer Scope/i);
   assert.doesNotMatch(legalHtml, /Business AI Systems &amp; Agents/);
 
-  // Selective sitemap lastmod: 11 updated at 2026-12-16, 5 unchanged at 2026-12-07
-  assert.equal((sitemapXml.match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length, 11);
-  assert.equal((sitemapXml.match(/<lastmod>2026-12-07<\/lastmod>/g) || []).length, 5);
+  // Preserve the date for unchanged substantive copy, and update changed pages.
+  assert.ok(sitemapXml.includes('/security</loc><lastmod>2026-12-07</lastmod>'));
+  for (const slug of serviceSlugs) {
+    assert.ok(sitemapXml.includes('/services/' + slug + '</loc><lastmod>2026-12-18</lastmod>'));
+  }
+
 
   // Tracking separation & server handleSubmission fields
   assert.match(formsJs, /pilot_form_validation_error/);
@@ -989,8 +992,3 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
   assert.match(pagesCss, /\.pg-prose a:not\(\.pg-btn\)/, 'pages.css prevents prose links from overriding .pg-btn button styles');
   assert.match(pagesCss, /\.pg-btn-primary:hover\{[^}]*color:#fff/, 'pages.css keeps white text on .pg-btn-primary:hover');
 });
-
-
-
-
-

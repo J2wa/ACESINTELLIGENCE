@@ -61,3 +61,15 @@
 - Privacy, Security & NDA: admin@acesintelligence.xyz
 - Press & Editorial: press@acesintelligence.xyz
 - Careers: careers@acesintelligence.xyz
+
+## Services, datasets and reproducible methods
+- [Philippine Speech Data Collection](https://acesintelligence.xyz/services/speech-data-collection)
+- [RLHF Preference Data and Response Ranking](https://acesintelligence.xyz/services/rlhf-evaluation)
+- [Human LLM Evaluation and Benchmarking](https://acesintelligence.xyz/services/llm-evaluation)
+- [AI Data Annotation in the Philippines](https://acesintelligence.xyz/services/ai-data-annotation)
+- [AI Red Teaming and Safety Evaluation](https://acesintelligence.xyz/services/ai-red-teaming)
+- [Music AI Evaluation and Audio Annotation](https://acesintelligence.xyz/services/music-ai-evaluation)
+- [Robotics Data Collection and First-Person Video](https://acesintelligence.xyz/services/robotics-data-collection)
+- [AI Data and Evaluation Services](https://acesintelligence.xyz/services)
+- [Open AI Evaluation Datasets](https://acesintelligence.xyz/datasets)
+- [Measuring a 550 ms Speech Pause](https://acesintelligence.xyz/research/speech-pause-measurement)
