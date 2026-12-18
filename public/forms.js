@@ -11,6 +11,14 @@ if (form && status) {
   let startedAt = Date.now();
 
   const SERVICE_ALIASES = {
+    'speech-collection': 'Philippine Speech Data Collection',
+    'rlhf': 'RLHF Preference Data and Response Ranking',
+    'llm': 'Human LLM Evaluation and Benchmarking',
+    'annotation': 'AI Data Annotation in the Philippines',
+    'safety': 'AI Red Teaming and Safety Evaluation',
+    'music': 'Music AI Evaluation and Audio Annotation',
+    'robotics': 'Robotics Data Collection and First-Person Video',
+
     'data-collection': 'Data Collection',
     speech: 'Speech & Voice AI Evaluation',
     voice: 'Speech & Voice AI Evaluation',
@@ -44,7 +52,7 @@ if (form && status) {
   const workflowInput = form.elements.workflow;
   const sourcePageInput = form.elements.sourcePage;
   const initialSourcePage = (sourcePageInput?.value || `${location.pathname}${location.hash}`).slice(0, 150);
-  const detectedCampaign = getCampaign();
+  const detectedCampaign = window.acesEntry?.campaign ?? getCampaign();
   if (campaignInput && detectedCampaign && !campaignInput.value) {
     campaignInput.value = detectedCampaign;
   }
@@ -173,6 +181,7 @@ if (form && status) {
       const sourcePage = String(data.get('sourcePage') || initialSourcePage).trim().slice(0, 150);
       if (workflow) data.set('workflow', workflow);
       if (campaign) data.set('campaign', campaign);
+      if (window.acesEntry?.page) data.set('landingPage', window.acesEntry.page);
       if (sourcePage) data.set('sourcePage', sourcePage);
     }
     data.set('submissionId', submissionId);

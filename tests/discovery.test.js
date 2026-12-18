@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { handleSubmission } from '../lib/submissions.js';
+
+const root = 'https://acesintelligence.xyz';
+const asset = path => new URL('../public' + path, import.meta.url);
+const read = path => readFileSync(asset(path),'utf8');
+const page = path => read(existsSync(asset(path + '.html')) ? path + '.html' :
+  path.replace(/\/$/, '') + '/index.html');
+const urls = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const decode = text => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
+  .replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+
+test('canonical documents, previews, FAQ text and inbound links agree with the sitemap', () => {
+  assert.ok(urls.length >= 26);
+  assert.equal(new Set(urls).size, urls.length);
+  const previews = new Set(), inbound = new Set(), titles = new Set(), summaries = new Set();
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    assert.equal(url, root + path);
+    const html = page(path);
+    const body = decode(html.split(/<body[^>]*>/)[1].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ');
+    for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+      const to = new URL(href,url);
+      if (to.origin === root && to.pathname !== path) inbound.add(root + to.pathname);
+    }
+    assert.equal(html.match(/<h1\b/g)?.length,1,path);
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'), path);
+    assert.doesNotMatch(html,/name="robots"[^>]+noindex/i);
+    const preview = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert.ok(existsSync(asset(new URL(preview).pathname)), path);
+    previews.add(preview);
+    titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
+    summaries.add(html.match(/name="description" content="([^"]+)"/)[1]);
+    for (const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)) {
+      const schema = JSON.parse(data);
+      if (schema['@type'] === 'Service') assert.equal(schema.provider['@id'],root+'/#organization');
+      if (schema['@type'] === 'FAQPage') for (const q of schema.mainEntity) {
+        assert.ok(body.includes(q.name) && body.includes(q.acceptedAnswer.text), q.name);
+      }
+    }
+  }
+  for (const set of [titles, summaries, previews]) assert.equal(set.size, urls.length);
+  for (const url of urls) assert.ok(inbound.has(url),url);
+});
+
+test('Taglish preview is the first pair in the published sample', () => {
+  const text = page('/services/multilingual-sea-data').match(/data-source="taglish"><code>([\s\S]+?)<\/code>/)[1];
+  const rows = read('/datasets/taglish-eval-sample-v1.jsonl').trim().split('\n').map(JSON.parse);
+  assert.equal(rows.length,27);
+  assert.ok(rows.every(r=>r.illustrative_sample));
+  assert.deepEqual(decode(text).split('\n').map(JSON.parse), rows.slice(0,2));
+});
+
+test('C/D comparison is supported by the published WAV measurements', () => {
+  for (const [key,length] of [['c',88800],['d',75600]]) {
+    const wav = readFileSync(asset('/audio/speech-clip-'+key+'.wav'));
+    const start = wav.indexOf('data') + 8;
+    assert.equal(wav.readUInt32LE(24),24000);
+    assert.equal(wav.readUInt32LE(start-4),length*2);
+    assert.equal(wav.subarray(start+43200*2,start+56400*2).every(n=>!n), key==='c');
+  }
+  assert.doesNotMatch(page('/'),/4\.4 vs 3\.8/);
+});
+
+test('session attribution retains landing page and excludes arbitrary URL parameters', () => {
+  const store = new Map();
+  function visit(pathname,search) {
+    const window = {};
+    runInNewContext(read('/discovery.js'), {window,location:{pathname,search}, URLSearchParams,
+      sessionStorage:{getItem:k=>store.get(k), setItem:(k,v)=>store.set(k,v)},
+      document:{addEventListener(){}}});
+    return window.acesEntry;
+  }
+  visit('/research','?utm_source=example&unrelated=private');
+  const entry = visit('/inquiry','?workflow=music');
+  assert.equal(entry.page,'/research');
+  assert.equal(entry.campaign,'example');
+  assert.ok(![...store.values()].join('').includes('private'));
+});
+
+test('inquiry includes the governing law and original page without contacting a provider', async () => {
+  const data = new FormData();
+  for (const [key,val] of Object.entries({kind:'inquiry',name:'QA Example',email:'qa@example.org',consent:'yes',
+    startedAt:String(Date.now()-5000), submissionId:'11111111-2222-4333-8444-555555555555',
+    service:'Legal AI Evaluation',message:'Review the sample clauses.',landingPage:'/research',governingLaw:'Philippines'})) data.set(key,val);
+  let mail;
+  const res=await handleSubmission(new Request(root+'/api/submit',{method:'POST',headers:{origin:root},body:data}),
+    {env:{RESEND_API_KEY:'test',RESEND_EMAIL_DOMAIN:'acesintelligence.xyz'},send:async(_,opts)=>{
+      mail=JSON.parse(opts.body);return Response.json({id:'test'});
+    }});
+  assert.equal(res.status,200);
+  assert.match(mail.text,/Landing Page: \/research/);
+  assert.match(mail.text,/Governing law: Philippines/);
+});
