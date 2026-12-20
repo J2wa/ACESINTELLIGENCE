@@ -875,7 +875,7 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
 
   // Homepage copy, section order, mobile form-first placement, and moved secondary sections
   assert.match(indexHtml, /<title>AI Data Annotation &amp; Model Evaluation \| ACES Intelligence<\/title>/);
-  assert.match(indexHtml, /AI data annotation and model evaluation\s*<span class="serif">in the Philippines<\/span>/);
+  assert.match(indexHtml, /Human expertise,\s*<span class="serif">built into AI<\/span>/);
   assert.doesNotMatch(indexHtml, /id="ecosystem"/, 'homepage removes separate ecosystem band');
   assert.doesNotMatch(indexHtml, /id="news-dispatches"/, 'homepage removes news dispatches band');
   assert.ok(indexHtml.indexOf('id="services"') < indexHtml.indexOf('id="samples"'), 'services directory precedes samples');

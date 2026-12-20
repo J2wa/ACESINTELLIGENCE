@@ -560,4 +560,145 @@
       submitBtn.dataset.label = PATHS.pilot.button;
     }
   }
+
+  // Real WAV waveform audio players (progressive enhancement over native <audio>)
+  const WF_PEAKS = {
+    c: [0.04, 0.14, 0.17, 0.49, 0.39, 0.48, 0.97, 0.75, 0.81, 0.97, 0.93, 0.97, 0.52, 0.38, 0.95, 0.97, 0.97, 0.82, 0.76, 0.38, 0.66, 0.76, 0.78, 0.9, 0.75, 0.55, 0.28, 0.11, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13, 0.19, 0.54, 0.88, 1.0, 0.93, 0.64, 0.41, 0.45, 0.5, 0.35, 0.44, 0.42, 0.3, 0.24, 0.32, 0.28, 0.25, 0.16, 0.1, 0.03],
+    d: [0.04, 0.08, 0.17, 0.5, 0.27, 0.44, 0.49, 0.99, 0.96, 0.76, 0.87, 0.98, 0.95, 0.98, 0.53, 0.41, 0.97, 0.92, 0.99, 0.98, 0.83, 0.78, 0.38, 0.4, 0.78, 0.74, 0.79, 0.91, 0.65, 0.77, 0.35, 0.29, 0.29, 0.24, 0.85, 0.99, 1.0, 1.0, 0.76, 0.77, 0.59, 0.64, 0.72, 0.68, 0.62, 0.76, 0.51, 0.46, 0.49, 0.56, 0.53, 0.35, 0.31, 0.2, 0.09, 0.04],
+  };
+  const fmtTime = (sec) => {
+    const s = Math.max(0, Number.isFinite(sec) ? Math.round(sec * 10) / 10 : 0);
+    return `0:0${s.toFixed(1)}`;
+  };
+  document.querySelectorAll('[data-wf-box]').forEach((box) => {
+    const key = box.getAttribute('data-wf-box');
+    const peaks = WF_PEAKS[key];
+    const audio = box.querySelector('audio');
+    const player = box.querySelector('.wf-player');
+    const playBtn = box.querySelector('.wf-play');
+    const icPlay = playBtn?.querySelector('.ic-play');
+    const icPause = playBtn?.querySelector('.ic-pause');
+    const trackEl = box.querySelector('.wf-track');
+    const barsEl = box.querySelector('.wf-bars');
+    const timeEl = box.querySelector('.wf-time');
+    if (!peaks || !audio || !player || !playBtn || !trackEl || !barsEl) return;
+
+    const fallbackDur = Number(player.getAttribute('data-wf-duration')) || 1;
+    const bars = peaks.map((p, i) => {
+      const bar = document.createElement('span');
+      bar.className = 'wf-bar';
+      const isGap = key === 'c' && (p === 0 || (i >= 27 && i <= 34));
+      if (isGap) bar.classList.add('is-gap');
+      const h = isGap ? 10 : Math.max(12, Math.round(p * 94));
+      bar.style.setProperty('--h', `${h}%`);
+      barsEl.appendChild(bar);
+      return bar;
+    });
+    box.classList.add('is-wf-ready');
+
+    const getDur = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur);
+    const syncUi = () => {
+      const dur = getDur();
+      const ratio = Math.max(0, Math.min(1, audio.currentTime / dur));
+      const playedIdx = Math.floor(ratio * bars.length);
+      bars.forEach((b, i) => b.classList.toggle('is-played', i < playedIdx || (ratio > 0.99 && i === bars.length - 1)));
+      trackEl.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      if (timeEl) timeEl.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(dur)}`;
+      const playing = !audio.paused && !audio.ended;
+      if (icPlay) icPlay.hidden = playing;
+      if (icPause) icPause.hidden = !playing;
+      playBtn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Clip ${key.toUpperCase()}`);
+    };
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused || audio.ended) {
+        document.querySelectorAll('audio').forEach((other) => {
+          if (other !== audio && !other.paused) {
+            try { other.pause(); } catch (_) {}
+          }
+        });
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    const seekRatio = (r) => {
+      const clamped = Math.max(0, Math.min(1, r));
+      try { audio.currentTime = clamped * getDur(); } catch (_) {}
+      syncUi();
+    };
+    trackEl.addEventListener('click', (e) => {
+      const rect = trackEl.getBoundingClientRect();
+      if (!rect.width) return;
+      seekRatio((e.clientX - rect.left) / rect.width);
+    });
+    trackEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        seekRatio((audio.currentTime + 0.25) / getDur());
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        seekRatio((audio.currentTime - 0.25) / getDur());
+      }
+    });
+
+    ['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((ev) => audio.addEventListener(ev, syncUi));
+    syncUi();
+  });
+
+  // Mobile services bento scroll-snap pagination dots
+  const bento = document.getElementById('services-bento');
+  const bentoDots = document.getElementById('bento-dots');
+  if (bento && bentoDots) {
+    const cards = [...bento.querySelectorAll('.service-dir-card')];
+    const dots = cards.map((card, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Show service card ${i + 1}`);
+      b.setAttribute('aria-selected', String(i === 0));
+      b.addEventListener('click', () => {
+        bento.scrollTo({ left: card.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      bentoDots.appendChild(b);
+      return b;
+    });
+    let raf = 0;
+    const syncDots = () => {
+      raf = 0;
+      const center = bento.scrollLeft + bento.clientWidth * 0.3;
+      let active = 0;
+      let best = Infinity;
+      cards.forEach((c, i) => {
+        const dist = Math.abs(c.offsetLeft - center);
+        if (dist < best) { best = dist; active = i; }
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === active)));
+    };
+    bento.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(syncDots);
+    }, { passive: true });
+  }
+
+  // Mobile sticky CTA (visible after hero scrolls out, hidden when contact form is in view)
+  const stickyCta = document.getElementById('mobile-sticky-cta');
+  const heroSection = document.querySelector('.hero');
+  const contactSection = document.getElementById('pilot-inquiry');
+  if (stickyCta && heroSection && contactSection && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let inContact = false;
+    const syncSticky = () => {
+      const show = pastHero && !inContact;
+      stickyCta.classList.toggle('is-visible', show);
+      stickyCta.setAttribute('aria-hidden', String(!show));
+    };
+    new IntersectionObserver(([entry]) => {
+      pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      syncSticky();
+    }, { threshold: 0.05 }).observe(heroSection);
+    new IntersectionObserver(([entry]) => {
+      inContact = entry.isIntersecting;
+      syncSticky();
+    }, { threshold: 0.08 }).observe(contactSection);
+  }
 })();
