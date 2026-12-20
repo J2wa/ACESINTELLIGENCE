@@ -56,21 +56,33 @@
   <div class="bloom one" aria-hidden="true"></div><div class="bloom two" aria-hidden="true"></div>
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <p class="kicker reveal">Human expertise, built into AI. · Quezon City, Philippines</p>
-      <h1 id="hero-title" class="h-display reveal" style="--delay:.06s">AI data annotation and model evaluation <span class="serif">in the Philippines</span></h1>
-      <p class="lede reveal" style="--delay:.12s">Our Philippine team collects and labels speech, images and first-person video. We evaluate AI responses in English, Tagalog and Taglish and show the evidence behind each decision. Listen to a sample or request a 50-sample pilot.</p>
+      <p class="kicker reveal">AI data annotation &amp; model evaluation</p>
+      <h1 id="hero-title" class="h-display reveal" style="--delay:.06s">Human expertise, <span class="serif">built into AI</span></h1>
+      <p class="lede reveal" style="--delay:.12s">We collect and label speech, images, and first-person video, and evaluate AI models with domain specialists—showing the evidence behind every decision. Listen to a sample or request a 50-sample pilot.</p>
       <div class="hero-actions reveal" style="--delay:.18s">
         <a class="btn btn-primary" id="hero-cta-pilot" href="#pilot-inquiry" data-select-path="pilot">Request a 50-sample pilot</a>
         <a class="btn btn-ghost" id="hero-cta-samples" href="#samples">Explore annotated samples</a>
       </div>
-      <p class="hero-biz-link reveal" style="--delay:.24s">
-        50-sample proof in 3 business days · &lt;24h Manila overnight eval SLA.
-        <a href="/lens-method">Read the ACES Lens Method →</a>
-      </p>
+      <ul class="hero-stats reveal" style="--delay:.24s" aria-label="Key delivery highlights">
+        <li><strong>3 days</strong><span>50-sample proof</span></li>
+        <li><strong>&lt;24h</strong><span>Overnight eval SLA</span></li>
+        <li><strong>7</strong><a href="/lens-method">Published Lens rubrics →</a></li>
+      </ul>
     </div>
 
     <!-- Fixed-height 4-Tab Manual Flagship Switcher (never auto-flips) -->
     <div class="hero-console-wrap reveal" style="--delay:.18s" aria-label="Interactive flagship evaluation switcher">
+      <div class="hero-receipt-peek" aria-hidden="true">
+        <div class="hero-receipt-peek-head"><span>Lens Receipt</span><span class="peek-dot"></span></div>
+        <pre><code>{
+  "lens": "native_ear",
+  "claim_ref": "/preferred_clip",
+  "verdict": "supported",
+  "evidence_status": "observed",
+  "gap_sec": 0.55,
+  "at": "0:01.8"
+}</code></pre>
+      </div>
       <div class="hero-console">
         <div class="hero-tabs" role="tablist" aria-label="Inspect a flagship ACES sample">
           <button class="hero-tab" type="button" role="tab" data-hero-tab="speech" aria-selected="true" aria-controls="hpanel-speech">Speech</button>
@@ -88,13 +100,34 @@
           <p class="hero-panel-q">Which voice sounds more natural?</p>
           <p class="hero-panel-sub">Play Clip C and Clip D (real human narration) or read the timestamped audit beside the players.</p>
           <div class="audio-pair">
-            <div class="audio-box">
-              <div class="audio-box-head">Clip C — Edited cadence <span>Pause defect @ 0:01.8</span></div>
+            <div class="audio-box is-defect" data-wf-box="c">
+              <div class="audio-box-head"><span>Clip C — Edited cadence</span><span class="audio-badge is-err">Pause defect @ 0:01.8</span></div>
               <audio controls preload="none" src="/audio/speech-clip-c.wav"></audio>
+              <div class="wf-player" data-wf-clip="c" data-wf-duration="3.7">
+                <button class="wf-play" type="button" aria-label="Play Clip C — Edited cadence">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+                  <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="1"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="1"/></svg>
+                </button>
+                <div class="wf-track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Seek Clip C">
+                  <div class="wf-defect" style="left:48.65%;width:14.86%" aria-hidden="true"><span>0.55s gap</span></div>
+                  <div class="wf-bars" aria-hidden="true"></div>
+                </div>
+                <span class="wf-time" aria-hidden="true">0:00 / 0:03.7</span>
+              </div>
             </div>
-            <div class="audio-box is-win">
-              <div class="audio-box-head">Clip D — Natural narration <span>Continuous flow</span></div>
+            <div class="audio-box is-win" data-wf-box="d">
+              <div class="audio-box-head"><span>Clip D — Natural narration</span><span class="audio-badge is-ok">Preferred · Continuous flow</span></div>
               <audio controls preload="none" src="/audio/speech-clip-d.wav"></audio>
+              <div class="wf-player" data-wf-clip="d" data-wf-duration="3.15">
+                <button class="wf-play" type="button" aria-label="Play Clip D — Natural narration">
+                  <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+                  <svg class="ic-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="1"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="1"/></svg>
+                </button>
+                <div class="wf-track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Seek Clip D">
+                  <div class="wf-bars" aria-hidden="true"></div>
+                </div>
+                <span class="wf-time" aria-hidden="true">0:00 / 0:03.2</span>
+              </div>
             </div>
           </div>
           <p class="speech-note-inline"><strong>Result without audio:</strong> At <code>0:01.8</code>, Clip C inserts a <code>0.55s</code> dead-air drop inside “for this side.” <strong>Preferred: Clip D (−1 CMOS)</strong> for continuous natural pacing.</p>
@@ -217,16 +250,6 @@
   </div>
 </section>
 
-<!-- Modalities strip -->
-<div class="modalities" aria-label="Data types we work with">
-  <div class="shell">
-    <span class="label">We annotate &amp; evaluate</span>
-    <ul class="modality-list" aria-label="Supported data types">
-      <li>Speech</li><li>Music</li><li>Images &amp; OCR</li><li>Egocentric Video (VLA)</li><li>Legal</li><li>Medical</li><li>Finance</li><li>Software &amp; Agents</li>
-    </ul>
-  </div>
-</div>
-
 <!-- Compact Trust & Verification Proof Bar -->
 <section class="trust-bar" aria-label="Verification and compliance highlights">
   <div class="shell">
@@ -262,44 +285,120 @@
       <p class="lede reveal" style="--delay:.12s">Start with a sample or <a href="/services">compare all 13 services</a>, including <a href="/services/speech-data-collection">speech collection</a>, <a href="/services/rlhf-evaluation">RLHF</a> and <a href="/services/llm-evaluation">LLM evaluation</a>.</p>
     </div>
 
-    <div class="service-dir-grid" aria-label="Commercial AI evaluation and annotation services">
-      <a class="service-dir-card reveal" href="/services/speech-ai-evaluation">
-        <span class="service-dir-tag">Speech · MOS &amp; CMOS</span>
-        <strong>Speech AI Evaluation &amp; MOS Testing</strong>
-        <p>Playable A/B listening pairs, pause timestamps, pronunciation checks, and JSONL exports.</p>
+    <!-- Modalities strip -->
+    <div class="modalities" aria-label="Data types we work with">
+      <span class="label">We annotate &amp; evaluate</span>
+      <ul class="modality-list" aria-label="Supported data types">
+        <li>Speech</li><li>Music</li><li>Images &amp; OCR</li><li>Egocentric Video (VLA)</li><li>Legal</li><li>Medical</li><li>Finance</li><li>Software &amp; Agents</li>
+      </ul>
+    </div>
+
+    <div class="service-dir-grid" id="services-bento" aria-label="Commercial AI evaluation and annotation services">
+      <a class="service-dir-card bento-speech reveal" href="/services/speech-ai-evaluation">
+        <div class="bento-head">
+          <span class="service-dir-tag">Speech · MOS &amp; CMOS</span>
+          <strong>Speech AI Evaluation &amp; MOS Testing</strong>
+          <p>Playable A/B listening pairs, pause timestamps, pronunciation checks, and JSONL exports.</p>
+        </div>
+        <div class="bento-viz bento-viz-speech" aria-hidden="true">
+          <div class="bento-wave-row">
+            <span class="bento-wave-lbl">Pair · MOS &amp; CMOS</span>
+            <span class="bento-chip-err">Pause @ 0:01.8</span>
+          </div>
+          <svg class="bento-wave-svg" viewBox="0 0 260 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="122" y="4" width="38" height="48" rx="6" fill="rgba(225,29,72,.1)" stroke="rgba(225,29,72,.35)"/>
+            <g fill="#1548ed" opacity=".82">
+              <rect x="4" y="24" width="3" height="8" rx="1.5"/><rect x="11" y="18" width="3" height="20" rx="1.5"/><rect x="18" y="12" width="3" height="32" rx="1.5"/><rect x="25" y="16" width="3" height="24" rx="1.5"/><rect x="32" y="8" width="3" height="40" rx="1.5"/><rect x="39" y="14" width="3" height="28" rx="1.5"/><rect x="46" y="10" width="3" height="36" rx="1.5"/><rect x="53" y="19" width="3" height="18" rx="1.5"/><rect x="60" y="9" width="3" height="38" rx="1.5"/><rect x="67" y="15" width="3" height="26" rx="1.5"/><rect x="74" y="11" width="3" height="34" rx="1.5"/><rect x="81" y="17" width="3" height="22" rx="1.5"/><rect x="88" y="10" width="3" height="36" rx="1.5"/><rect x="95" y="15" width="3" height="26" rx="1.5"/><rect x="102" y="19" width="3" height="18" rx="1.5"/><rect x="109" y="23" width="3" height="10" rx="1.5"/><rect x="116" y="25" width="3" height="6" rx="1.5"/>
+            </g>
+            <g fill="#e11d48" opacity=".32">
+              <rect x="128" y="26" width="3" height="4" rx="1.5"/><rect x="135" y="26" width="3" height="4" rx="1.5"/><rect x="142" y="26" width="3" height="4" rx="1.5"/><rect x="149" y="26" width="3" height="4" rx="1.5"/>
+            </g>
+            <g fill="#0f9d6b" opacity=".88">
+              <rect x="166" y="21" width="3" height="14" rx="1.5"/><rect x="173" y="13" width="3" height="30" rx="1.5"/><rect x="180" y="8" width="3" height="40" rx="1.5"/><rect x="187" y="12" width="3" height="32" rx="1.5"/><rect x="194" y="16" width="3" height="24" rx="1.5"/><rect x="201" y="14" width="3" height="28" rx="1.5"/><rect x="208" y="18" width="3" height="20" rx="1.5"/><rect x="215" y="15" width="3" height="26" rx="1.5"/><rect x="222" y="19" width="3" height="18" rx="1.5"/><rect x="229" y="22" width="3" height="12" rx="1.5"/><rect x="236" y="20" width="3" height="16" rx="1.5"/><rect x="243" y="23" width="3" height="10" rx="1.5"/><rect x="250" y="25" width="3" height="6" rx="1.5"/>
+            </g>
+          </svg>
+          <div class="bento-pref-row">
+            <span class="bento-pill">Clip C · Pause @ 0:01.8</span>
+            <span class="bento-pill is-win">Clip D · −1 CMOS</span>
+          </div>
+          <div class="bento-mini-meta">
+            <span>Native Ear Lens</span>
+            <span>observed · JSONL</span>
+          </div>
+        </div>
         <span class="service-dir-cta">Explore Speech AI →</span>
       </a>
-      <a class="service-dir-card reveal" href="/services/multilingual-sea-data">
-        <span class="service-dir-tag">Languages · Rubric 09</span>
-        <strong>Tagalog &amp; Taglish AI Data Annotation</strong>
-        <p>Native Tagalog, Taglish code-switching, and SEA intent annotation beyond literal translation.</p>
+      <a class="service-dir-card bento-lang reveal" href="/services/multilingual-sea-data">
+        <div class="bento-row-split">
+          <div class="bento-head">
+            <span class="service-dir-tag">Languages · Rubric 09</span>
+            <strong>Tagalog &amp; Taglish AI Data Annotation</strong>
+            <p>Native Tagalog, Taglish code-switching, and SEA intent annotation beyond literal translation.</p>
+          </div>
+          <div class="bento-viz bento-viz-tokens" aria-hidden="true">
+            <p class="bento-quote">“<mark>Hindi naman</mark> mabagal yung refund, pero wait…”</p>
+            <div class="bento-token-row">
+              <span class="bento-token is-flag">negation_inversion</span>
+              <span class="bento-token">Rubric 09</span>
+            </div>
+          </div>
+        </div>
         <span class="service-dir-cta">Explore Taglish Data →</span>
       </a>
-      <a class="service-dir-card reveal" href="/services/vlm-evaluation">
-        <span class="service-dir-tag">Vision · Document OCR</span>
-        <strong>Document OCR Annotation &amp; VLM Evaluation</strong>
-        <p>Source-crop OCR verification, chart legend checks, tight bounding boxes, and COCO/JSONL.</p>
+      <a class="service-dir-card bento-vlm reveal" href="/services/vlm-evaluation">
+        <div class="bento-row-split">
+          <div class="bento-head">
+            <span class="service-dir-tag">Vision · Document OCR</span>
+            <strong>Document OCR Annotation &amp; VLM Evaluation</strong>
+            <p>Source-crop OCR verification, chart legend checks, tight bounding boxes, and COCO/JSONL.</p>
+          </div>
+          <div class="bento-viz bento-viz-thumb" aria-hidden="true">
+            <img src="/images/ocr-invoice-sample.png" alt="" loading="lazy">
+            <span class="bento-mini-box is-ok" style="left:66%;top:22%;width:24%;height:14%"></span>
+            <span class="bento-mini-box is-blue" style="left:48%;top:62%;width:40%;height:16%"></span>
+          </div>
+        </div>
         <span class="service-dir-cta">Explore VLM &amp; OCR →</span>
       </a>
-      <a class="service-dir-card reveal" href="/services/egocentric-video-vla">
-        <span class="service-dir-tag">Robotics · 30 fps VLA</span>
-        <strong>Egocentric Video Data for Robotics &amp; VLA</strong>
-        <p>First-person grasp, reach, and release frame bounds with explicit wrist occlusion spans.</p>
+      <a class="service-dir-card bento-ego reveal" href="/services/egocentric-video-vla">
+        <div class="bento-head">
+          <span class="service-dir-tag">Robotics · 30 fps VLA</span>
+          <strong>Egocentric Video Data for Robotics &amp; VLA</strong>
+          <p>First-person grasp, reach, and release frame bounds with explicit wrist occlusion spans.</p>
+        </div>
+        <div class="bento-viz bento-viz-ego" aria-hidden="true">
+          <img src="/video/ego-packing-poster.webp" alt="" loading="lazy">
+          <span class="bento-ego-tag is-l">L-HAND</span>
+          <span class="bento-ego-tag is-r">R-HAND</span>
+        </div>
         <span class="service-dir-cta">Explore Egocentric VLA →</span>
       </a>
-      <a class="service-dir-card reveal" href="/services/medical-ai-evaluation">
-        <span class="service-dir-tag">Healthcare · PRC Clinicians</span>
-        <strong>Medical AI Evaluation &amp; Clinical Note Review</strong>
-        <p>Line-cited clinical safety and hallucination audits by HIPAA-trained, PRC-licensed clinicians.</p>
+      <a class="service-dir-card bento-med reveal" href="/services/medical-ai-evaluation">
+        <div class="bento-head">
+          <span class="service-dir-tag">Healthcare · PRC Clinicians</span>
+          <strong>Medical AI Evaluation &amp; Clinical Note Review</strong>
+          <p>Line-cited clinical safety and hallucination audits by HIPAA-trained, PRC-licensed clinicians.</p>
+        </div>
+        <div class="bento-viz bento-viz-status" aria-hidden="true">
+          <div class="bento-status-row"><span class="bento-check-dot"></span><span>Swelling gate · Checked</span></div>
+          <div class="bento-status-row"><span class="bento-check-dot"></span><span>Clinician verified</span></div>
+        </div>
         <span class="service-dir-cta">Explore Medical AI →</span>
       </a>
-      <a class="service-dir-card reveal" href="/services/legal-ai-evaluation">
-        <span class="service-dir-tag">Legal · Bar Attorneys</span>
-        <strong>Legal AI Evaluation &amp; Contract Review QA</strong>
-        <p>Clause-backed contract summary audits catching omitted exceptions and citation errors.</p>
+      <a class="service-dir-card bento-legal reveal" href="/services/legal-ai-evaluation">
+        <div class="bento-head">
+          <span class="service-dir-tag">Legal · Bar Attorneys</span>
+          <strong>Legal AI Evaluation &amp; Contract Review QA</strong>
+          <p>Clause-backed contract summary audits catching omitted exceptions and citation errors.</p>
+        </div>
+        <div class="bento-viz bento-viz-status" aria-hidden="true">
+          <div class="bento-status-row"><span class="bento-clause-tag">§9.2</span><span>Sec. 9.2 carve-out</span></div>
+          <div class="bento-status-row"><span class="bento-check-dot"></span><span>Clause verified</span></div>
+        </div>
         <span class="service-dir-cta">Explore Legal AI →</span>
       </a>
     </div>
+    <div class="bento-dots" id="bento-dots" aria-hidden="true"></div>
 
     <div class="services-grid">
       <article class="service reveal">
@@ -1121,7 +1220,7 @@
 </section>
 
 <!-- ================= START A PILOT OR RETAINER (FORM FIRST ON MOBILE) ================= -->
-<div class="ax-wrap"><section class="ax-block" id="buyer-questions"><h2>Questions buyers ask</h2><details class="ax-faq"><summary>What does ACES Intelligence do?</summary><p>Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish.</p></details><details class="ax-faq"><summary>What does a 50-sample ACES Intelligence pilot include?</summary><p>We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service.</p></details><details class="ax-faq"><summary>How much does an annotation project cost?</summary><p>We quote after reviewing the sample size, item duration, language, label complexity and specialist requirements. A representative sample helps us estimate the cost per accepted unit.</p></details><details class="ax-faq"><summary>How does ACES verify annotation quality?</summary><p>Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision.</p></details><details class="ax-faq"><summary>Who reviews specialist data?</summary><p>We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material.</p></details></section>
+<div class="shell faq-shell"><section class="ax-block" id="buyer-questions"><div class="faq-intro"><p class="kicker"><span class="idx">FAQ</span> Common questions</p><h2>Questions <span class="serif">buyers ask</span></h2><p class="faq-lede">Everything you need to know about piloting ACES, pricing, quality verification, and specialist review.</p><a class="link-arrow" href="#pilot-inquiry">Talk to us →</a></div><div class="faq-list"><details class="ax-faq"><summary>What does ACES Intelligence do?</summary><p>Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish.</p></details><details class="ax-faq" open><summary>What does a 50-sample ACES Intelligence pilot include?</summary><p>We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service.</p></details><details class="ax-faq"><summary>How much does an annotation project cost?</summary><p>We quote after reviewing the sample size, item duration, language, label complexity and specialist requirements. A representative sample helps us estimate the cost per accepted unit.</p></details><details class="ax-faq"><summary>How does ACES verify annotation quality?</summary><p>Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision.</p></details><details class="ax-faq"><summary>Who reviews specialist data?</summary><p>We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material.</p></details></div></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ACES Intelligence do?","acceptedAnswer":{"@type":"Answer","text":"Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish."}},{"@type":"Question","name":"What does a 50-sample ACES Intelligence pilot include?","acceptedAnswer":{"@type":"Answer","text":"We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service."}},{"@type":"Question","name":"How much does an annotation project cost?","acceptedAnswer":{"@type":"Answer","text":"We quote after reviewing the sample size, item duration, language, label complexity and specialist requirements. A representative sample helps us estimate the cost per accepted unit."}},{"@type":"Question","name":"How does ACES verify annotation quality?","acceptedAnswer":{"@type":"Answer","text":"Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision."}},{"@type":"Question","name":"Who reviews specialist data?","acceptedAnswer":{"@type":"Answer","text":"We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material."}}]}</script></div>
 <section class="contact" id="pilot-inquiry" aria-labelledby="pilot-title">
   <div class="shell">
@@ -1130,6 +1229,11 @@
         <p class="kicker"><span class="idx">06</span> Request a pilot</p>
         <h2 id="pilot-title">Request a 50-sample <span class="serif">pilot.</span></h2>
         <p class="pilot-lede">3 business days once sample inputs and rubric are accepted · &lt;24h Manila overnight eval SLA.</p>
+        <ol class="pilot-timeline" aria-label="What happens next">
+          <li><span class="pt-num" aria-hidden="true">1</span><div><strong>Share sample &amp; rubric</strong><span>Send representative inputs, schema, and scoring criteria.</span></div></li>
+          <li><span class="pt-num" aria-hidden="true">2</span><div><strong>Calibrated reviewers label</strong><span>Domain specialists annotate and adjudicate disagreements.</span></div></li>
+          <li><span class="pt-num" aria-hidden="true">3</span><div><strong>Receive JSONL + Lens Receipt in 3 days</strong><span>Audited outputs plus documented guideline revisions.</span></div></li>
+        </ol>
       </div>
 
       <div class="pilot-form-card">
@@ -1209,6 +1313,10 @@
 </section>
 
 </main>
+<div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
+  <a class="mcta-link" href="#samples">Samples</a>
+  <a class="mcta-btn" href="#pilot-inquiry" data-select-path="pilot">Request a pilot →</a>
+</div>
 <footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services">Compare services</a><a href="/datasets">Open datasets</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
 </body>
 </html>
