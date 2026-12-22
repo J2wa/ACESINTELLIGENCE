@@ -21,22 +21,34 @@ if (form && status) {
 
     'data-collection': 'Data Collection',
     speech: 'Speech & Voice AI Evaluation',
-    voice: 'Speech & Voice AI Evaluation',
     vlm: 'VLM & Multimodal Data Annotation',
-    ocr: 'VLM & Multimodal Data Annotation',
-    multimodal: 'VLM & Multimodal Data Annotation',
-    video: 'Egocentric Video & Robotics (VLA)',
-    ego: 'Egocentric Video & Robotics (VLA)',
-    vla: 'Egocentric Video & Robotics (VLA)',
-    image: 'VLM & Multimodal Data Annotation',
-    eval: 'RLHF / Preference & Reasoning Data',
     medical: 'Medical AI Evaluation',
     legal: 'Legal AI Evaluation',
     multilingual: 'Multilingual & Code-Switching Evaluation',
-    taglish: 'Multilingual & Code-Switching Evaluation',
-    tagalog: 'Multilingual & Code-Switching Evaluation',
+    finance: 'Finance & Chart VLM Evaluation',
+    agent: 'AI Agent & GUI Trajectory Evaluation',
+    pod: 'Dedicated Regulated Specialist Pod',
     retainer: 'Managed Pre-Release Eval Retainer (<24h SLA)'
   };
+  const legacy = new Map(Object.entries({
+    voice: 'speech', ocr: 'vlm', multimodal: 'vlm', image: 'vlm',
+    video: 'robotics', ego: 'robotics', vla: 'robotics', eval: 'rlhf',
+    taglish: 'multilingual', tagalog: 'multilingual'
+  }));
+  const labels = new Map(Object.entries(SERVICE_ALIASES).map(([code, label]) => [label, code]));
+  for (const [label, code] of [
+    ['Music & Audio Annotation', 'music'],
+    ['Speech & Voice AI', 'speech'],
+    ['Image, Vision & Document OCR', 'annotation'],
+    ['Egocentric Video & Robotics (VLA)', 'robotics'],
+    ['RLHF / Preference & Reasoning Data', 'rlhf'],
+    ['RLHF / Preference & SFT Rewrites', 'rlhf'],
+    ['LLM / VLM & Document OCR Continuous Regression QA', 'llm'],
+    ['Speech & Voice AI Continuous MOS/CMOS QA', 'speech'],
+    ['Dedicated Clinical & Legal QA Pod (MD/RN/PT/JD)', 'pod'],
+    ['Dedicated Egocentric Video & VLA QA Pod', 'robotics'],
+    ['Finance & Software Agent Specialist Pod', 'finance']
+  ]) labels.set(label, code);
 
   function getCampaign() {
     const parts = [
@@ -60,11 +72,35 @@ if (form && status) {
   }
 
   const requestedKey = (params.get('workflow') || params.get('service') || '').toLowerCase();
-  if (form.elements.service && SERVICE_ALIASES[requestedKey]) {
-    form.elements.service.value = SERVICE_ALIASES[requestedKey];
+  const select = form.elements.service;
+  const requested = legacy.get(requestedKey) || requestedKey;
+  if (select && Object.hasOwn(SERVICE_ALIASES, requested)) {
+    const options = Array.from(select.options).filter(option => !option.disabled);
+    const match = options.find(o => o.value === SERVICE_ALIASES[requested])
+      || options.find(o => labels.get(o.value) === requested)
+      || options.find(o => (requested === 'vlm' && labels.get(o.value) === 'annotation')
+        || (requested === 'annotation' && labels.get(o.value) === 'vlm'));
+    if (match) {
+      select.value = match.value;
+      if (workflowInput && !workflowInput.value) workflowInput.value = requested;
+    }
   }
-  if (workflowInput && requestedKey && !workflowInput.value) {
-    workflowInput.value = requestedKey;
+
+  function serviceCode() {
+    return labels.get(select?.value) || 'general';
+  }
+  // Never forward the query string, field values, validation text or provider errors.
+  function metrics(synced = false) {
+    const service = serviceCode();
+    const source = location.pathname.replace(/\.html$/, '');
+    const page = ['/', '/index', '/inquiry', '/pilots', '/careers'].includes(source)
+      ? (source === '/' || source === '/index' ? 'home' : source.slice(1))
+      : (source.startsWith('/services/') ? 'services' : 'other');
+    return {
+      workflow: form.dataset.kind === 'application' ? 'application' : service,
+      service, source_page: page, campaign: detectedCampaign ? 'tagged' : 'direct',
+      submission_id: submissionId, leads_synced: synced === true
+    };
   }
 
   function emitEvent(name, detail) {
@@ -93,7 +129,7 @@ if (form && status) {
   };
 
   form.addEventListener('input', (e) => {
-    submissionId = crypto.randomUUID();
+    if (form.dataset.kind === 'application') submissionId = crypto.randomUUID();
     clearFieldError(e.target);
     if (!errorSummary.hidden && [...form.elements].every((el) => !el.checkValidity || el.checkValidity())) {
       errorSummary.hidden = true;
@@ -134,12 +170,7 @@ if (form && status) {
         if (target) target.focus();
       });
     });
-    emitEvent('pilot_form_validation_error', {
-      source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
-      service: form.elements.service?.value || 'unset',
-      invalid_count: invalid.length,
-      invalid_fields: invalid.map((el) => el.name || el.id || 'field').slice(0, 8).join(',')
-    });
+    emitEvent('pilot_form_validation_error', metrics());
     errorSummary.focus();
     return false;
   }
@@ -156,15 +187,10 @@ if (form && status) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!validateWithSummary()) return;
+    if (button.disabled || !validateWithSummary()) return;
     const file = form.elements.resume?.files[0];
     if (file && (!/\.pdf$/i.test(file.name) || file.size > 3 * 1024 * 1024 || !file.size)) {
-      emitEvent('pilot_form_validation_error', {
-        source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
-        service: form.elements.service?.value || 'unset',
-        invalid_count: 1,
-        invalid_fields: 'resume'
-      });
+      emitEvent('pilot_form_validation_error', metrics());
       show('Please upload a PDF résumé no larger than 3 MB.', 'error');
       return;
     }
@@ -175,6 +201,7 @@ if (form && status) {
       data.set('specialty', 'Project: Multimodal data annotation' + (expertise ? '; Expertise: ' + expertise : ''));
     }
     if (form.dataset.kind === 'inquiry') {
+      data.set('serviceCode', serviceCode());
       const workflow = String(data.get('workflow') || form.dataset.workflow || '').trim();
       const campaign = String(data.get('campaign') || detectedCampaign || '').trim();
       const sourcePage = String(data.get('sourcePage') || initialSourcePage).trim().slice(0, 150);
@@ -192,18 +219,10 @@ if (form && status) {
     try {
       const response = await fetch('/api/submit', { method: 'POST', body: data });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'We couldn’t send your submission. Please try again shortly.');
-      show(form.dataset.kind === 'application' ? 'Thank you. Your application and résumé have been sent to ACES Careers. The team will contact you if there’s a suitable opportunity.' : 'Thank you. Your pilot request has been sent to ACES Partnerships (partners@acesintelligence.xyz). Our team will reply to your work email shortly.', 'success');
-      trackSubmission({
-        kind: form.dataset.kind || 'inquiry',
-        workflow: String(data.get('workflow') || 'general'),
-        service: String(data.get('service') || ''),
-        campaign: String(data.get('campaign') || 'direct'),
-        source_page: String(data.get('sourcePage') || initialSourcePage || location.pathname),
-        landing_page: window.acesEntry?.page || location.pathname,
-        submission_id: result.submissionId || submissionId,
-        leads_synced: result.leadsSynced ?? null
-      });
+      if (!response.ok || result.ok !== true || (form.dataset.kind === 'inquiry' &&
+          (result.submissionId !== submissionId || !result.opportunityId))) throw new Error(result.error || 'We couldn’t send your submission. Please try again shortly.');
+      show(form.dataset.kind === 'application' ? 'Thank you. Your application and résumé have been sent to ACES Careers. The team will contact you if there’s a suitable opportunity.' : 'Thank you. Your pilot request has been recorded for ACES Partnerships. Our team will reply to your work email shortly.', 'success');
+      try { trackSubmission(metrics(result.leadsSynced)); } catch { /* Optional analytics. */ }
       const preservedSourcePage = sourcePageInput?.value || initialSourcePage;
       form.reset();
       if (campaignInput && detectedCampaign) campaignInput.value = detectedCampaign;
@@ -211,11 +230,7 @@ if (form && status) {
       submissionId = crypto.randomUUID();
       startedAt = Date.now();
     } catch (error) {
-      emitEvent('pilot_request_error', {
-        source_page: sourcePageInput?.value || initialSourcePage || location.pathname,
-        service: form.elements.service?.value || 'unset',
-        error_type: error.message === 'Failed to fetch' ? 'network_error' : 'submit_rejected'
-      });
+      emitEvent('pilot_request_error', metrics());
       show(error.message === 'Failed to fetch' ? 'Connection interrupted. Your entries are still here. Please retry; duplicate sends are prevented.' : error.message, 'error');
     } finally {
       button.disabled = false;

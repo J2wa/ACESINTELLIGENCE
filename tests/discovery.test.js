@@ -88,12 +88,12 @@ test('inquiry includes the governing law and original page without contacting a 
     service:'Legal AI Evaluation',message:'Review the sample clauses.',landingPage:'/research',governingLaw:'Philippines'})) data.set(key,val);
   let mail;
   const res=await handleSubmission(new Request(root+'/api/submit',{method:'POST',headers:{origin:root},body:data}),
-    {env:{RESEND_API_KEY:'test',RESEND_EMAIL_DOMAIN:'acesintelligence.xyz'},send:async(_,opts)=>{
-      mail=JSON.parse(opts.body);return Response.json({id:'test'});
+    {env:{ACES_LEADS_WEBHOOK_URL:'https://example.test',ACES_INBOUND_LEAD_SECRET:'test'},send:async(_,opts)=>{
+      mail=JSON.parse(opts.body);return Response.json({ok:true,submissionId:mail.submissionId,opportunityId:'opp',emailQueued:true});
     }});
   assert.equal(res.status,200);
-  assert.match(mail.text,/Landing Page: \/research/);
-  assert.match(mail.text,/Governing law: Philippines/);
+  assert.equal(mail.metadata.landingPage,'/research');
+  assert.match(mail.message,/Governing law: Philippines/);
 });
 
 test('the service-only text sitemap covers the directory and every canonical offer', () => {
@@ -192,7 +192,7 @@ test('forms alias, discovery event queue, landingPage response, and vercel.app n
   })) data.set(key, val);
   const res = await handleSubmission(
     new Request(root + '/api/submit', { method: 'POST', headers: { origin: root }, body: data }),
-    { env: { RESEND_API_KEY: 'test', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' }, send: async () => Response.json({ id: 'test' }) }
+    { env: { ACES_LEADS_WEBHOOK_URL: 'https://example.test', ACES_INBOUND_LEAD_SECRET: 'test' }, send: async () => Response.json({ ok:true, submissionId:data.get('submissionId'), opportunityId:'opp', emailQueued:true }) }
   );
   assert.equal(res.status, 200);
   const body = await res.json();

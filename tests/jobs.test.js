@@ -264,7 +264,7 @@ test('dedicated VLM service page includes grounding workbench, JSONL sample, sit
   assert.match(pilotsHtml, /href="\/services\/vlm-evaluation"/, 'pilots page links to VLM service page');
 });
 
-test('handleSubmission preserves selected workflow, campaign, and sourcePage in inquiry email', async () => {
+test('handleSubmission preserves selected workflow, campaign, and sourcePage in the durable inquiry', async () => {
   const formData = new FormData();
   formData.set('kind', 'inquiry');
   formData.set('name', 'Alex Rivera');
@@ -286,10 +286,10 @@ test('handleSubmission preserves selected workflow, campaign, and sourcePage in 
   });
 
   const res = await handleSubmission(req, {
-    env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' },
+    env: { ACES_LEADS_WEBHOOK_URL: 'https://leads.example.test', ACES_INBOUND_LEAD_SECRET: 'test' },
     send: async (_url, opts) => {
       sentPayload = JSON.parse(opts.body);
-      return Response.json({ id: 'email_123' }, { status: 200 });
+      return Response.json({ ok:true, opportunityId:'opp', submissionId:sentPayload.submissionId, emailQueued:true });
     },
   });
 
@@ -298,14 +298,13 @@ test('handleSubmission preserves selected workflow, campaign, and sourcePage in 
   assert.equal(body.ok, true);
   assert.equal(body.workflow, 'Speech & Voice AI Evaluation');
   assert.equal(body.campaign, 'linkedin / social / speech-q4');
-  assert.match(sentPayload.subject, /Speech & Voice AI Evaluation/);
-  assert.match(sentPayload.text, /Focus Area: Speech & Voice AI Evaluation/);
-  assert.match(sentPayload.text, /Selected Workflow: Speech & Voice AI Evaluation/);
-  assert.match(sentPayload.text, /Campaign: linkedin \/ social \/ speech-q4/);
-  assert.match(sentPayload.text, /Source Page: \/services\/speech-ai-evaluation/);
+  assert.equal(sentPayload.serviceFocus, 'Speech & Voice AI Evaluation');
+  assert.equal(sentPayload.metadata.workflow, body.workflow);
+  assert.equal(sentPayload.campaign, body.campaign);
+  assert.equal(sentPayload.sourcePage, '/services/speech-ai-evaluation');
 });
 
-test('handleSubmission forwards inquiry leads to ACES Leads webhook without blocking email success', async () => {
+test('handleSubmission forwards inquiry leads to ACES Leads webhook with a durable notification request', async () => {
   const formData = new FormData();
   formData.set('kind', 'inquiry');
   formData.set('name', 'Maya Santos');
@@ -337,12 +336,14 @@ test('handleSubmission forwards inquiry leads to ACES Leads webhook without bloc
         return Response.json({ id: 'email_456' }, { status: 200 });
       }
       crmCall = { url, headers: opts.headers, body: JSON.parse(opts.body) };
-      return Response.json({ ok: true, companyId: 'comp_1' }, { status: 201 });
+      return Response.json({ ok: true, companyId: 'comp_1', opportunityId:'opp', submissionId:crmCall.body.submissionId, emailQueued:true }, { status: 201 });
     },
   });
 
   assert.equal(res.status, 200);
   assert.ok(crmCall, 'CRM webhook was called');
+  assert.equal(crmCall.body.consent, true);
+  assert.equal(crmCall.body.notifyEmail, true);
   assert.equal(crmCall.url, 'https://leads.acesintelligence.xyz/api/inbound-lead');
   assert.equal(crmCall.headers.Authorization, 'Bearer test-webhook-secret');
   assert.equal(crmCall.body.sourceSite, 'acesintelligence.xyz');
@@ -482,10 +483,10 @@ test('handleSubmission accepts new Managed Eval Retainer / Expert Pod inquiry wo
   });
 
   const res = await handleSubmission(req, {
-    env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' },
+    env: { ACES_LEADS_WEBHOOK_URL: 'https://leads.example.test', ACES_INBOUND_LEAD_SECRET: 'test' },
     send: async (_url, opts) => {
       sentPayload = JSON.parse(opts.body);
-      return Response.json({ id: 'email_789' }, { status: 200 });
+      return Response.json({ ok:true, opportunityId:'opp', submissionId:sentPayload.submissionId, emailQueued:true });
     },
   });
 
@@ -493,8 +494,8 @@ test('handleSubmission accepts new Managed Eval Retainer / Expert Pod inquiry wo
   const body = await res.json();
   assert.equal(body.ok, true);
   assert.equal(body.workflow, 'Managed Eval Retainer / Expert Pod');
-  assert.match(sentPayload.subject, /Managed Eval Retainer \/ Expert Pod/);
-  assert.match(sentPayload.text, /Focus Area: Managed Pre-Release Eval Retainer \(<24h SLA\)/);
+  assert.equal(sentPayload.metadata.workflow, body.workflow);
+  assert.equal(sentPayload.serviceFocus, 'Managed Pre-Release Eval Retainer (<24h SLA)');
 });
 
 test('all HTML pages have valid document structure and zero broken internal anchor links', () => {
@@ -667,7 +668,7 @@ test('/lens-method page and handleSubmission selectedSample forwarding pass all 
   assert.match(sitemapXml, /https:\/\/acesintelligence\.xyz\/lens-method/, 'sitemap includes /lens-method');
   assert.match(llmsTxt, /https:\/\/acesintelligence\.xyz\/lens-method/, 'llms.txt includes /lens-method');
 
-  // Verify selectedSample propagates to Resend email & ACES Leads metadata
+  // Verify selectedSample propagates to ACES Leads metadata
   const formData = new FormData();
   formData.set('kind', 'inquiry');
   formData.set('name', 'Sam Reyes');
@@ -702,13 +703,13 @@ test('/lens-method page and handleSubmission selectedSample forwarding pass all 
         return Response.json({ id: 'email_999' }, { status: 200 });
       }
       crmBody = JSON.parse(opts.body);
-      return Response.json({ ok: true }, { status: 201 });
+      return Response.json({ ok: true, submissionId:crmBody.submissionId, opportunityId:'opp', emailQueued:true }, { status: 201 });
     },
   });
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.selectedSample, 'music');
-  assert.match(sentEmail.text, /Selected Sample: music/);
+  assert.ok(!sentEmail);
   assert.equal(crmBody.metadata.selectedSample, 'music');
   assert.equal(crmBody.serviceFocus, 'Music & Audio Annotation');
 });
@@ -965,7 +966,7 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
       },
       send: async (url) => (url.includes('resend.com')
         ? Response.json({ id: 'em_789' }, { status: 200 })
-        : Response.json({ ok: true, duplicate: false }, { status: 201 })),
+        : Response.json({ ok: true, duplicate: false, submissionId:validForm.get('submissionId'), opportunityId:'opp', emailQueued:true }, { status: 201 })),
     }
   );
   assert.equal(acceptedRes.status, 200);
@@ -984,7 +985,7 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
   badForm.set('startedAt', String(Date.now() - 4000));
   const invalidRes = await handleSubmission(
     new Request('https://acesintelligence.xyz/api/submit', { method: 'POST', headers: { origin: 'https://acesintelligence.xyz' }, body: badForm }),
-    { env: { RESEND_API_KEY: 're_test_key', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' } }
+    { env: { ACES_LEADS_WEBHOOK_URL: 'https://leads.example.test', ACES_INBOUND_LEAD_SECRET: 'test' } }
   );
   assert.equal(invalidRes.status, 400);
 
