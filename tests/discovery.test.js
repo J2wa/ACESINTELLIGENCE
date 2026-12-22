@@ -110,3 +110,99 @@ test('the two text sitemaps partition the XML entries once and are advertised', 
   const sitemapLines=read('/robots.txt').split('\n').filter(s=>s.startsWith('Sitemap: '));
   assert.deepEqual(sitemapLines.sort(),[...files,'/sitemap.xml'].map(f=>'Sitemap: '+root+f).sort());
 });
+
+test('homepage links directly to all 13 canonical services and pilots links to matching offers', () => {
+  const home = page('/');
+  const homeLinks = new Set([...home.matchAll(/<a\b[^>]*href="([^"]+)"/g)]
+    .map(([, href]) => new URL(href, root + '/').pathname));
+  const servicePaths = urls
+    .map((u) => new URL(u).pathname)
+    .filter((p) => p.startsWith('/services/'));
+  assert.equal(servicePaths.length, 13);
+  for (const sp of servicePaths) {
+    assert.ok(homeLinks.has(sp), `Homepage missing direct link to ${sp}`);
+  }
+  const pilots = page('/pilots');
+  assert.ok(pilots.includes('href="/services/music-ai-evaluation"'));
+  assert.ok(pilots.includes('href="/services/llm-evaluation"'));
+  assert.ok(page('/services/llm-evaluation').includes('href="/services/ai-red-teaming"'));
+  assert.ok(page('/services/ai-red-teaming').includes('href="/services/llm-evaluation"'));
+});
+
+test('annotation FAQ, standardized timing copy, and page schemas are consistent', () => {
+  const annotation = page('/services/ai-data-annotation');
+  assert.ok(annotation.includes('How do I compare two annotation quotes?'));
+  assert.ok(annotation.includes('Ask both vendors to quote the same sample and define what counts as one accepted unit.'));
+
+  const home = page('/');
+  const inquiry = page('/inquiry');
+  assert.ok(home.includes('three business days after input and rubric acceptance'));
+  assert.ok(inquiry.includes('three business days after input and rubric acceptance'));
+  assert.doesNotMatch(home, /in 3 days/i);
+  assert.doesNotMatch(home, /<strong>3 days<\/strong>/i);
+
+  const ecosystem = page('/ecosystem');
+  assert.match(ecosystem, /"@type":"CollectionPage"/);
+  assert.match(inquiry, /"@type":"ContactPage"/);
+});
+
+test('services pages set aria-current on Services rather than Research', () => {
+  const servicePages = urls
+    .map((u) => new URL(u).pathname)
+    .filter((p) => p === '/services' || p.startsWith('/services/'));
+  for (const sp of servicePages) {
+    const html = page(sp);
+    assert.doesNotMatch(html, /href="\/research"\s+aria-current="page"/, `${sp} marks Research as current`);
+    assert.match(html, /class="aces-nav-trigger"[^>]*aria-current="page"/, `${sp} marks Services trigger as current`);
+  }
+});
+
+test('forms alias, discovery event queue, landingPage response, and vercel.app noindex rule are wired', async () => {
+  const formsJs = read('/forms.js');
+  assert.equal((formsJs.match(/['"]?music['"]?\s*:/g) || []).length, 1);
+  assert.match(formsJs, /['"]?music['"]?:\s*'Music AI Evaluation and Audio Annotation'/);
+
+  const listeners = {};
+  const window = {};
+  runInNewContext(read('/discovery.js'), {
+    window,
+    location: { pathname: '/research', search: '', origin: root },
+    URLSearchParams,
+    sessionStorage: { getItem: () => null, setItem: () => {} },
+    document: { addEventListener: (name, fn) => { listeners[name] = fn; } },
+  });
+  listeners.click({
+    target: {
+      closest: () => ({
+        origin: root,
+        protocol: 'https:',
+        pathname: '/datasets/taglish-eval-sample-v1.jsonl',
+      }),
+    },
+  });
+  assert.equal(window.vaq.length, 1);
+  assert.equal(window.vaq[0][0], 'event');
+  assert.equal(window.vaq[0][1].name, 'sample_download_clicked');
+
+  const data = new FormData();
+  for (const [key, val] of Object.entries({
+    kind: 'inquiry', name: 'QA Example', email: 'qa@example.org', consent: 'yes',
+    startedAt: String(Date.now() - 5000), submissionId: '77777777-2222-4333-8444-555555555555',
+    service: 'Legal AI Evaluation', message: 'Review the sample clauses.', landingPage: '/research',
+  })) data.set(key, val);
+  const res = await handleSubmission(
+    new Request(root + '/api/submit', { method: 'POST', headers: { origin: root }, body: data }),
+    { env: { RESEND_API_KEY: 'test', RESEND_EMAIL_DOMAIN: 'acesintelligence.xyz' }, send: async () => Response.json({ id: 'test' }) }
+  );
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.landingPage, '/research');
+
+  const vercelJson = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const noindexRule = vercelJson.headers.find((rule) =>
+    rule.has?.some((h) => h.type === 'host' && h.value === '.*\\.vercel\\.app') &&
+    rule.headers?.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow')
+  );
+  assert.ok(noindexRule, 'vercel.json should set X-Robots-Tag noindex, nofollow on *.vercel.app');
+});
+

@@ -28,7 +28,6 @@ if (form && status) {
     video: 'Egocentric Video & Robotics (VLA)',
     ego: 'Egocentric Video & Robotics (VLA)',
     vla: 'Egocentric Video & Robotics (VLA)',
-    music: 'VLM & Multimodal Data Annotation',
     image: 'VLM & Multimodal Data Annotation',
     eval: 'RLHF / Preference & Reasoning Data',
     medical: 'Medical AI Evaluation',
@@ -201,6 +200,7 @@ if (form && status) {
         service: String(data.get('service') || ''),
         campaign: String(data.get('campaign') || 'direct'),
         source_page: String(data.get('sourcePage') || initialSourcePage || location.pathname),
+        landing_page: window.acesEntry?.page || location.pathname,
         submission_id: result.submissionId || submissionId,
         leads_synced: result.leadsSynced ?? null
       });

@@ -14,6 +14,9 @@
       window.acesEntry = prior;
     } else sessionStorage.setItem(key, JSON.stringify(entry));
   } catch { /* Storage is optional. */ }
+  if (typeof window.va !== 'function') {
+    window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  }
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[download], a[href$=".jsonl"]');
     if (!link || link.origin !== location.origin) return;

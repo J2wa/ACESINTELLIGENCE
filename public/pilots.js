@@ -262,13 +262,13 @@
   };
 
   const BRIEF_MAP = {
-    speech: 'Interested in a 50-sample, 3-day Speech pilot (Native Ear Lens: MOS/CMOS listening evaluation and timestamped prosody flags).',
-    video: 'Interested in a 50-clip, 3-day Egocentric Video / VLA pilot (Operator Lens: bimanual skill primitives, grasp taxonomy, detector QA, and VLM JSONL deliverables).',
-    music: 'Interested in a 50-sample, 3-day Music pilot (section boundaries, instrument tags, and Listener Lens search-fit pairs).',
-    image: 'Interested in a 50-sample, 3-day Image & Document OCR pilot (Analyst Lens: tight bounding boxes, occlusion quarantine, and OCR verification).',
-    eval: 'Interested in a 50-sample, 3-day LLM Evaluation pilot (rubric scoring, pairwise ranking, and SFT rewrites).',
-    medical: 'Interested in a 50-sample, 3-day Medical AI Evaluation pilot (Clinician Lens: physician-led clinical claim verification).',
-    legal: 'Interested in a 50-sample, 3-day Legal AI Evaluation pilot (Counsel Lens: attorney-led contract and clause grounding).'
+    speech: 'Interested in a 50-sample, 3-business-day Speech pilot (Native Ear Lens: MOS/CMOS listening evaluation and timestamped prosody flags).',
+    video: 'Interested in a 50-clip, 3-business-day Egocentric Video / VLA pilot (Operator Lens: bimanual skill primitives, grasp taxonomy, detector QA, and VLM JSONL deliverables).',
+    music: 'Interested in a 50-sample, 3-business-day Music pilot (section boundaries, instrument tags, and Listener Lens search-fit pairs).',
+    image: 'Interested in a 50-sample, 3-business-day Image & Document OCR pilot (Analyst Lens: tight bounding boxes, occlusion quarantine, and OCR verification).',
+    eval: 'Interested in a 50-sample, 3-business-day LLM Evaluation pilot (rubric scoring, pairwise ranking, and SFT rewrites).',
+    medical: 'Interested in a 50-sample, 3-business-day Medical AI Evaluation pilot (Clinician Lens: physician-led clinical claim verification).',
+    legal: 'Interested in a 50-sample, 3-business-day Legal AI Evaluation pilot (Counsel Lens: attorney-led contract and clause grounding).'
   };
 
   // Exclusive playback for side-by-side speech listening clips
@@ -621,13 +621,13 @@
       vla: {
         title: 'Pipeline-Ready JSONL Record · Robotics & VLA Policy',
         desc: '<strong>Robotics &amp; VLA Policies:</strong> Frame-grounded bimanual manipulation primitives, left/right hand verbs, grasp taxonomy, counter-torque coordination, affordances, and pre/post conditions formatted for LeRobot, RLDS, or custom policy training.',
-        brief: 'Interested in a 50-clip, 3-day Egocentric Robotics / VLA pilot (bimanual skill primitives, grasp taxonomy, affordances, and pre/post conditions).',
+        brief: 'Interested in a 50-clip, 3-business-day Egocentric Robotics / VLA pilot (bimanual skill primitives, grasp taxonomy, affordances, and pre/post conditions).',
         sample: JSONL_SAMPLES.video
       },
       vlm: {
         title: 'Pipeline-Ready JSONL Record · VLM State-Change & Next-Action VQA',
         desc: '<strong>VLM Grounding &amp; VQA:</strong> Multi-frame pre→post state-change reasoning, dense egocentric captions, and autoregressive next-action prediction in ShareGPT / Qwen-VL / LLaVA / Gemini multimodal conversation format (1,419 pairs across 40 min).',
-        brief: 'Interested in a 50-clip, 3-day Egocentric VLM pilot (dense captions, pre->post state-change VQA, and next-action prediction JSONL).',
+        brief: 'Interested in a 50-clip, 3-business-day Egocentric VLM pilot (dense captions, pre->post state-change VQA, and next-action prediction JSONL).',
         sample: {
           id: 'vlm_0391',
           task_type: 'state_change_reasoning',
@@ -643,7 +643,7 @@
       qa: {
         title: 'Pipeline-Ready JSONL Record · CV Detector Hallucination & Handedness QA',
         desc: '<strong>CV Detector QA:</strong> Human adjudication over auto-labeling pipelines—quarantining out-of-domain COCO false positives (e.g., <code>knife 0.39</code>, <code>toothbrush 0.31</code>, <code>refrigerator 0.78</code>) and correcting egocentric L/R hand inversions.',
-        brief: 'Interested in a 50-clip, 3-day Egocentric CV Detector QA pilot (hallucination purge, hand-object contact verification, and L/R handedness adjudication).',
+        brief: 'Interested in a 50-clip, 3-business-day Egocentric CV Detector QA pilot (hallucination purge, hand-object contact verification, and L/R handedness adjudication).',
         sample: {
           task_id: 'pilot-ego-qa-034',
           workload: 'cv_detector_hallucination_qa',
@@ -660,7 +660,7 @@
       audio: {
         title: 'Pipeline-Ready JSONL Record · Egocentric Speech + Acoustic Event Sync',
         desc: '<strong>Ego Speech + Acoustics:</strong> Domain- &amp; accent-normalized English narration (fixing ASR errors like <code>"rock" → "rack"</code>, <code>"wedge" → "wrench"</code>, <code>"echo bag" → "eco bag"</code>) synchronized to manipulation sounds (metal clinks, plastic rustling, drops).',
-        brief: 'Interested in a 50-clip, 3-day Egocentric Audio-Visual pilot (domain-normalized ASR narration synced to manipulation acoustic events).',
+        brief: 'Interested in a 50-clip, 3-business-day Egocentric Audio-Visual pilot (domain-normalized ASR narration synced to manipulation acoustic events).',
         sample: {
           task_id: 'pilot-ego-av-001',
           workload: 'ego_audio_visual_alignment',
@@ -681,7 +681,7 @@
       planning: {
         title: 'Pipeline-Ready JSONL Record · Long-Horizon Task & Object State Graph',
         desc: '<strong>Long-Horizon SOPs &amp; World Models:</strong> Hierarchical 20-minute workflow decomposition (19–20 tasks/episode) paired with persistent object trajectories (e.g., <code>fog_machine: shelf_4 → red_eco_bag → folding_rolling_crate</code>).',
-        brief: 'Interested in a 50-episode, 3-day Long-Horizon Egocentric SOP / World-Model pilot (hierarchical task graphs and persistent object state tracking).',
+        brief: 'Interested in a 50-episode, 3-business-day Long-Horizon Egocentric SOP / World-Model pilot (hierarchical task graphs and persistent object state tracking).',
         sample: {
           task_id: 'pilot-ego-world-009',
           workload: 'long_horizon_object_state_graph',
