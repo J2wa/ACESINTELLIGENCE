@@ -20,10 +20,9 @@
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[download], a[href$=".jsonl"]');
     if (!link || link.origin !== location.origin) return;
-    const file = link.protocol === 'blob:' ? link.download : link.pathname;
     try {
       window.va?.('event', {name: 'sample_download_clicked',
-        data: {file, page: location.pathname}});
+        data: {source_page: 'samples'}});
     } catch { /* Analytics must never prevent downloads. */ }
   });
 })();

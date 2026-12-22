@@ -1,6 +1,8 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const track = (name, data = {}) => {
+  const track = (name, detail = {}) => {
+    const code = ['speech', 'video', 'music', 'image', 'eval', 'medical', 'legal', 'finance', 'agent'].includes(detail.sample) ? detail.sample : 'general';
+    const data = { source_page: 'home', service: code };
     try {
       if (typeof window.va === 'function') window.va('event', { name, data });
     } catch (_) {}
@@ -432,6 +434,9 @@
         workflow: '50-Sample Pilot / Dataset Sprint',
         options: [
           'Speech & Voice AI',
+          'Philippine Speech Data Collection',
+          'Human LLM Evaluation and Benchmarking',
+          'AI Red Teaming and Safety Evaluation',
           'Image, Vision & Document OCR',
           'Egocentric Video & Robotics (VLA)',
           'Music & Audio Annotation',

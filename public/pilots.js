@@ -383,7 +383,7 @@
     if (workflowInput) workflowInput.value = WORKFLOW_LABELS[normalized] || normalized;
     if (sourcePageInput) sourcePageInput.value = `${location.pathname}#${normalized}`;
     if (sampleInput) sampleInput.value = `pilots-${normalized}`;
-    try { if (typeof window.va === 'function') window.va('event', { name: 'sample_opened', data: { sample: normalized, surface: 'pilots' } }); } catch (_) {}
+    try { if (typeof window.va === 'function') window.va('event', { name: 'sample_opened', data: { service: normalized, source_page: 'pilots' } }); } catch (_) {}
 
     if (updateHash && window.location.hash !== `#${normalized}`) {
       history.replaceState(null, '', `#${normalized}`);
@@ -435,7 +435,7 @@
           messageField.value = BRIEF_MAP[key];
           messageField.dataset.prefilled = 'yes';
         }
-        try { if (typeof window.va === 'function') window.va('event', { name: 'sample_scope_clicked', data: { sample: `pilots-${key}`, service: SERVICE_MAP[key] || key } }); } catch (_) {}
+        try { if (typeof window.va === 'function') window.va('event', { name: 'sample_scope_clicked', data: { service: VALID_KEYS.includes(key) ? key : 'general', source_page: 'pilots' } }); } catch (_) {}
         const formSection = document.getElementById('pilot-request');
         if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         const nameField = document.getElementById('name');
