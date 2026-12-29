@@ -55,6 +55,29 @@
     <div class="ax-wrap ax-editorial"><section class="ax-block"><h2>When two replies both sound good</h2><p>Define which criteria take priority when accuracy, usefulness and tone disagree. Randomize the display order, permit a tie and keep the original response IDs. Review order reversals before accepting a preference label.</p></section>
 <section class="ax-block"><h2>Worked example</h2><blockquote>A shopper asks to move a delivery to Friday. Response A cancels the order. Response B confirms the requested date without claiming the change has already been made. B wins on intent preservation.</blockquote><div class="ax-links"><a href="/pilots#eval">Inspect a preference judgment →</a><a href="/lens-method">How reviewers score evidence →</a></div></section>
 <section class="ax-block"><h2>What you receive</h2><p>Prompt and response IDs, preference or tie, criterion labels, rationale and adjudication notes. A rewrite can be requested separately for supervised fine-tuning.</p></section>
+<section class="ax-block"><h2>Three-step delivery cadence</h2><div class="ax-cadence"><article><small>Step 01 · Day 1</small><h3>Preference criteria</h3><p>Separate factual accuracy, helpfulness, conciseness, and tone so style never masks reasoning errors.</p></article><article><small>Step 02 · Day 2</small><h3>Blind pairwise ranking</h3><p>Specialists rank randomized A/B completions with mandatory written rationale and tie thresholds.</p></article><article><small>Step 03 · Day 3</small><h3>Ranking + rationale export</h3><p>Receive paired IDs, preference scores, disagreement flags, and optional SFT rewrite notes.</p></article></div></section>
+<section class="ax-block"><h2>Illustrative JSONL deliverable schema</h2><p class="ax-hint">Example structure only (fictional IDs). Every verdict ships with resolvable Lens Receipt fields when Lens evaluation is selected.</p><pre><code>{
+  "pair_id": "rlhf-009",
+  "prompt_id": "fin-qa-031",
+  "preferred": "response_b",
+  "tie": false,
+  "criterion_tags": [
+    "grounded_calculation",
+    "no_hallucinated_source"
+  ],
+  "illustrative_sample": true,
+  "lens_receipt": {
+    "lens": "analyst",
+    "verdict": "supported",
+    "evidence_refs": [
+      "/response_b/citations/0"
+    ],
+    "evidence_status": {
+      "/response_b/citations/0": "observed"
+    },
+    "decisive_detail": "Response B cited exact FY25 footnote figures; Response A rounded out a negative carve-out."
+  }
+}</code></pre><div class="ax-links"><a href="/services/llm-evaluation">Human LLM evaluation →</a><a href="/lens-method">ACES Lens Method →</a><a href="/datasets">Open sample datasets →</a></div></section>
 <section class="ax-block" id="buyer-questions"><h2>Questions buyers ask</h2><details class="ax-faq"><summary>How is preference data different from an evaluation report?</summary><p>Preference data records which answer a reviewer would choose for each pair. A release evaluation scores behavior against fixed criteria so you can compare checkpoints over time.</p></details></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is preference data different from an evaluation report?","acceptedAnswer":{"@type":"Answer","text":"Preference data records which answer a reviewer would choose for each pair. A release evaluation scores behavior against fixed criteria so you can compare checkpoints over time."}}]}</script><section class="ax-block"><h2>Plan a pilot</h2><p>Describe the volume, languages, review requirements and timeline. Use fictional or de-identified examples in the inquiry form.</p><div class="ax-links"><a href="/inquiry?workflow=rlhf">Request a project quote →</a><a href="/security">Data handling →</a><a href="/services">Compare all services →</a></div></section>
 </div>

@@ -993,3 +993,25 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
   assert.match(pagesCss, /\.pg-prose a:not\(\.pg-btn\)/, 'pages.css prevents prose links from overriding .pg-btn button styles');
   assert.match(pagesCss, /\.pg-btn-primary:hover\{[^}]*color:#fff/, 'pages.css keeps white text on .pg-btn-primary:hover');
 });
+
+test('scoped FAQ grid, subpage skip-link/error styles, lens-method links, Satoshi frame font, and 404.html are wired', () => {
+  const homeCss = readFileSync(new URL('../public/home.css', import.meta.url), 'utf8');
+  assert.match(homeCss, /\.faq-shell #buyer-questions\{/, 'home.css scopes #buyer-questions under .faq-shell');
+  assert.doesNotMatch(homeCss, /(^|\n)\s*#buyer-questions\{/, 'home.css no longer leaks bare #buyer-questions grid rules');
+
+  const siteCss = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(siteCss, /@import\s+url\(/, 'site.css drops render-blocking font @import rules');
+  assert.match(siteCss, /\.skip-link\{/, 'site.css styles .skip-link for subpages');
+  assert.match(siteCss, /\.form-error-summary\{/, 'site.css styles .form-error-summary for subpages');
+
+  const frameCss = readFileSync(new URL('../public/ecosystem-frame.css', import.meta.url), 'utf8');
+  assert.match(frameCss, /--aces-ui-font:\s*'Satoshi'/, 'ecosystem-frame.css uses Satoshi as the UI font');
+
+  const lensHtml = readFileSync(new URL('../public/lens-method.html', import.meta.url), 'utf8');
+  assert.match(lensHtml, /<td><a href="\/services\/vlm-evaluation">VLM &amp; OCR<\/a> · <a href="\/services">Compare services<\/a> · <a href="\/datasets">Open datasets<\/a><\/td>/, 'lens-method.html separates table cell links');
+
+  const notFoundHtml = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
+  assert.match(notFoundHtml, /class="aces-header"/, '404.html includes shared header chrome');
+  assert.match(notFoundHtml, /class="aces-footer"/, '404.html includes shared footer chrome');
+  assert.match(notFoundHtml, /name="robots" content="noindex,follow"/, '404.html sets noindex');
+});

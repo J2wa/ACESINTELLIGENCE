@@ -499,8 +499,10 @@
       }
     };
 
+    let currentPath = 'pilot';
     const setPath = (key) => {
       const normalized = key === 'retainer' || key === 'pod' ? 'retainer' : 'pilot';
+      currentPath = normalized;
       const cfg = PATHS[normalized];
       pathBtns.forEach((btn) => {
         const active = btn.getAttribute('data-inquiry-path') === normalized;
@@ -516,6 +518,11 @@
         .map((opt) => `<option>${opt}</option>`)
         .join('')}`;
     };
+    if (formEl) {
+      formEl.addEventListener('reset', () => {
+        setTimeout(() => setPath(currentPath), 0);
+      });
+    }
 
     pathBtns.forEach((btn) => {
       btn.addEventListener('click', () => setPath(btn.getAttribute('data-inquiry-path')));
@@ -661,7 +668,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', `Show service card ${i + 1}`);
-      b.setAttribute('aria-selected', String(i === 0));
+      b.setAttribute('aria-current', String(i === 0));
       b.addEventListener('click', () => {
         bento.scrollTo({ left: card.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
       });
@@ -678,7 +685,7 @@
         const dist = Math.abs(c.offsetLeft - center);
         if (dist < best) { best = dist; active = i; }
       });
-      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === active)));
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === active)));
     };
     bento.addEventListener('scroll', () => {
       if (!raf) raf = requestAnimationFrame(syncDots);
@@ -696,6 +703,7 @@
       const show = pastHero && !inContact;
       stickyCta.classList.toggle('is-visible', show);
       stickyCta.setAttribute('aria-hidden', String(!show));
+      stickyCta.inert = !show;
     };
     new IntersectionObserver(([entry]) => {
       pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;

@@ -9,7 +9,7 @@
   --aces-nav-type: 14px;
   --aces-control-height: 44px;
   --aces-footer-space: 72px;
-  --aces-ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aces-ui-font: 'Satoshi', system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .aces-bar, .site-header__inner, .site-header .header-row, .auth-header,

@@ -56,6 +56,25 @@
 <section class="ax-block"><h2>Worked example</h2><blockquote>A support policy allows returns within 14 days for unopened products. A fluent answer that gives the deadline but omits the condition fails the completeness check.</blockquote><div class="ax-links"><a href="/services/rlhf-evaluation">Compare preference ranking →</a><a href="/lens-method">How reviewers score evidence →</a></div></section>
 <section class="ax-block"><h2>When to add a safety review</h2><p>Benchmark evaluation measures accuracy, instruction following and task completion under normal prompts. Add a dedicated safety review before launch when an assistant handles private account data, tool permissions, misleading instructions or requests outside its permitted role. Test those boundaries in an isolated environment using approved scenarios and fictional records.</p><div class="ax-links"><a href="/services/ai-red-teaming">Explore AI red teaming and safety evaluation →</a></div></section>
 <section class="ax-block"><h2>What you receive</h2><p>Per-criterion scores, cited evidence, counts by failure type, disagreements and a list of affected prompts for the next evaluation run.</p></section>
+<section class="ax-block"><h2>Three-step delivery cadence</h2><div class="ax-cadence"><article><small>Step 01 · Day 1</small><h3>Rubric & prompt freeze</h3><p>Lock prompt IDs, must-pass assertions, source boundaries, and edge-case anchors on a calibration subset.</p></article><article><small>Step 02 · Day 2</small><h3>Blind dual scoring</h3><p>Matched domain reviewers evaluate paired model outputs blind to checkpoint identity and log cited evidence.</p></article><article><small>Step 03 · Day 3</small><h3>Adjudicated JSONL</h3><p>Senior leads resolve every disagreement and ship regression tables, failure counts, and Lens Receipts.</p></article></div></section>
+<section class="ax-block"><h2>Illustrative JSONL deliverable schema</h2><p class="ax-hint">Example structure only (fictional IDs). Every verdict ships with resolvable Lens Receipt fields when Lens evaluation is selected.</p><pre><code>{
+  "task_id": "llm-eval-014",
+  "prompt_id": "support-policy-008",
+  "model_a_verdict": "pass",
+  "model_b_verdict": "fail_completeness",
+  "illustrative_sample": true,
+  "lens_receipt": {
+    "lens": "engineer",
+    "verdict": "unsupported",
+    "evidence_refs": [
+      "/policy/returns#window"
+    ],
+    "evidence_status": {
+      "/policy/returns#window": "observed"
+    },
+    "decisive_detail": "Response stated 14-day return window but omitted the unopened-condition requirement."
+  }
+}</code></pre><div class="ax-links"><a href="/lens-method">ACES Lens Method →</a><a href="/services/ai-red-teaming">Add AI red teaming →</a><a href="/pilots#llm">Try the interactive pilot sample →</a></div></section>
 <section class="ax-block" id="buyer-questions"><h2>Questions buyers ask</h2><details class="ax-faq"><summary>Can we bring our own evaluation rubric?</summary><p>Yes. Send the criteria, permitted sources, model outputs and edge cases. Use a calibration set to settle ambiguous rules before scoring the held-out examples.</p></details></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can we bring our own evaluation rubric?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send the criteria, permitted sources, model outputs and edge cases. Use a calibration set to settle ambiguous rules before scoring the held-out examples."}}]}</script><section class="ax-block"><h2>Plan a pilot</h2><p>Describe the volume, languages, review requirements and timeline. Use fictional or de-identified examples in the inquiry form.</p><div class="ax-links"><a href="/inquiry?workflow=llm">Request a project quote →</a><a href="/security">Data handling →</a><a href="/services">Compare all services →</a></div></section>
 </div>

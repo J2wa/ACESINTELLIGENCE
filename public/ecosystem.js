@@ -144,10 +144,41 @@
       }
     }
 
+    const bindTabKeys = (tabList, onSelect) => {
+      tabList.forEach((tab, idx) => {
+        tab.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+        tab.addEventListener('keydown', (e) => {
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabList.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabList.length) % tabList.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabList.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          const target = tabList[next];
+          tabList.forEach((t) => t.setAttribute('tabindex', t === target ? '0' : '-1'));
+          target.focus();
+          onSelect(target, next);
+        });
+      });
+    };
+
+    const origApplySite = applySite;
+    const syncExplorerTabindex = (idx) => {
+      const normalized = ((idx % tabs.length) + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => t.setAttribute('tabindex', i === normalized ? '0' : '-1'));
+    };
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        applySite(Number(tab.getAttribute('data-eco-idx')), true);
+        const idx = Number(tab.getAttribute('data-eco-idx'));
+        syncExplorerTabindex(idx);
+        origApplySite(idx, true);
       });
+    });
+    bindTabKeys(tabs, (_target, idx) => {
+      syncExplorerTabindex(idx);
+      origApplySite(idx, true);
     });
 
     explorer.addEventListener('pointerenter', () => {
@@ -210,32 +241,48 @@
       if (current) positionSlider(current);
     });
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-eco-filter');
-        filterBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        positionSlider(btn);
+    const selectFilter = (btn) => {
+      const cat = btn.getAttribute('data-eco-filter');
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      positionSlider(btn);
 
-        siteCards.forEach((card, i) => {
-          const cardCat = card.getAttribute('data-eco-cat') || '';
-          const show = cat === 'all' || cardCat === cat;
-          card.classList.toggle('is-filtered-out', !show);
-          if (show && !prefersReducedMotion) {
-            card.classList.remove('is-filtering-in');
-            void card.offsetWidth;
-            card.style.animationDelay = `${i * 55}ms`;
-            card.classList.add('is-filtering-in');
-          }
-        });
+      siteCards.forEach((card, i) => {
+        const cardCat = card.getAttribute('data-eco-cat') || '';
+        const show = cat === 'all' || cardCat === cat;
+        card.classList.toggle('is-filtered-out', !show);
+        if (show && !prefersReducedMotion) {
+          card.classList.remove('is-filtering-in');
+          void card.offsetWidth;
+          card.style.animationDelay = `${i * 55}ms`;
+          card.classList.add('is-filtering-in');
+        }
+      });
 
-        ecoGroups.forEach((group) => {
-          const groupCat = group.getAttribute('data-eco-group') || '';
-          group.classList.toggle('is-hidden', cat !== 'all' && groupCat !== cat);
-        });
+      ecoGroups.forEach((group) => {
+        const groupCat = group.getAttribute('data-eco-group') || '';
+        group.classList.toggle('is-hidden', cat !== 'all' && groupCat !== cat);
+      });
+    };
+
+    filterBtns.forEach((btn, idx) => {
+      btn.setAttribute('tabindex', btn.classList.contains('is-active') || (idx === 0 && !filterWrap.querySelector('.is-active')) ? '0' : '-1');
+      btn.addEventListener('click', () => selectFilter(btn));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % filterBtns.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + filterBtns.length) % filterBtns.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = filterBtns.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        const target = filterBtns[next];
+        target.focus();
+        selectFilter(target);
       });
     });
   }

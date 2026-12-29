@@ -398,7 +398,7 @@
         <span class="service-dir-cta">Explore Legal AI →</span>
       </a>
     </div>
-    <div class="bento-dots" id="bento-dots" aria-hidden="true"></div>
+    <div class="bento-dots" id="bento-dots" role="group" aria-label="Service card pagination"></div>
 
     <div class="services-grid">
       <article class="service reveal">
@@ -496,18 +496,18 @@
 
     <!-- Compact 2-Group Selector Bar -->
     <div class="stage-nav" role="tablist" aria-label="Choose an ACES sample workflow">
-      <div class="stage-nav-group">
+      <div class="stage-nav-group" role="none">
         <span class="stage-nav-label">Multimodal Data &amp; Annotation</span>
-        <div class="stage-pills">
+        <div class="stage-pills" role="none">
           <button class="stage-pill" type="button" role="tab" data-stage-tab="speech" aria-selected="true" aria-controls="sample-speech"><em>01</em> Speech</button>
           <button class="stage-pill" type="button" role="tab" data-stage-tab="image" aria-selected="false" aria-controls="sample-image"><em>02</em> Image &amp; OCR</button>
           <button class="stage-pill" type="button" role="tab" data-stage-tab="video" aria-selected="false" aria-controls="sample-video"><em>03</em> Egocentric VLA</button>
           <button class="stage-pill" type="button" role="tab" data-stage-tab="music" aria-selected="false" aria-controls="sample-music"><em>04</em> Music</button>
         </div>
       </div>
-      <div class="stage-nav-group">
+      <div class="stage-nav-group" role="none">
         <span class="stage-nav-label">Vetted Domain &amp; Software Evaluation</span>
-        <div class="stage-pills">
+        <div class="stage-pills" role="none">
           <button class="stage-pill" type="button" role="tab" data-stage-tab="legal" aria-selected="false" aria-controls="sample-legal"><em>05</em> Legal</button>
           <button class="stage-pill" type="button" role="tab" data-stage-tab="medical" aria-selected="false" aria-controls="sample-medical"><em>06</em> Medical</button>
           <button class="stage-pill" type="button" role="tab" data-stage-tab="finance" aria-selected="false" aria-controls="sample-finance"><em>07</em> Finance</button>
@@ -1053,6 +1053,42 @@
         <a class="link-arrow" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/METHOD.md" target="_blank" rel="noopener">METHOD.md on GitHub</a>
       </div>
     </div>
+
+    <div class="delivery-stack reveal" id="delivery-stack">
+      <div class="delivery-stack-head">
+        <div>
+          <p class="kicker">Production infrastructure</p>
+          <h3>Inside the ACES delivery stack</h3>
+        </div>
+        <p>Every engagement runs inside dedicated ACES web applications—no ad-hoc spreadsheets or unmanaged crowd handoffs.</p>
+      </div>
+      <div class="delivery-stack-grid">
+        <article class="stack-card">
+          <small>01 · Operations</small>
+          <h4>ACES Workplace</h4>
+          <p>Role-gated task dispatch, blind double-scoring, QA adjudication, NDAs, and Asia/Manila timesheet audit trail.</p>
+          <a href="https://workplace.acesintelligence.xyz">Staff portal →</a>
+        </article>
+        <article class="stack-card">
+          <small>02 · Collection</small>
+          <h4>ACES Collect</h4>
+          <p>Purpose-built capture apps for zero-touch photo sets, egocentric video clips, and speech pilots with live QA.</p>
+          <a href="/ecosystem#delivery-infrastructure">See infrastructure →</a>
+        </article>
+        <article class="stack-card">
+          <small>03 · Workbenches</small>
+          <h4>Modality Studios</h4>
+          <p>Dedicated browser annotation studios for timed music sections and video scene descriptions with JSON/PDF export.</p>
+          <a href="/pilots#music">Inspect Pilot Lab →</a>
+        </article>
+        <article class="stack-card">
+          <small>04 · Verification</small>
+          <h4>Open Lens Scorer</h4>
+          <p>MIT-licensed CLI validating schema integrity, pointer resolution, Receipt Coverage, and DDA before delivery.</p>
+          <a href="/lens-method">Read the spec →</a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1140,6 +1176,11 @@
         <a href="/security">Security &amp; NDA handling</a>
         <a href="/research/taglish-code-switching-eval">Taglish sample dataset</a>
       </div>
+    </div>
+
+    <div class="sla-pricing-note reveal">
+      <span><strong>How quotes are scoped:</strong> Pricing depends on modality, specialist credential tier, review depth (single-pass vs. double-blind with adjudication), and target volume. 50-sample proof pilots are quoted as fixed-fee, fixed-turnaround sprints before any scale commitment.</span>
+      <a href="/inquiry">Request a sample quote →</a>
     </div>
   </div>
 </section>
@@ -1321,10 +1362,10 @@
 </section>
 
 </main>
-<div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
+<div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true" inert>
   <a class="mcta-link" href="#samples">Samples</a>
   <a class="mcta-btn" href="#pilot-inquiry" data-select-path="pilot">Request a pilot →</a>
 </div>
-<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services">Compare services</a><a href="/datasets">Open datasets</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
+<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services">Compare services</a><a href="/datasets">Open datasets</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
 </body>
 </html>
