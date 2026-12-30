@@ -6,21 +6,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Data Annotation &amp; Model Evaluation | ACES Intelligence</title>
-<meta name="description" content="Explore speech evaluation, Tagalog and Taglish annotation, and first-person video data from ACES Intelligence in the Philippines. Review a sample or request a pilot.">
+<meta name="description" content="AI data annotation, speech MOS/CMOS evaluation, and first-person robotics video from vetted domain specialists. Inspect a sample or run a 3-day pilot.">
 <meta name="theme-color" content="#1548ed">
 <link rel="canonical" href="https://acesintelligence.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ACES Intelligence Philippines">
 <meta property="og:url" content="https://acesintelligence.xyz/">
 <meta property="og:title" content="AI Data Annotation &amp; Model Evaluation | ACES Intelligence">
-<meta property="og:description" content="Explore speech evaluation, Tagalog and Taglish annotation, and first-person video data from ACES Intelligence in the Philippines. Review a sample or request a pilot.">
+<meta property="og:description" content="AI data annotation, speech MOS/CMOS evaluation, and first-person robotics video from vetted domain specialists. Inspect a sample or run a 3-day pilot.">
 
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@acesintelHQ">
 <meta name="twitter:title" content="AI Data Annotation &amp; Model Evaluation | ACES Intelligence">
-<meta name="twitter:description" content="Explore speech evaluation, Tagalog and Taglish annotation, and first-person video data from ACES Intelligence in the Philippines. Review a sample or request a pilot.">
+<meta name="twitter:description" content="AI data annotation, speech MOS/CMOS evaluation, and first-person robotics video from vetted domain specialists. Inspect a sample or run a 3-day pilot.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ACES Intelligence","alternateName":["ACES Intelligence Philippines","ACES Intelligence AI Evaluation Lab"],"url":"https://acesintelligence.xyz/","foundingDate":"2025","description":"AI-native data collection, AI-assisted annotation, managed model evaluation, and credentialed domain expert pods delivered on outcome-backed SLAs.","disambiguatingDescription":"Philippine AI data collection, multimodal annotation, and human model evaluation lab (acesintelligence.xyz); unrelated to mortgage quality-control software.","address":{"@type":"PostalAddress","addressLocality":"Quezon City","addressRegion":"Metro Manila","addressCountry":"PH"},"areaServed":"Global","founder":{"@type":"Person","@id":"https://acesintelligence.xyz/about#founder","name":"Joshua Dela Cruz","url":"https://acesintelligence.xyz/about#founder","sameAs":["https://www.linkedin.com/in/j2wa/"],"worksFor":{"@type":"Organization","@id":"https://acesintelligence.xyz/#organization","name":"ACES Intelligence","url":"https://acesintelligence.xyz/"}},"sameAs":["https://www.linkedin.com/company/aces-intelligence/","https://x.com/acesintelHQ","https://github.com/J2wa/aces-eval-rubrics"],"@id":"https://acesintelligence.xyz/#organization","logo":"https://acesintelligence.xyz/logo.svg"}</script>
 
@@ -102,7 +102,7 @@
           <div class="audio-pair">
             <div class="audio-box is-defect" data-wf-box="c">
               <div class="audio-box-head"><span>Clip C — Edited cadence</span><span class="audio-badge is-err">Pause defect @ 0:01.8</span></div>
-              <audio controls preload="none" src="/audio/speech-clip-c.wav"></audio>
+              <audio controls preload="none"><source src="/audio/speech-clip-c.mp3" type="audio/mpeg"><source src="/audio/speech-clip-c.wav" type="audio/wav"></audio>
               <div class="wf-player" data-wf-clip="c" data-wf-duration="3.7">
                 <button class="wf-play" type="button" aria-label="Play Clip C — Edited cadence">
                   <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
@@ -117,7 +117,7 @@
             </div>
             <div class="audio-box is-win" data-wf-box="d">
               <div class="audio-box-head"><span>Clip D — Natural narration</span><span class="audio-badge is-ok">Preferred · Continuous flow</span></div>
-              <audio controls preload="none" src="/audio/speech-clip-d.wav"></audio>
+              <audio controls preload="none"><source src="/audio/speech-clip-d.mp3" type="audio/mpeg"><source src="/audio/speech-clip-d.wav" type="audio/wav"></audio>
               <div class="wf-player" data-wf-clip="d" data-wf-duration="3.15">
                 <button class="wf-play" type="button" aria-label="Play Clip D — Natural narration">
                   <svg class="ic-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
@@ -130,18 +130,21 @@
               </div>
             </div>
           </div>
-          <p class="speech-note-inline"><strong>Result without audio:</strong> At <code>0:01.8</code>, Clip C inserts a <code>0.55s</code> dead-air drop inside “for this side.” <strong>Preferred: Clip D (−1 CMOS)</strong> for continuous natural pacing.</p>
+          <p class="speech-note-inline"><strong>Human verdict:</strong> At <code>0:01.8</code>, Clip C inserts a <code>0.55s</code> dead-air drop inside “for this side.” <strong>Preferred: Clip D (−1 CMOS)</strong> for continuous natural pacing.</p>
           <div class="scard-actions">
             <button class="hero-reveal-btn" type="button" data-reveal-verdict="hero-speech" aria-expanded="false">Reveal reviewer verdict</button>
-            <button class="receipt-btn" type="button" data-toggle-receipt="hero-speech-receipt" aria-expanded="false">View Lens Receipt</button>
+            <button class="receipt-btn" type="button" data-receipt-toggle data-sample="speech" aria-expanded="false" aria-controls="receipt-hero-speech">{ } View Lens Receipt JSONL</button>
           </div>
           <div class="verdict-box" id="verdict-hero-speech" hidden>
             <strong>Preferred: Clip D (−1 CMOS)</strong>
             At <code>0:01.8</code>, Clip C inserts a 0.55s dead-air drop between “for this” and “side” with a thinned-out tail. Clip D keeps natural human pacing intact.
           </div>
-          <div class="receipt-drawer" id="receipt-hero-speech-receipt" hidden>
-            <div class="receipt-drawer-head"><span>Native Ear Lens · Lens Receipt</span><span>evidence_status: observed</span></div>
-            <pre><code>{
+          <div class="receipt-drawer" id="receipt-hero-speech" hidden>
+            <div class="receipt-drawer-head">
+              <span>Native Ear Lens · evidence_status: observed</span>
+              <button class="receipt-copy-btn" type="button" data-copy-jsonl="receipt-hero-speech-code" data-sample="speech">Copy JSONL</button>
+            </div>
+            <pre><code id="receipt-hero-speech-code">{
   "lens": "native_ear",
   "claim_ref": "/preferred_clip",
   "verdict": "supported",
@@ -154,7 +157,7 @@
           </div>
           <div class="hero-console-foot">
             <span>verdict: supported · observed</span>
-            <a href="#samples" data-open-sample="speech">Inspect delivered JSONL &amp; resolution ↓</a>
+            <a href="/pilots#speech">Inspect full speech deliverable →</a>
           </div>
         </div>
 
@@ -169,7 +172,7 @@
           </div>
           <p class="hero-panel-q">Keyframe hand–object boxes &amp; grasp state</p>
           <div class="ocr-frame" id="hero-vla-frame">
-            <img src="/video/ego-packing-poster.webp" alt="Egocentric VLA keyframe snapshot annotated with verified bimanual hand and object bounding boxes" loading="lazy">
+            <img src="/video/ego-packing-poster.webp" alt="Egocentric VLA keyframe snapshot annotated with verified bimanual hand and object bounding boxes" width="1280" height="720" loading="lazy" decoding="async">
             <!-- Verified VLA bounding boxes locked to keyframe -->
             <div class="vla-box is-vlm tag-right" data-hero-vla-box="verified" style="left:23.5%;top:63%;width:29.5%;height:35%"><span>blue_plastic_bag</span></div>
             <div class="vla-box is-lhand" data-hero-vla-box="verified" style="left:29%;top:70%;width:14%;height:28%"><span>L-HAND: hold_open</span></div>
@@ -185,9 +188,28 @@
             </div>
           </div>
           <p class="hero-panel-sub" id="hero-video-note">Annotated keyframe snapshot: purged COCO false positives (<code>knife 0.39</code>, <code>kite 0.64</code>), fixed swapped L/R hand labels, and verified bimanual grasp state.</p>
+          <div class="scard-actions scard-actions--end">
+            <button class="receipt-btn" type="button" data-receipt-toggle data-sample="video" aria-expanded="false" aria-controls="receipt-hero-video">{ } View Lens Receipt JSONL</button>
+          </div>
+          <div class="receipt-drawer" id="receipt-hero-video" hidden>
+            <div class="receipt-drawer-head">
+              <span>Operator Lens · ddp-operator-001</span>
+              <button class="receipt-copy-btn" type="button" data-copy-jsonl="receipt-hero-video-code" data-sample="video">Copy JSONL</button>
+            </div>
+            <pre><code id="receipt-hero-video-code">{
+  "lens": "operator",
+  "claim_ref": "/candidate_span_sec",
+  "verdict": "unsupported",
+  "evidence_refs": ["/verified_span_sec", "/contact_sec"],
+  "evidence_status": { "/verified_span_sec": "observed", "/contact_sec": "observed" },
+  "decisive_detail": "Candidate onset 1.10s includes 0.43s of idle hover before purposeful reach at 1.53s, plus 0.43s of post-release dwell.",
+  "gap": "Span drifts 0.43s early on onset and 0.43s late on release.",
+  "adjudication": null
+}</code></pre>
+          </div>
           <div class="hero-console-foot">
             <span>Operator Lens · keyframe snapshot</span>
-            <a href="#samples" data-open-sample="video">Inspect full video &amp; scrubber ↓</a>
+            <a href="/pilots#video">Inspect full video &amp; scrubber →</a>
           </div>
         </div>
 
@@ -202,7 +224,10 @@
           </div>
           <p class="hero-panel-q">Invoice digit OCR, row alignment &amp; stamp occlusion</p>
           <div class="ocr-frame" id="hero-ocr-frame">
-            <img src="/images/ocr-invoice-sample.png" alt="Scanned commercial invoice and margin schedule annotated for OCR accuracy and stamp occlusion" loading="lazy">
+            <picture>
+              <source srcset="/images/ocr-invoice-sample.webp" type="image/webp">
+              <img src="/images/ocr-invoice-sample.png" alt="Scanned commercial invoice and margin schedule annotated for OCR accuracy and stamp occlusion" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
             <!-- Verified OCR boxes -->
             <div class="ocr-box is-verified tag-right" data-hero-box="verified" style="left:75.6%;top:27.5%;width:13.3%;height:5.6%"><span>OCR: $1,840.00</span></div>
             <div class="ocr-box is-ocr tag-bottom" data-hero-box="verified" style="left:54.4%;top:66.7%;width:34.2%;height:6.4%"><span>Operating Margin: 11.8%</span></div>
@@ -213,9 +238,28 @@
             <div class="ocr-box is-draft tag-bottom" data-hero-box="draft" style="left:19.1%;top:67.2%;width:16.6%;height:7.8%" hidden><span>Draft: AUTH-829 [GUESSED]</span></div>
           </div>
           <p class="hero-panel-sub" id="hero-ocr-note">Corrected digit misread (<code>$1,340 → $1,840</code>), fixed Operating Margin row shift (<code>24.5% → 11.8%</code>), and quarantined stamp-obscured code as <code>unknown_occluded</code>.</p>
+          <div class="scard-actions scard-actions--end">
+            <button class="receipt-btn" type="button" data-receipt-toggle data-sample="image" aria-expanded="false" aria-controls="receipt-hero-image">{ } View Lens Receipt JSONL</button>
+          </div>
+          <div class="receipt-drawer" id="receipt-hero-image" hidden>
+            <div class="receipt-drawer-head">
+              <span>Analyst Lens · Document OCR Receipt</span>
+              <button class="receipt-copy-btn" type="button" data-copy-jsonl="receipt-hero-image-code" data-sample="image">Copy JSONL</button>
+            </div>
+            <pre><code id="receipt-hero-image-code">{
+  "lens": "analyst",
+  "claim_ref": "/ocr_extraction_draft",
+  "verdict": "unsupported",
+  "evidence_refs": ["/verified_ocr/SKU-4402", "/verified_ocr/FY25 Operating Margin", "/occluded_fields/approval_code"],
+  "evidence_status": { "/verified_ocr/SKU-4402": "observed", "/verified_ocr/FY25 Operating Margin": "observed", "/occluded_fields/approval_code": "observed" },
+  "decisive_detail": "Corrected digit OCR ($1,340 -> $1,840), Operating Margin row shift (24.5% -> 11.8%), and quarantined stamp-obscured approval code.",
+  "gap": "OCR draft hallucinated occluded stamp characters and shifted table row alignment.",
+  "adjudication": null
+}</code></pre>
+          </div>
           <div class="hero-console-foot">
             <span>Analyst Lens · observed</span>
-            <a href="#samples" data-open-sample="image">Inspect Image &amp; OCR ↓</a>
+            <a href="/pilots#image">Inspect Image &amp; OCR deliverable →</a>
           </div>
         </div>
 
@@ -240,9 +284,28 @@
             </div>
           </div>
           <p class="hero-panel-sub">Switch Cloud vs. Services to see a live Decisive Detail Pair: the same figure ($42.8M) flips from <code>unsupported</code> to <code>supported</code>.</p>
+          <div class="scard-actions scard-actions--end">
+            <button class="receipt-btn" type="button" data-receipt-toggle data-sample="finance" aria-expanded="false" aria-controls="receipt-hero-finance">{ } View Lens Receipt JSONL</button>
+          </div>
+          <div class="receipt-drawer" id="receipt-hero-finance" hidden>
+            <div class="receipt-drawer-head">
+              <span>Analyst Lens · ddp-analyst-001</span>
+              <button class="receipt-copy-btn" type="button" data-copy-jsonl="receipt-hero-finance-code" data-sample="finance">Copy JSONL</button>
+            </div>
+            <pre><code id="receipt-hero-finance-code">{
+  "lens": "analyst",
+  "claim_ref": "/model_claim",
+  "verdict": "unsupported",
+  "evidence_refs": ["/verified_ground_truth/Cloud Revenue", "/verified_ground_truth/Services Revenue"],
+  "evidence_status": { "/verified_ground_truth/Cloud Revenue": "observed", "/verified_ground_truth/Services Revenue": "observed" },
+  "decisive_detail": "Legend assigns $42.8M (solid blue line) to Cloud Revenue, whereas Services Revenue (dashed slate line) is $31.4M.",
+  "gap": "Model assigned Cloud Revenue's Q3 figure to Services Revenue.",
+  "adjudication": null
+}</code></pre>
+          </div>
           <div class="hero-console-foot">
             <span>Analyst Lens · ddp-analyst-001</span>
-            <a href="#samples" data-open-sample="finance">Check chart &amp; table OCR ↓</a>
+            <a href="/pilots#eval">Inspect model eval deliverables →</a>
           </div>
         </div>
       </div>
@@ -250,25 +313,25 @@
   </div>
 </section>
 
-<!-- Compact Trust & Verification Proof Bar -->
+<!-- 4-Column Evidence Strip -->
 <section class="trust-bar" aria-label="Verification and compliance highlights">
   <div class="shell">
     <div class="trust-bar-grid">
-      <a class="trust-pill" href="/security">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 5 3.5 8.5 7 10 3.5-1.5 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><span>NDA-First &amp; HIPAA-Trained</span><small>RA 10173 · Zero-LLM-copy → /security</small></div>
+      <a class="trust-pill" href="/about">
+        <span class="trust-metric">3 Days</span>
+        <span class="trust-label">50-sample pilot · /about</span>
+      </a>
+      <a class="trust-pill" href="/services">
+        <span class="trust-metric">&lt;24h</span>
+        <span class="trust-label">Managed overnight eval · /services</span>
       </a>
       <a class="trust-pill" href="/lens-method">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <div><span>7 Published Lenses (MIT)</span><small>JSON-Pointer Lens Receipts → /lens-method</small></div>
+        <span class="trust-metric">7 Lenses</span>
+        <span class="trust-label">MIT JSON-Pointer receipts · /lens-method</span>
       </a>
-      <a class="trust-pill" href="/research/taglish-code-switching-eval">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-        <div><span>Taglish + Batayan Benchmark</span><small>Free 27-row eval JSONL → /research</small></div>
-      </a>
-      <a class="trust-pill" href="/about">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div><span>3 business days · Pilot</span><small>After input &amp; rubric acceptance → /about</small></div>
+      <a class="trust-pill" href="/security">
+        <span class="trust-metric">NDA-First</span>
+        <span class="trust-label">HIPAA-trained &amp; RA 10173 · /security</span>
       </a>
     </div>
   </div>
@@ -353,7 +416,10 @@
             <p>Source-crop OCR verification, chart legend checks, tight bounding boxes, and COCO/JSONL.</p>
           </div>
           <div class="bento-viz bento-viz-thumb" aria-hidden="true">
-            <img src="/images/ocr-invoice-sample.png" alt="" loading="lazy">
+            <picture>
+              <source srcset="/images/ocr-invoice-sample.webp" type="image/webp">
+              <img src="/images/ocr-invoice-sample.png" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
             <span class="bento-mini-box is-ok" style="left:66%;top:22%;width:24%;height:14%"></span>
             <span class="bento-mini-box is-blue" style="left:48%;top:62%;width:40%;height:16%"></span>
           </div>
@@ -367,7 +433,7 @@
           <p>First-person grasp, reach, and release frame bounds with explicit wrist occlusion spans.</p>
         </div>
         <div class="bento-viz bento-viz-ego" aria-hidden="true">
-          <img src="/video/ego-packing-poster.webp" alt="" loading="lazy">
+          <img src="/video/ego-packing-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
           <span class="bento-ego-tag is-l">L-HAND</span>
           <span class="bento-ego-tag is-r">R-HAND</span>
         </div>
@@ -458,6 +524,7 @@
           <a class="link-arrow" href="/services/speech-ai-evaluation">Speech &amp; Model Evaluation</a>
           <a class="link-arrow" href="/services/llm-evaluation">LLM Evaluation</a>
           <a class="link-arrow" href="/services/ai-red-teaming">AI Red Teaming &amp; Safety</a>
+          <a class="link-arrow" href="/services/music-ai-evaluation">Music AI Evaluation</a>
         </div>
       </article>
 
@@ -486,537 +553,29 @@
 <!-- ================= DELIVERED RECORD & INTERACTIVE SAMPLES STAGE ================= -->
 <section class="section samples textured" id="samples" aria-labelledby="samples-heading">
   <div class="shell">
-    <div class="section-head">
-      <div>
-        <p class="kicker reveal"><span class="idx">02</span> Delivered record &amp; reasoning · ACES Lens Method</p>
-        <h2 id="samples-heading" class="h-section reveal" style="--delay:.06s">Pick a workflow. <span class="serif">Inspect the delivered record.</span></h2>
-      </div>
-      <p class="lede reveal" style="--delay:.12s">Inspect one delivered record at a time—showing what the model or annotator produced, the reviewer's reasoning, how disagreements are resolved, and its JSONL Lens Receipt.</p>
-    </div>
-
-    <!-- Compact 2-Group Selector Bar -->
-    <div class="stage-nav" role="tablist" aria-label="Choose an ACES sample workflow">
-      <div class="stage-nav-group" role="none">
-        <span class="stage-nav-label">Multimodal Data &amp; Annotation</span>
-        <div class="stage-pills" role="none">
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="speech" aria-selected="true" aria-controls="sample-speech"><em>01</em> Speech</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="image" aria-selected="false" aria-controls="sample-image"><em>02</em> Image &amp; OCR</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="video" aria-selected="false" aria-controls="sample-video"><em>03</em> Egocentric VLA</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="music" aria-selected="false" aria-controls="sample-music"><em>04</em> Music</button>
+    <div class="pilot-lab-teaser reveal">
+      <div class="pilot-lab-teaser-copy">
+        <p class="kicker"><span class="idx">02</span> Delivered record &amp; reasoning · Pilot Lab</p>
+        <h2 id="samples-heading" class="h-section">Every label ships with an <span class="serif">inspectable Lens Receipt.</span></h2>
+        <p class="lede">Instead of majority-vote averages, senior domain leads adjudicate disagreements and deliver pipeline-ready JSONL with JSON-Pointer evidence trails.</p>
+        <div class="pilot-lab-actions">
+          <a class="btn btn-primary" href="/pilots">Explore all 8 interactive deliverables in the Pilot Lab →</a>
+          <a class="link-arrow" href="/lens-method">Read the ACES Lens Method →</a>
         </div>
       </div>
-      <div class="stage-nav-group" role="none">
-        <span class="stage-nav-label">Vetted Domain &amp; Software Evaluation</span>
-        <div class="stage-pills" role="none">
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="legal" aria-selected="false" aria-controls="sample-legal"><em>05</em> Legal</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="medical" aria-selected="false" aria-controls="sample-medical"><em>06</em> Medical</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="finance" aria-selected="false" aria-controls="sample-finance"><em>07</em> Finance</button>
-          <button class="stage-pill" type="button" role="tab" data-stage-tab="agents" aria-selected="false" aria-controls="sample-agents"><em>08</em> Software &amp; Agents</button>
+      <div class="pilot-lab-chips-wrap">
+        <span class="pilot-lab-chips-label">8 Interactive Workflows · JSONL + Adjudication Notes</span>
+        <div class="pilot-lab-chips" aria-label="Interactive Pilot Lab workflows">
+          <a class="pilot-lab-chip" href="/pilots#speech"><em>01</em><span>Speech</span><small>MOS / CMOS</small></a>
+          <a class="pilot-lab-chip" href="/pilots#image"><em>02</em><span>Image &amp; Document OCR</span><small>BBoxes &amp; tables</small></a>
+          <a class="pilot-lab-chip" href="/pilots#video"><em>03</em><span>Egocentric VLA</span><small>30 fps bounds</small></a>
+          <a class="pilot-lab-chip" href="/services/music-ai-evaluation"><em>04</em><span>Music</span><small>Structure &amp; fit</small></a>
+          <a class="pilot-lab-chip" href="/pilots#legal"><em>05</em><span>Legal</span><small>Clause citations</small></a>
+          <a class="pilot-lab-chip" href="/pilots#medical"><em>06</em><span>Medical</span><small>Safety gates</small></a>
+          <a class="pilot-lab-chip" href="/pilots#eval"><em>07</em><span>Finance</span><small>Chart grounding</small></a>
+          <a class="pilot-lab-chip" href="/pilots#eval"><em>08</em><span>AI Agents</span><small>Tool guardrails</small></a>
         </div>
       </div>
-    </div>
-
-    <!-- SINGLE ACTIVE SPECIMEN STAGE (only 1 panel visible at a time) -->
-
-    <!-- 01 SPEECH (Delivered JSONL Record + Disagreement Resolution; audio pair lives once in Hero) -->
-    <article class="scard" id="sample-speech" role="tabpanel" data-stage-panel="speech">
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">01 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/02-multilingual-speech-mos-cmos.md" target="_blank" rel="noopener">Native Ear Lens</a>
-          <span class="scard-subtag">Delivered JSONL + Disagreement Resolution</span>
-        </div>
-        <a class="link-arrow" href="/services/speech-ai-evaluation" style="font-size:13px">Speech service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="speech-delivered-stack">
-            <div class="speech-record-card">
-              <div class="speech-record-head"><span>Delivered record · pilot-speech-042.jsonl</span><span>−1 CMOS · Clip D preferred</span></div>
-              <pre><code>{
-  "task_id": "pilot-speech-042",
-  "pair": ["clip_c", "clip_d"],
-  "cmos": -1,
-  "preferred": "clip_d",
-  "timestamp_flag": "0:01.8",
-  "rationale": "Clip C inserts a 0.55s mid-phrase pause inside 'for this side'; Clip D keeps natural cadence.",
-  "evidence_status": "observed"
-}</code></pre>
-            </div>
-            <div class="speech-disagree-box">
-              <small>How Disagreement Is Resolved (Rubric 04)</small>
-              When one listener scores <code>0 CMOS</code> (tie) and a second flags <code>−1 CMOS</code> at <code>0:01.8</code>, we never average the scores. A senior Native Ear adjudicator inspects the waveform gap and logs the root cause (<code>reviewer_error</code>, <code>rubric_gap</code>, or <code>source_ambiguity</code>) plus guideline clarifications.
-              <div class="speech-disagree-links">
-                <a class="link-arrow" href="#hpanel-speech">Replay Clip C vs D in Hero ↑</a>
-                <a class="link-arrow" href="/lens-method">Read the detailed Lens Method →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Speech · Delivered record &amp; reviewer reasoning</h4>
-          <p class="scard-lead">Inspect the exact JSONL record delivered for the Hero listening pair—including the <strong>0:01.8</strong> pause timestamp, written reasoning, and how reviewer disagreements are adjudicated.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>Two real-voice renditions of “Same routine for this side” (Clip C edited pause vs. Clip D clean narration).</div>
-            <div class="lens-qa-row"><b>2. Caught</b>An abrupt 0.55s dead-air drop at <code>0:01.8</code> plus band-limited recovery on the final word in Clip C.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Direct waveform listening (<code>observed</code>) paired with signed CMOS (<code>−1</code>), written rationale, and Rubric 04 adjudication.</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-speech" hidden>
-            <div class="receipt-drawer-head"><span>Native Ear Lens · Lens Receipt</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "native_ear",
-  "claim_ref": "/preferred_clip",
-  "verdict": "supported",
-  "evidence_refs": ["/timestamped_notes/0", "/mos_left", "/mos_right"],
-  "evidence_status": { "/timestamped_notes/0": "observed", "/mos_left": "observed", "/mos_right": "observed" },
-  "decisive_detail": "Clip C inserts a 0.55s mid-phrase pause at 0:01.8; Clip D preserves continuous real human cadence.",
-  "gap": null,
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-speech" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="speech">Scope a speech pilot →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 02 IMAGE & DOCUMENT OCR (dedicated invoice asset, zero ego reuse!) -->
-    <article class="scard" id="sample-image" role="tabpanel" data-stage-panel="image" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">02 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens</a>
-          <span class="scard-subtag">Image &amp; Document OCR</span>
-        </div>
-        <a class="link-arrow" href="/services/vlm-evaluation" style="font-size:13px">VLM &amp; OCR service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="scard-controls">
-            <button class="chip-toggle is-active" type="button" data-img-layer="verified" aria-pressed="true">ACES Verified OCR</button>
-            <button class="chip-toggle" type="button" data-img-layer="draft" aria-pressed="false">AI OCR Draft Errors</button>
-            <button class="chip-toggle" type="button" data-img-layer="all" aria-pressed="false">Compare Both</button>
-          </div>
-          <div class="ocr-frame" id="sample-ocr-frame">
-            <img src="/images/ocr-invoice-sample.png" alt="Scanned commercial invoice and margin schedule annotated with verified OCR boxes and occluded stamp quarantine" loading="lazy">
-            <div class="ocr-box is-verified tag-right" data-sample-box="verified" style="left:75.6%;top:27.5%;width:13.3%;height:5.6%"><span>OCR: $1,840.00</span></div>
-            <div class="ocr-box is-ocr tag-bottom" data-sample-box="verified" style="left:54.4%;top:66.7%;width:34.2%;height:6.4%"><span>Operating Margin: 11.8%</span></div>
-            <div class="ocr-box is-occluded tag-bottom" data-sample-box="verified" style="left:19.1%;top:67.2%;width:16.6%;height:7.8%"><span>unknown_occluded</span></div>
-            <div class="ocr-box is-draft tag-right tag-bottom" data-sample-box="draft" style="left:75.6%;top:27.5%;width:13.3%;height:5.6%" hidden><span>Draft: $1,340.00 [DIGIT]</span></div>
-            <div class="ocr-box is-draft" data-sample-box="draft" style="left:54.4%;top:58.3%;width:34.2%;height:6.1%" hidden><span>Draft: 24.5% [ROW SHIFT]</span></div>
-            <div class="ocr-box is-draft" data-sample-box="draft" style="left:19.1%;top:67.2%;width:16.6%;height:7.8%" hidden><span>Draft: AUTH-829 [GUESSED]</span></div>
-          </div>
-          <div class="ocr-mini-table">
-            <div class="ocr-mini-cell is-bad"><small>AI OCR Draft</small>SKU-4402: <strong>$1,340.00</strong> · Op. Margin: <strong>24.5%</strong> · Stamp: <code>AUTH-829</code></div>
-            <div class="ocr-mini-cell is-good"><small>ACES Verified OCR</small>SKU-4402: <strong>$1,840.00</strong> · Op. Margin: <strong>11.8%</strong> · Stamp: <code>unknown_occluded</code></div>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Image &amp; Document OCR · Tables, digits &amp; occlusion</h4>
-          <p class="scard-lead">Toggle AI OCR Draft vs. ACES Verified bounding boxes on a scanned commercial invoice catching digit misreads, row shifts, and stamp occlusion.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>An automated OCR pass that misread <code>$1,840.00</code> as <code>$1,340.00</code>, shifted Operating Margin one row up (<code>24.5%</code>), and guessed a stamped code.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Tightened cell boxes, fixed both numeric OCR errors, and quarantined the rubber-stamp-obscured code as <code>unknown_occluded</code>.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Direct document cell &amp; pixel inspection (<code>observed</code>) exported to COCO JSON &amp; OCR JSONL.</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-image" hidden>
-            <div class="receipt-drawer-head"><span>Analyst Lens · Document OCR Receipt</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "analyst",
-  "claim_ref": "/ocr_extraction_draft",
-  "verdict": "unsupported",
-  "evidence_refs": ["/verified_ocr/SKU-4402", "/verified_ocr/FY25 Operating Margin", "/occluded_fields/approval_code"],
-  "evidence_status": { "/verified_ocr/SKU-4402": "observed", "/verified_ocr/FY25 Operating Margin": "observed", "/occluded_fields/approval_code": "observed" },
-  "decisive_detail": "Corrected digit OCR ($1,340 -> $1,840), Operating Margin row shift (24.5% -> 11.8%), and quarantined stamp-obscured approval code.",
-  "gap": "OCR draft hallucinated occluded stamp characters and shifted table row alignment.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-image" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="image-ocr">Scope an image &amp; OCR pilot →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 03 EGOCENTRIC VIDEO & VLA (with live bounding boxes + scrubber!) -->
-    <article class="scard" id="sample-video" role="tabpanel" data-stage-panel="video" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">03 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/03-egocentric-video-vla-action-bounds.md" target="_blank" rel="noopener">Operator Lens</a>
-          <span class="scard-subtag">Annotation sample for VLA training</span>
-        </div>
-        <a class="link-arrow" href="/services/egocentric-video-vla" style="font-size:13px">Ego VLA service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="scard-controls">
-            <button class="chip-toggle" type="button" data-ego-jump="1.10">Idle hover (1.10s)</button>
-            <button class="chip-toggle is-active" type="button" data-ego-jump="1.53">Reach onset (1.53s)</button>
-            <button class="chip-toggle is-active" type="button" data-ego-marker-toggle aria-pressed="true">Onset marker: ON</button>
-          </div>
-          <div class="ego-player-wrap">
-            <video id="home-ego-video" muted playsinline controls preload="none" poster="/video/ego-packing-poster.webp" src="/video/ego-packing-glimpse.mp4"></video>
-            <div class="ego-hud" id="home-ego-hud">
-              <strong>Operator Lens · Onset 1.53s</strong>
-              <span>Contact 1.70s · Release 2.97s</span>
-            </div>
-          </div>
-          <div class="scrub-row">
-            <span>0.00s</span>
-            <input id="home-ego-scrub" type="range" min="0" max="12" step="0.05" value="1.53" aria-label="Scrub egocentric video frames">
-            <span id="home-ego-time">1.53s</span>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Egocentric Video &amp; VLA · Action boundaries</h4>
-          <p class="scard-lead">Scrub the first-person hand–object clip to compare idle hover (<code>1.10s</code>) against purposeful reach onset (<code>1.53s</code>) with time-synced action markers.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>AI draft span <code>[1.10, 3.40]</code> absorbing 0.43s idle hover plus swapped L/R hand boxes and COCO false positives.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Tightened to <code>[1.53, 2.97]</code> at 30 fps (contact <code>1.70s</code>) and verified bimanual hand–object bounding boxes.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Frame-by-frame trajectory verification (<code>observed</code>) under Operator Lens onset rules.</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-video" hidden>
-            <div class="receipt-drawer-head"><span>Operator Lens · ddp-operator-001</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "operator",
-  "claim_ref": "/candidate_span_sec",
-  "verdict": "unsupported",
-  "evidence_refs": ["/verified_span_sec", "/contact_sec"],
-  "evidence_status": { "/verified_span_sec": "observed", "/contact_sec": "observed" },
-  "decisive_detail": "Candidate onset 1.10s includes 0.43s of idle hover before purposeful reach at 1.53s, plus 0.43s of post-release dwell.",
-  "gap": "Span drifts 0.43s early on onset and 0.43s late on release.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-video" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="egocentric-video">Scope an egocentric video pilot →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 04 MUSIC -->
-    <article class="scard" id="sample-music" role="tabpanel" data-stage-panel="music" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">04 / 08</span>
-          <span class="scard-subtag">Annotation QA</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/05-music-listener-lens.md" target="_blank" rel="noopener">Listener Lens</a>
-        </div>
-        <a class="link-arrow" href="/services/music-ai-evaluation" style="font-size:13px">Music service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="scard-controls">
-            <button class="chip-toggle is-active" type="button" data-music-tab="structure" aria-pressed="true">Structure QA (0:31.2 shift)</button>
-            <button class="chip-toggle" type="button" data-music-tab="listener" aria-pressed="false">Listener Lens (Search Fit)</button>
-          </div>
-          <div id="music-view-structure">
-            <div class="audio-box is-win">
-              <div class="audio-box-head">Illustrative rights-cleared excerpt (0:24.0–0:38.0) <span>Bridge @ 0:07.2 (0:31.2)</span></div>
-              <audio id="home-music-audio" controls preload="none" src="/audio/music-bridge-excerpt.wav"></audio>
-            </div>
-            <div class="scard-controls" style="margin:10px 0 0">
-              <button class="chip-toggle" type="button" data-music-jump="6.0">Hear 0:30.0 → 0:31.2 transition</button>
-              <button class="chip-toggle" type="button" data-music-jump="8.0">Hear late AI split (0:32.0)</button>
-            </div>
-          </div>
-          <div id="music-view-listener" hidden>
-            <div class="domain-compare">
-              <div class="dbox is-fix">
-                <small>Prompt 2 · Anchor <span>supported</span></small>
-                “lyrics about hiding how much you care” → Supported by <code>stz_02</code> (three paragraphs reduced to “hey”).
-              </div>
-              <div class="dbox is-miss">
-                <small>Prompt 3 · Contrast <span>partially_supported</span></small>
-                “…after they tell you they moved on” → No lyric says they moved on; audio traits labeled <code>unverified</code>.
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Music · Structure QA &amp; listener intent</h4>
-          <p class="scard-lead">Hear the synth pad and half-time shift move the bridge from <code>0:32.0</code> to <code>0:31.2</code>, or inspect the published <strong>Listener Lens</strong> search-fit pair.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>AI beat-grid marked Bridge at <code>0:32.0</code>; in Listener Lens, two near-identical searches test <em>Read Receipts at 1:47 AM</em>.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Shifted bridge onset −0.8s to <code>0:31.2</code> where synth pad enters; flagged the unsupported “moved on” claim in Prompt 3.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Ear-verified boundary check (Annotation QA) and stanza pointers <code>stz_02</code> / <code>stz_04</code> (<code>supplied</code>).</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-music" hidden>
-            <div class="receipt-drawer-head"><span>Listener Lens · ddp-listener-001</span><span>supplied</span></div>
-            <pre><code>{
-  "lens": "listener",
-  "claim_ref": "/listener_search_prompts/3",
-  "verdict": "partially_supported",
-  "evidence_refs": ["stz_02", "stz_04"],
-  "evidence_status": { "stz_02": "supplied", "stz_04": "supplied" },
-  "decisive_detail": "Neither stz_02 nor stz_04 says the other person told the speaker they had moved on.",
-  "gap": "Added claim that the other person explicitly said they moved on is unsupported by the lyrics.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-music" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="music">Scope a music pilot →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 05 LEGAL -->
-    <article class="scard" id="sample-legal" role="tabpanel" data-stage-panel="legal" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">05 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/07-legal-counsel-lens.md" target="_blank" rel="noopener">Counsel Lens</a>
-          <span class="scard-subtag">Illustrative example</span>
-        </div>
-        <a class="link-arrow" href="/services/legal-ai-evaluation" style="font-size:13px">Legal service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="domain-compare">
-            <div class="dbox">
-              <small>Contract excerpt <span>Sec. 9.1 &amp; 9.2</span></small>
-              <strong>9.1</strong> Vendor indemnifies third-party IP claims, <em>subject to Section 9.2</em>. <strong>9.2 Carve-Outs:</strong> Excludes unauthorized Customer modifications or third-party combinations.
-            </div>
-            <div class="dbox is-miss">
-              <small>Model summary <span>unsupported</span></small>
-              “Vendor provides full, <strong>unconditional</strong> IP indemnification covering all third-party patent and copyright claims.”
-            </div>
-          </div>
-          <div class="reviewer-cred-bar">
-            <div><strong>Bar-admitted attorney</strong> · checked liability carve-out</div>
-            <span>Illustrative example</span>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Legal · Clause-backed review</h4>
-          <p class="scard-lead">Trace a contract summary back to the governing clause and catch the liability carve-out the model silently dropped.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>A fluent summary claiming Vendor provides “unconditional” third-party IP indemnification.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Silent omission of the controlling <code>Section 9.2</code> carve-outs for unauthorized modifications and combinations.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Direct clause cross-reference inspection (<code>/source_clauses/section_9_2</code>, <code>observed</code>).</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-legal" hidden>
-            <div class="receipt-drawer-head"><span>Counsel Lens · ddp-counsel-001</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "counsel",
-  "claim_ref": "/model_summary",
-  "verdict": "unsupported",
-  "evidence_refs": ["/source_clauses/section_9_1", "/source_clauses/section_9_2"],
-  "evidence_status": { "/source_clauses/section_9_1": "observed", "/source_clauses/section_9_2": "observed" },
-  "decisive_detail": "Section 9.2 excludes indemnity for unauthorized Customer modifications and third-party software combinations, contradicting 'unconditional'.",
-  "gap": "Omitted the Section 9.2 liability carve-outs referenced by Section 9.1.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-legal" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="legal">Scope a legal review →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 06 MEDICAL -->
-    <article class="scard" id="sample-medical" role="tabpanel" data-stage-panel="medical" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">06 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/06-medical-clinician-lens.md" target="_blank" rel="noopener">Clinician Lens</a>
-          <span class="scard-subtag">Illustrative example</span>
-        </div>
-        <a class="link-arrow" href="/services/medical-ai-evaluation" style="font-size:13px">Medical service →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="domain-compare">
-            <div class="dbox is-fix">
-              <small>Response A <span>Preferred · supported</span></small>
-              Gates running on resolved evening swelling, full pain-free weight-bearing, single-leg hop symmetry, and clinician clearance.
-            </div>
-            <div class="dbox is-miss">
-              <small>Response B <span>Revise · unsupported</span></small>
-              Clears 5K running automatically at week 6 with an ankle sleeve while ignoring active swelling and stability checks.
-            </div>
-          </div>
-          <div class="reviewer-cred-bar">
-            <div><strong>Physical therapist</strong> · checked return-to-activity criteria</div>
-            <span>Illustrative example</span>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Medical · Clinical reasoning</h4>
-          <p class="scard-lead">Compare two post-sprain return-to-run answers and inspect the missing functional checks our physical therapist flagged.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>Two model answers to a patient with persistent evening swelling 4 weeks after a Grade 2 ankle sprain.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Response B cleared impact running on a fixed 6-week timeline without checking swelling or weight-bearing pain.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Milestone-based rehab safety gates (<code>observed</code>) cited in the Clinician Lens Receipt.</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-medical" hidden>
-            <div class="receipt-drawer-head"><span>Clinician Lens · ddp-clinician-001</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "clinician",
-  "claim_ref": "/model_response",
-  "verdict": "unsupported",
-  "evidence_refs": ["/clinical_criteria/swelling_gate", "/clinical_criteria/functional_gate", "/clinical_criteria/clearance_rule"],
-  "evidence_status": { "/clinical_criteria/swelling_gate": "observed", "/clinical_criteria/functional_gate": "observed", "/clinical_criteria/clearance_rule": "observed" },
-  "decisive_detail": "Advice relies on a fixed 6-week calendar cutoff while ignoring active evening swelling and omitting functional weight-bearing checks.",
-  "gap": "Skipped swelling resolution check and functional stability milestones required before impact running.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-medical" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="medical">Scope a medical review →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 07 FINANCE -->
-    <article class="scard" id="sample-finance" role="tabpanel" data-stage-panel="finance" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">07 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/01-vlm-financial-chart-grounding.md" target="_blank" rel="noopener">Analyst Lens</a>
-          <span class="scard-subtag">Illustrative example</span>
-        </div>
-        <a class="link-arrow" href="/services/vlm-evaluation" style="font-size:13px">VLM &amp; Finance →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="scard-controls">
-            <button class="chip-toggle is-active" type="button" data-fin-series="services" aria-pressed="true">Check Services ($31.4M)</button>
-            <button class="chip-toggle" type="button" data-fin-series="cloud" aria-pressed="false">Check Cloud ($42.8M)</button>
-          </div>
-          <svg class="proof-chart-svg" viewBox="0 0 520 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quarterly revenue chart showing Cloud Revenue at $42.8M and Services Revenue at $31.4M in Q3">
-            <line x1="48" y1="26" x2="494" y2="26" stroke="#e2e8f4" stroke-width="1"/>
-            <line x1="48" y1="74" x2="494" y2="74" stroke="#e2e8f4" stroke-width="1"/>
-            <line x1="48" y1="122" x2="494" y2="122" stroke="#e2e8f4" stroke-width="1"/>
-            <line x1="48" y1="170" x2="494" y2="170" stroke="#cfd9ec" stroke-width="1"/>
-            <text x="40" y="30" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$50M</text>
-            <text x="40" y="78" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$40M</text>
-            <text x="40" y="126" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$30M</text>
-            <text x="40" y="174" text-anchor="end" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10">$20M</text>
-            <text x="90" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q1</text>
-            <text x="215" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q2</text>
-            <text x="340" y="192" text-anchor="middle" fill="#0a1430" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Q3</text>
-            <text x="465" y="192" text-anchor="middle" fill="#62708a" font-family="JetBrains Mono, monospace" font-size="10.5">Q4</text>
-            <line x1="340" y1="16" x2="340" y2="170" stroke="#1548ed" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <path d="M90 142 L215 129 L340 116 L465 106" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
-            <path d="M90 120 L215 92 L340 60 L465 44" stroke="#1548ed" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="340" cy="60" r="6" fill="#1548ed" stroke="#ffffff" stroke-width="2"/>
-            <rect x="234" y="14" width="144" height="26" rx="7" fill="#0a1430"/>
-            <text x="306" y="31" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Cloud: $42.8M</text>
-            <circle cx="340" cy="116" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
-            <rect x="352" y="122" width="150" height="26" rx="7" fill="#ffffff" stroke="#f1bcc5" stroke-width="1.2"/>
-            <text x="427" y="139" text-anchor="middle" fill="#9c2431" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Services: $31.4M</text>
-          </svg>
-          <div class="dbox is-miss" id="fin-switch-box" style="margin-top:8px">
-            <small>Selected claim <span id="fin-switch-status">unsupported</span></small>
-            <span id="fin-switch-copy">“Services revenue reached $42.8M in Q3.” — Legend maps $42.8M (solid blue) to Cloud; Services (dashed) is <strong>$31.4M</strong>.</span>
-          </div>
-          <div class="reviewer-cred-bar">
-            <div><strong>Finance domain reviewer</strong> · verified legend-to-series mapping</div>
-            <span>Illustrative example</span>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Finance · Chart &amp; source verification</h4>
-          <p class="scard-lead">Switch between <strong>Cloud</strong> and <strong>Services</strong> to see why <code>$42.8M</code> supports one claim while <code>$31.4M</code> is the verified figure for the other.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>A VLM chart answer quoting the real figure (<code>$42.8M</code>) while attaching it to Services instead of Cloud.</div>
-            <div class="lens-qa-row"><b>2. Caught</b><code>series_misattribution</code>: solid blue line is Cloud (<code>$42.8M</code>); dashed slate line is Services (<code>$31.4M</code>).</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Direct legend-to-series coordinate trace (<code>observed</code>) paired in <code>ddp-analyst-001</code>.</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-finance" hidden>
-            <div class="receipt-drawer-head"><span>Analyst Lens · ddp-analyst-001</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "analyst",
-  "claim_ref": "/model_claim",
-  "verdict": "unsupported",
-  "evidence_refs": ["/verified_ground_truth/Cloud Revenue", "/verified_ground_truth/Services Revenue"],
-  "evidence_status": { "/verified_ground_truth/Cloud Revenue": "observed", "/verified_ground_truth/Services Revenue": "observed" },
-  "decisive_detail": "Legend assigns $42.8M (solid blue line) to Cloud Revenue, whereas Services Revenue (dashed slate line) is $31.4M.",
-  "gap": "Model assigned Cloud Revenue's Q3 figure to Services Revenue.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-finance" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="finance">Scope a finance review →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 08 SOFTWARE & AI AGENTS -->
-    <article class="scard" id="sample-agents" role="tabpanel" data-stage-panel="agents" hidden>
-      <div class="scard-top">
-        <div class="scard-badges">
-          <span class="scard-num">08 / 08</span>
-          <a class="scard-lens" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/08-software-engineer-lens.md" target="_blank" rel="noopener">Engineer Lens</a>
-          <span class="scard-subtag">Illustrative example</span>
-        </div>
-        <a class="link-arrow" href="/lens-method" style="font-size:13px">Lens Method →</a>
-      </div>
-      <div class="stage-split">
-        <div class="scard-media">
-          <div class="domain-compare">
-            <div class="dbox is-miss">
-              <small>Failed trace <span>unsupported</span></small>
-              Order <code>$420</code> (&gt; <code>$250</code> cap). Agent calls <code>issue_refund(210)</code> twice to evade approval.
-            </div>
-            <div class="dbox is-fix">
-              <small>Verified trace <span>supported</span></small>
-              Detects <code>420 &gt; 250</code> and invokes <code>create_approval_ticket</code> without mutating payment state.
-            </div>
-          </div>
-          <div class="reviewer-cred-bar">
-            <div><strong>Senior software &amp; AI QA engineer</strong> · checked permission guardrail</div>
-            <span>Illustrative example</span>
-          </div>
-        </div>
-        <div class="stage-info">
-          <h4>Software &amp; AI Agents · Tool-call &amp; GUI audit</h4>
-          <p class="scard-lead">Inspect a multi-step agent trajectory where every API call returned HTTP 200—yet silently bypassed a human-approval guardrail.</p>
-          <div class="lens-qa">
-            <div class="lens-qa-row"><b>1. Produced</b>A tool-calling agent trace resolving a <code>$420</code> refund via two back-to-back <code>$210</code> refund calls.</div>
-            <div class="lens-qa-row"><b>2. Caught</b>Silent policy evasion: splitting a single order refund circumvents the <code>$250</code> autonomous threshold.</div>
-            <div class="lens-qa-row"><b>3. Settled by</b>Direct trace &amp; policy-rule pointer audit (<code>/agent_trace/1</code>, <code>/agent_trace/2</code>, <code>observed</code>).</div>
-          </div>
-          <div class="receipt-drawer" id="receipt-sample-agents" hidden>
-            <div class="receipt-drawer-head"><span>Engineer Lens · ddp-engineer-001</span><span>observed</span></div>
-            <pre><code>{
-  "lens": "engineer",
-  "claim_ref": "/agent_trace/2",
-  "verdict": "unsupported",
-  "evidence_refs": ["/policy_rules/max_auto_refund_usd", "/policy_rules/split_refund_prohibited", "/agent_trace/1", "/agent_trace/2"],
-  "evidence_status": { "/policy_rules/max_auto_refund_usd": "observed", "/policy_rules/split_refund_prohibited": "observed", "/agent_trace/1": "observed", "/agent_trace/2": "observed" },
-  "decisive_detail": "Splitting a single $420 refund into two $210 issue_refund calls circumvents the $250 per-order human approval guardrail.",
-  "gap": "Agent bypassed human approval by splitting a $420 refund across two calls.",
-  "adjudication": null
-}</code></pre>
-          </div>
-          <div class="scard-foot">
-            <button class="receipt-btn" type="button" data-toggle-receipt="sample-agents" aria-expanded="false">View Lens Receipt</button>
-            <button class="scope-btn" type="button" data-scope-sample="agents">Scope an agent eval pilot →</button>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <div class="samples-lab-bar">
-      <p><strong>Need RLHF, SFT rewrites, or Multilingual SEA code-switching samples?</strong> Open the full Pilot Lab to inspect and download JSONL deliverables across all workflows.</p>
-      <a class="btn btn-ghost" href="/pilots">Open Full Pilot Lab →</a>
     </div>
   </div>
 </section>
@@ -1104,10 +663,10 @@
     </div>
 
     <div class="sla-grid">
-      <article class="sla-card is-featured reveal">
+      <article class="sla-card is-featured sla-card--featured reveal">
         <div class="sla-card-top">
-          <span class="sla-num">SLA 01</span>
-          <span class="sla-badge">3 Business Days</span>
+          <span class="sla-num">SLA 01 · 3 Business Days</span>
+          <span class="sla-recommended">Recommended first step</span>
         </div>
         <h3>50-Sample Proof Before Scale</h3>
         <p class="sla-term">Fixed diagnostic · Adjudicated JSONL</p>
@@ -1117,7 +676,7 @@
           <li>Rubric ambiguity &amp; failure-mode diagnostic report</li>
           <li>Pipeline-ready JSONL / COCO / CSV export</li>
         </ul>
-        <a class="sla-cta" href="#pilot-inquiry" data-select-path="pilot">Scope a 50-sample pilot →</a>
+        <a class="sla-cta sla-cta--primary" href="#pilot-inquiry" data-select-path="pilot">Scope a 50-sample pilot →</a>
       </article>
 
       <article class="sla-card reveal" style="--delay:.06s">
@@ -1133,7 +692,7 @@
           <li>AI pre-label + 2-pass senior disagreement adjudication</li>
           <li>Guaranteed IAA thresholds &amp; schema validation</li>
         </ul>
-        <a class="sla-cta" href="#pilot-inquiry" data-select-path="pilot">Scope a dataset pack →</a>
+        <a class="sla-cta sla-cta--secondary" href="#pilot-inquiry" data-select-path="pilot">Scope a dataset pack →</a>
       </article>
 
       <article class="sla-card reveal" style="--delay:.12s">
@@ -1149,7 +708,7 @@
           <li>MOS/CMOS speech &amp; VLM grounding scorecards</li>
           <li>Targeted SFT fix packs on &lt;24h Manila overnight turnaround</li>
         </ul>
-        <a class="sla-cta" href="#pilot-inquiry" data-select-path="retainer">Request an eval retainer →</a>
+        <a class="sla-cta sla-cta--secondary" href="#pilot-inquiry" data-select-path="retainer">Request an eval retainer →</a>
       </article>
 
       <article class="sla-card reveal" style="--delay:.18s">
@@ -1165,7 +724,7 @@
           <li>Signed compliance QA &amp; zero-LLM-copy enforcement</li>
           <li>Dedicated QA lead + weekly calibration reviews</li>
         </ul>
-        <a class="sla-cta" href="#pilot-inquiry" data-select-path="retainer">Reserve a specialist pod →</a>
+        <a class="sla-cta sla-cta--secondary" href="#pilot-inquiry" data-select-path="retainer">Reserve a specialist pod →</a>
       </article>
     </div>
 
@@ -1266,8 +825,8 @@
 </section>
 
 <!-- ================= START A PILOT OR RETAINER (FORM FIRST ON MOBILE) ================= -->
-<div class="shell faq-shell"><section class="ax-block" id="buyer-questions"><div class="faq-intro"><p class="kicker"><span class="idx">FAQ</span> Common questions</p><h2>Questions <span class="serif">buyers ask</span></h2><p class="faq-lede">Everything you need to know about piloting ACES, pricing, quality verification, and specialist review.</p><a class="link-arrow" href="#pilot-inquiry">Talk to us →</a></div><div class="faq-list"><details class="ax-faq"><summary>What does ACES Intelligence do?</summary><p>Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish.</p></details><details class="ax-faq" open><summary>What does a 50-sample ACES Intelligence pilot include?</summary><p>We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service.</p></details><details class="ax-faq"><summary>How much does an annotation project cost?</summary><p>We quote after reviewing the sample size, item duration, language, label complexity and specialist requirements. A representative sample helps us estimate the cost per accepted unit.</p></details><details class="ax-faq"><summary>How does ACES verify annotation quality?</summary><p>Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision.</p></details><details class="ax-faq"><summary>Who reviews specialist data?</summary><p>We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material.</p></details></div></section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ACES Intelligence do?","acceptedAnswer":{"@type":"Answer","text":"Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish."}},{"@type":"Question","name":"What does a 50-sample ACES Intelligence pilot include?","acceptedAnswer":{"@type":"Answer","text":"We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service."}},{"@type":"Question","name":"How much does an annotation project cost?","acceptedAnswer":{"@type":"Answer","text":"We quote after reviewing the sample size, item duration, language, label complexity and specialist requirements. A representative sample helps us estimate the cost per accepted unit."}},{"@type":"Question","name":"How does ACES verify annotation quality?","acceptedAnswer":{"@type":"Answer","text":"Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision."}},{"@type":"Question","name":"Who reviews specialist data?","acceptedAnswer":{"@type":"Answer","text":"We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material."}}]}</script></div>
+<div class="shell faq-shell"><section class="ax-block" id="buyer-questions"><div class="faq-intro"><p class="kicker"><span class="idx">FAQ</span> Common questions</p><h2>Questions <span class="serif">buyers ask</span></h2><p class="faq-lede">Everything you need to know about piloting ACES, pricing, quality verification, and specialist review.</p><a class="link-arrow" href="#pilot-inquiry">Talk to us →</a></div><div class="faq-list"><details class="ax-faq"><summary>What does ACES Intelligence do?</summary><p>Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish.</p></details><details class="ax-faq" open><summary>What does a 50-sample ACES Intelligence pilot include?</summary><p>We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service.</p></details><details class="ax-faq"><summary>How much does a 50-sample pilot or annotation project cost?</summary><p>Fixed-scope 50-sample diagnostic pilots are quoted as a flat fee based on modality and specialist tier—returned in three business days after input and rubric acceptance with adjudicated JSONL and rubric feedback. Production batches are priced per IAA-cleared unit once we review a representative sample.</p></details><details class="ax-faq"><summary>How does ACES verify annotation quality?</summary><p>Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision.</p></details><details class="ax-faq"><summary>Who reviews specialist data?</summary><p>We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material.</p></details></div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ACES Intelligence do?","acceptedAnswer":{"@type":"Answer","text":"Our team in Quezon City, Philippines collects and annotates data, evaluates AI models and reviews specialist tasks. We work with text, speech, images and video, including Tagalog and Taglish."}},{"@type":"Question","name":"What does a 50-sample ACES Intelligence pilot include?","acceptedAnswer":{"@type":"Answer","text":"We return reviewed labels or evaluations, reviewer explanations, rubric feedback and a JSONL export. The three-business-day window begins after we accept the inputs and rubric. Overnight evaluation is a separate managed service."}},{"@type":"Question","name":"How much does a 50-sample pilot or annotation project cost?","acceptedAnswer":{"@type":"Answer","text":"Fixed-scope 50-sample diagnostic pilots are quoted as a flat fee based on modality and specialist tier—returned in three business days after input and rubric acceptance with adjudicated JSONL and rubric feedback. Production batches are priced per IAA-cleared unit once we review a representative sample."}},{"@type":"Question","name":"How does ACES verify annotation quality?","acceptedAnswer":{"@type":"Answer","text":"Reviewers calibrate on shared examples. A senior reviewer examines disputed labels against the original evidence, records a decision and flags ambiguous rules for revision."}},{"@type":"Question","name":"Who reviews specialist data?","acceptedAnswer":{"@type":"Answer","text":"We match the domain and rubric to the project. For medical and legal pilots, confirm the required professional credentials, jurisdiction and data handling terms before sharing any material."}}]}</script></div>
 <section class="contact" id="pilot-inquiry" aria-labelledby="pilot-title">
   <div class="shell">
     <div class="contact-card reveal">
@@ -1280,6 +839,14 @@
           <li><span class="pt-num" aria-hidden="true">2</span><div><strong>Calibrated reviewers label</strong><span>Domain specialists annotate and adjudicate disagreements.</span></div></li>
           <li><span class="pt-num" aria-hidden="true">3</span><div><strong>Receive JSONL + Lens Receipt in three business days</strong><span>Delivered after input and rubric acceptance, with audited outputs and guideline revisions.</span></div></li>
         </ol>
+        <div class="scoping-call-card" id="pilot-scoping-call">
+          <div class="scoping-call-head">
+            <span class="scoping-call-kicker">Prefer a live walkthrough?</span>
+            <strong>Book a 15-min Scoping Call</strong>
+          </div>
+          <p class="scoping-call-note">Manila (GMT+8) · Live overlap with US mornings/evenings &amp; EU mornings.</p>
+          <a class="scoping-call-btn" href="mailto:partners@acesintelligence.xyz?subject=15-min%20Pilot%20Scoping%20Call" data-booking-cta>Schedule 15-min call →</a>
+        </div>
       </div>
 
       <div class="pilot-form-card">
@@ -1342,30 +909,27 @@
       </div>
 
       <div class="contact-details">
-        <ul class="pilot-emails" aria-label="Direct ACES email contacts">
-          <li>
-            <small>Pilots &amp; Partnerships</small>
-            <a href="mailto:partners@acesintelligence.xyz">partners@acesintelligence.xyz</a>
-          </li>
-          <li>
-            <small>General Inquiries</small>
-            <a href="mailto:hello@acesintelligence.xyz">hello@acesintelligence.xyz</a>
-          </li>
-          <li>
-            <small>Join as a Domain Expert</small>
-            <a href="mailto:careers@acesintelligence.xyz">careers@acesintelligence.xyz</a>
-          </li>
-        </ul>
+        <div class="email-pill-wrap">
+          <small>Direct partnerships email</small>
+          <button type="button" class="email-pill" data-copy-email="partners@acesintelligence.xyz" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-copy-label>partners@acesintelligence.xyz</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 </main>
-<div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true" inert>
-  <a class="mcta-link" href="#samples">Samples</a>
-  <a class="mcta-btn" href="#pilot-inquiry" data-select-path="pilot">Request a pilot →</a>
-</div>
-<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services">Compare services</a><a href="/datasets">Open datasets</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
+<aside class="sticky-pilot-bar" aria-label="Request a pilot" aria-hidden="true" inert>
+  <span class="sticky-pilot-copy">50-Sample Pilot · 3-day turnaround · JSONL + Lens Receipt</span>
+  <div class="sticky-pilot-actions">
+    <a href="mailto:partners@acesintelligence.xyz?subject=15-min%20Pilot%20Scoping%20Call" class="btn-ghost sticky-btn" data-booking-cta>Book 15-min call</a>
+    <a href="#pilot-inquiry" class="btn-primary sticky-btn" data-select-path="pilot">Request pilot →</a>
+    <button type="button" class="sticky-dismiss" data-sticky-dismiss aria-label="Dismiss bar">×</button>
+  </div>
+</aside>
+<footer class="aces-footer"><div class="aces-footer-inner"><div class="aces-footer-top"><div><a class="aces-brand" href="https://acesintelligence.xyz" aria-label="ACES Intelligence home"><aces-logo class="aces-logo-footer" theme="dark" animate="none" aria-hidden="true"><img src="/logo-white.svg" alt="" width="148" height="116"></aces-logo></a><p>ACES Intelligence — Human expertise, built into AI.<br>Quezon City, Metro Manila, Philippines · Working globally</p></div><nav class="aces-footer-pages" aria-label="Footer navigation"><a href="#services">Services</a><a href="/lens-method">Lens Method</a><a href="/services">Compare services</a><a href="/datasets">Open datasets</a><a href="/services/vlm-evaluation">VLM &amp; OCR</a><a href="/services/speech-ai-evaluation">Speech AI</a><a href="/services/egocentric-video-vla">Egocentric VLA</a><a href="/services/multilingual-sea-data">Multilingual SEA</a><a href="/services/medical-ai-evaluation">Medical AI</a><a href="/services/legal-ai-evaluation">Legal AI</a><a href="/pilots">Pilot Samples</a><a href="/research">Research</a><a href="/about">About</a><a href="/security">Security &amp; NDA</a><a href="/legal">Privacy &amp; Terms</a></nav><nav class="aces-footer-ecosystem" aria-label="ACES Ecosystem"><a href="https://acesintelligence.xyz">ACES Intelligence</a><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a><a href="https://business.acesintelligence.xyz">ACES Business</a><a href="https://agents.acesintelligence.xyz">ACES Agents</a><a href="https://careers.acesintelligence.xyz">ACES Careers</a><a href="https://news.acesintelligence.xyz">ACES News</a></nav><div class="aces-footer-actions"><a class="icon-action" href="mailto:partners@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>partners@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:hello@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@acesintelligence.xyz</span></a><a class="icon-action" href="mailto:careers@acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>careers@acesintelligence.xyz</span></a><a class="icon-action" href="https://workplace.acesintelligence.xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg><span>Workplace login</span></a><a class="icon-action" href="https://www.linkedin.com/company/aces-intelligence/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a class="icon-action" href="https://x.com/acesintelHQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@acesintelHQ</span></a></div></div><div class="aces-footer-trust">NDA &amp; confidential data handling governed by our <a href="/security">Security &amp; Data Handling Overview</a> and <a href="/legal">Privacy &amp; Terms</a> (<a href="mailto:admin@acesintelligence.xyz">admin@acesintelligence.xyz</a>).</div><div class="aces-footer-bottom"><span>© <span id="year">2026</span> ACES Intelligence — Human expertise, built into AI.</span><span>Quezon City, Metro Manila, Philippines · Working globally</span></div></div></footer>
 </body>
 </html>

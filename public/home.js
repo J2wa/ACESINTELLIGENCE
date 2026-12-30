@@ -120,61 +120,6 @@
   heroTabs.forEach((tab) => tab.addEventListener('click', () => activateHeroTab(tab)));
   if (heroTabs.length) bindTabKeyboard(heroTabs, activateHeroTab);
 
-  // Master-Detail Specimen Stage Switcher (only 1 sample open at a time)
-  const stageTabs = [...document.querySelectorAll('[data-stage-tab]')];
-  const stagePanels = [...document.querySelectorAll('[data-stage-panel]')];
-  const activateStage = (key, { trackEvent = true } = {}) => {
-    const targetTab = stageTabs.find((t) => t.getAttribute('data-stage-tab') === key);
-    if (!targetTab) return false;
-    stageTabs.forEach((t) => {
-      const active = t === targetTab;
-      t.setAttribute('aria-selected', String(active));
-      t.setAttribute('tabindex', active ? '0' : '-1');
-    });
-    stagePanels.forEach((p) => {
-      const active = p.getAttribute('data-stage-panel') === key;
-      p.hidden = !active;
-      if (!active) {
-        p.querySelectorAll('audio, video').forEach((m) => {
-          try { m.pause(); } catch (_) {}
-        });
-      }
-    });
-    if (trackEvent) {
-      announce(`Showing ${targetTab.textContent.trim()} sample.`);
-      track('sample_opened', { sample: key, surface: 'stage' });
-    }
-    return true;
-  };
-
-  stageTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      activateStage(tab.getAttribute('data-stage-tab'));
-    });
-  });
-  if (stageTabs.length) {
-    bindTabKeyboard(stageTabs, (tab) => activateStage(tab.getAttribute('data-stage-tab')));
-  }
-
-  document.querySelectorAll('[data-open-sample]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const key = link.getAttribute('data-open-sample');
-      if (!key) return;
-      if (activateStage(key)) {
-        e.preventDefault();
-        const stageEl = document.getElementById('samples');
-        if (stageEl) stageEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  const syncStageFromHash = () => {
-    const m = window.location.hash.match(/^#sample-([a-z0-9-]+)$/i);
-    if (m) activateStage(m[1].toLowerCase(), { trackEvent: false });
-  };
-  syncStageFromHash();
-  window.addEventListener('hashchange', syncStageFromHash);
-
   // Hero Video & VLA mode toggle (swaps live bounding boxes + HUD + copy)
   const heroVideoBtns = [...document.querySelectorAll('[data-hero-video-mode]')];
   const heroVideoHud = document.getElementById('hero-video-hud');
@@ -254,7 +199,7 @@
     });
   });
 
-  // Reveal reviewer verdict toggles (Hero & Card Speech)
+  // Reveal reviewer verdict toggles (Hero Speech)
   document.querySelectorAll('[data-reveal-verdict]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-reveal-verdict');
@@ -268,154 +213,7 @@
     });
   });
 
-  // View Lens Receipt drawers
-  document.querySelectorAll('[data-toggle-receipt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-toggle-receipt');
-      const drawer = document.getElementById('receipt-' + id);
-      if (!drawer) return;
-      const open = drawer.hidden;
-      drawer.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Hide Lens Receipt' : 'View Lens Receipt';
-      if (open) track('sample_receipt_viewed', { sample: id });
-    });
-  });
-
-  // Sample 02: Image & OCR overlay layers
-  const imgBtns = [...document.querySelectorAll('[data-img-layer]')];
-  imgBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-img-layer');
-      imgBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      document.querySelectorAll('[data-sample-box]').forEach((box) => {
-        const kind = box.getAttribute('data-sample-box');
-        box.hidden = mode !== 'all' && kind !== mode;
-      });
-      track('sample_opened', { sample: 'image-ocr-' + mode, surface: 'stage' });
-    });
-  });
-
-  // Sample 03: Egocentric Video scrubber, jump buttons & boxes/onset marker toggle
-  const egoVideo = document.getElementById('home-ego-video');
-  const egoScrub = document.getElementById('home-ego-scrub');
-  const egoTime = document.getElementById('home-ego-time');
-  const egoHud = document.getElementById('home-ego-hud');
-  const egoMarkerBtn = document.querySelector('[data-ego-marker-toggle]');
-  let markerOn = true;
-
-  const updateEgoHud = (t) => {
-    if (egoTime) egoTime.textContent = `${t.toFixed(2)}s`;
-    if (!egoHud) return;
-    egoHud.hidden = !markerOn;
-    if (t < 1.53) {
-      egoHud.innerHTML = `<strong>Idle pre-reach hover (${t.toFixed(2)}s)</strong><span>Excluded from VLA onset (starts 1.53s)</span>`;
-    } else if (t < 1.70) {
-      egoHud.innerHTML = `<strong>Operator Lens · Reach onset (${t.toFixed(2)}s)</strong><span>Purposeful trajectory → contact 1.70s</span>`;
-    } else if (t <= 2.97) {
-      egoHud.innerHTML = `<strong>Active grasp &amp; insert (${t.toFixed(2)}s)</strong><span>Contact 1.70s → release 2.97s</span>`;
-    } else {
-      egoHud.innerHTML = `<strong>Post-release / next step (${t.toFixed(2)}s)</strong><span>Dwell trimmed from grasp span</span>`;
-    }
-  };
-
-  if (egoVideo && egoScrub) {
-    egoScrub.addEventListener('input', () => {
-      const t = Number(egoScrub.value);
-      try { egoVideo.currentTime = t; } catch (_) {}
-      updateEgoHud(t);
-    });
-    egoVideo.addEventListener('timeupdate', () => {
-      egoScrub.value = String(egoVideo.currentTime.toFixed(2));
-      updateEgoHud(egoVideo.currentTime);
-    });
-    document.querySelectorAll('[data-ego-jump]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const t = Number(btn.getAttribute('data-ego-jump'));
-        document.querySelectorAll('[data-ego-jump]').forEach((b) => b.classList.toggle('is-active', b === btn));
-        try { egoVideo.currentTime = t; } catch (_) {}
-        egoScrub.value = String(t);
-        updateEgoHud(t);
-        track('sample_opened', { sample: 'egocentric-jump-' + t, surface: 'stage' });
-      });
-    });
-  }
-  if (egoMarkerBtn && egoHud) {
-    egoMarkerBtn.addEventListener('click', () => {
-      markerOn = !markerOn;
-      egoMarkerBtn.classList.toggle('is-active', markerOn);
-      egoMarkerBtn.setAttribute('aria-pressed', String(markerOn));
-      egoMarkerBtn.textContent = markerOn ? 'Onset marker: ON' : 'Onset marker: OFF';
-      egoHud.hidden = !markerOn;
-    });
-  }
-
-  // Sample 04: Music Structure QA vs Listener Lens toggle + jump buttons
-  const musicTabs = [...document.querySelectorAll('[data-music-tab]')];
-  const musicStructure = document.getElementById('music-view-structure');
-  const musicListener = document.getElementById('music-view-listener');
-  musicTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-music-tab');
-      musicTabs.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      if (musicStructure && musicListener) {
-        musicStructure.hidden = mode !== 'structure';
-        musicListener.hidden = mode !== 'listener';
-      }
-      track('sample_opened', { sample: 'music-' + mode, surface: 'grid' });
-    });
-  });
-
-  const musicAudio = document.getElementById('home-music-audio');
-  document.querySelectorAll('[data-music-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!musicAudio) return;
-      const t = Number(btn.getAttribute('data-music-jump'));
-      try {
-        musicAudio.currentTime = t;
-        musicAudio.play().catch(() => {});
-      } catch (_) {}
-      track('sample_opened', { sample: 'music-audio-jump', surface: 'grid' });
-    });
-  });
-
-  // Sample 07: Finance Cloud vs Services switcher
-  const finBtns = [...document.querySelectorAll('[data-fin-series]')];
-  const finBox = document.getElementById('fin-switch-box');
-  const finStatus = document.getElementById('fin-switch-status');
-  const finCopy = document.getElementById('fin-switch-copy');
-  finBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = btn.getAttribute('data-fin-series');
-      finBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      if (finBox && finStatus && finCopy) {
-        if (s === 'cloud') {
-          finBox.className = 'dbox is-fix';
-          finStatus.textContent = 'supported';
-          finCopy.innerHTML = '“Cloud Revenue reached $42.8M in Q3.” — Directly verified on the solid blue line (<strong>$42.8M</strong>).';
-        } else {
-          finBox.className = 'dbox is-miss';
-          finStatus.textContent = 'unsupported';
-          finCopy.innerHTML = '“Services revenue reached $42.8M in Q3.” — Legend maps $42.8M (solid blue) to Cloud; Services (dashed) is <strong>$31.4M</strong>.';
-        }
-      }
-      track('sample_opened', { sample: 'finance-' + s, surface: 'grid' });
-    });
-  });
-
-  // Dual-path inquiry switcher + 8-sample direct scoping
+  // Dual-path inquiry switcher
   const pathBtns = document.querySelectorAll('[data-inquiry-path]');
   const serviceSelect = document.getElementById('pilot-service');
   const messageLabel = document.getElementById('pilot-message-label');
@@ -464,41 +262,6 @@
       }
     };
 
-    const SAMPLE_BRIEFS = {
-      speech: {
-        service: 'Speech & Voice AI',
-        brief: 'Interested in scoping a 50-sample Speech & Voice AI pilot (Native Ear Lens: real-voice MOS/CMOS, pause/prosody timestamps, or ASR code-switching QA).'
-      },
-      'image-ocr': {
-        service: 'Image, Vision & Document OCR',
-        brief: 'Interested in scoping a 50-sample Image & Document OCR pilot (Analyst Lens: bounding-box tightening, unknown_occluded quarantine, and PDF/table OCR verification).'
-      },
-      'egocentric-video': {
-        service: 'Egocentric Video & Robotics (VLA)',
-        brief: 'Interested in scoping a 50-sample Egocentric Video & VLA annotation pilot (Operator Lens: 30 fps reach onset, contact/release bounds, and occlusion spans).'
-      },
-      music: {
-        service: 'Music & Audio Annotation',
-        brief: 'Interested in scoping a 50-sample Music pilot (section boundary Annotation QA, instrumentation tags, and Listener Lens search-fit pairs).'
-      },
-      legal: {
-        service: 'Legal AI Evaluation',
-        brief: 'Interested in scoping a Legal AI evaluation review (Counsel Lens: clause-backed contract verification and liability carve-out audits by bar-admitted attorneys).'
-      },
-      medical: {
-        service: 'Medical AI Evaluation',
-        brief: 'Interested in scoping a Medical AI evaluation review (Clinician Lens: clinical reasoning, safety gates, and chart-cited audits by licensed MDs/PTs/RNs).'
-      },
-      finance: {
-        service: 'Finance & Chart VLM Evaluation',
-        brief: 'Interested in scoping a Finance & Chart VLM review (Analyst Lens: legend-to-series grounding and financial table OCR verification).'
-      },
-      agents: {
-        service: 'AI Agent & GUI Trajectory Evaluation',
-        brief: 'Interested in scoping a Software & AI Agent evaluation pilot (Engineer Lens: multi-step tool-call, GUI trajectory, and permission guardrail audits).'
-      }
-    };
-
     let currentPath = 'pilot';
     const setPath = (key) => {
       const normalized = key === 'retainer' || key === 'pod' ? 'retainer' : 'pilot';
@@ -535,26 +298,6 @@
       });
     });
 
-    document.querySelectorAll('[data-scope-sample]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-scope-sample');
-        const cfg = SAMPLE_BRIEFS[key];
-        if (!cfg) return;
-        setPath('pilot');
-        serviceSelect.value = cfg.service;
-        if (sampleHidden) sampleHidden.value = key;
-        if (!messageInput.value.trim() || messageInput.dataset.prefilled === 'yes') {
-          messageInput.value = cfg.brief;
-          messageInput.dataset.prefilled = 'yes';
-        }
-        track('sample_scope_clicked', { sample: key, service: cfg.service });
-        const target = document.getElementById('pilot-inquiry');
-        if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        const nameEl = document.getElementById('pilot-name');
-        if (nameEl) setTimeout(() => nameEl.focus({ preventScroll: true }), 420);
-      });
-    });
-
     let formStarted = false;
     if (formEl) {
       formEl.addEventListener('focusin', () => {
@@ -573,7 +316,7 @@
     }
   }
 
-  // Real WAV waveform audio players (progressive enhancement over native <audio>)
+  // Real audio waveform players (progressive enhancement over native <audio>)
   const WF_PEAKS = {
     c: [0.04, 0.14, 0.17, 0.49, 0.39, 0.48, 0.97, 0.75, 0.81, 0.97, 0.93, 0.97, 0.52, 0.38, 0.95, 0.97, 0.97, 0.82, 0.76, 0.38, 0.66, 0.76, 0.78, 0.9, 0.75, 0.55, 0.28, 0.11, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13, 0.19, 0.54, 0.88, 1.0, 0.93, 0.64, 0.41, 0.45, 0.5, 0.35, 0.44, 0.42, 0.3, 0.24, 0.32, 0.28, 0.25, 0.16, 0.1, 0.03],
     d: [0.04, 0.08, 0.17, 0.5, 0.27, 0.44, 0.49, 0.99, 0.96, 0.76, 0.87, 0.98, 0.95, 0.98, 0.53, 0.41, 0.97, 0.92, 0.99, 0.98, 0.83, 0.78, 0.38, 0.4, 0.78, 0.74, 0.79, 0.91, 0.65, 0.77, 0.35, 0.29, 0.29, 0.24, 0.85, 0.99, 1.0, 1.0, 0.76, 0.77, 0.59, 0.64, 0.72, 0.68, 0.62, 0.76, 0.51, 0.46, 0.49, 0.56, 0.53, 0.35, 0.31, 0.2, 0.09, 0.04],
@@ -692,26 +435,150 @@
     }, { passive: true });
   }
 
-  // Mobile sticky CTA (visible after hero scrolls out, hidden when contact form is in view)
-  const stickyCta = document.getElementById('mobile-sticky-cta');
+  /* -------------------------------------------------------------------------
+     1. Collapsible Lens Receipt JSONL Drawer + Copy JSONL
+     ------------------------------------------------------------------------- */
+  document.querySelectorAll('[data-receipt-toggle]').forEach((btn) => {
+    const drawerId = btn.getAttribute('aria-controls');
+    const drawer = drawerId ? document.getElementById(drawerId) : null;
+    if (!drawer) return;
+
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      drawer.hidden = !open;
+      drawer.classList.toggle('is-open', open);
+    };
+
+    setOpen(false);
+
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-expanded') !== 'true';
+      setOpen(next);
+      if (next) {
+        track('lens_receipt_open', { sample: btn.dataset.sample || 'general' });
+      }
+    });
+
+    drawer.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  });
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  };
+
+  document.querySelectorAll('[data-copy-jsonl]').forEach((btn) => {
+    const targetId = btn.dataset.copyJsonl;
+    const codeEl = targetId ? document.getElementById(targetId) : null;
+    if (!codeEl) return;
+
+    const defaultLabel = btn.textContent.trim();
+    let timer;
+
+    btn.addEventListener('click', async () => {
+      try {
+        await copyText(codeEl.textContent.trim());
+        btn.textContent = 'Copied JSONL';
+        btn.classList.add('is-copied');
+        track('lens_receipt_copy', { sample: btn.dataset.sample || 'general' });
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch (_) {}
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     2. Click-to-Copy Email Pill
+     ------------------------------------------------------------------------- */
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    const email = btn.dataset.copyEmail;
+    const labelEl = btn.querySelector('[data-copy-label]') || btn;
+    if (!email) return;
+
+    const original = labelEl.textContent.trim();
+    let timer;
+
+    btn.addEventListener('click', async () => {
+      try {
+        await copyText(email);
+        labelEl.textContent = 'Copied!';
+        btn.classList.add('is-copied');
+        track('copy_email', { sample: 'general' });
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          labelEl.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch (_) {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     3. Scroll-Triggered Sticky Pilot Bar (replaces existing syncSticky block)
+     ------------------------------------------------------------------------- */
+  const stickyBar = document.querySelector('.sticky-pilot-bar');
   const heroSection = document.querySelector('.hero');
   const contactSection = document.getElementById('pilot-inquiry');
-  if (stickyCta && heroSection && contactSection && 'IntersectionObserver' in window) {
+
+  if (stickyBar && heroSection && contactSection && 'IntersectionObserver' in window) {
     let pastHero = false;
     let inContact = false;
+    let dismissed = sessionStorage.getItem('aces_sticky_dismissed') === '1';
+
     const syncSticky = () => {
-      const show = pastHero && !inContact;
-      stickyCta.classList.toggle('is-visible', show);
-      stickyCta.setAttribute('aria-hidden', String(!show));
-      stickyCta.inert = !show;
+      const show = pastHero && !inContact && !dismissed;
+      stickyBar.classList.toggle('is-visible', show);
+      stickyBar.setAttribute('aria-hidden', String(!show));
+      stickyBar.inert = !show;
     };
+
+    syncSticky();
+
     new IntersectionObserver(([entry]) => {
       pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
       syncSticky();
     }, { threshold: 0.05 }).observe(heroSection);
+
     new IntersectionObserver(([entry]) => {
       inContact = entry.isIntersecting;
       syncSticky();
     }, { threshold: 0.08 }).observe(contactSection);
+
+    const dismissBtn = stickyBar.querySelector('[data-sticky-dismiss]');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        dismissed = true;
+        sessionStorage.setItem('aces_sticky_dismissed', '1');
+        syncSticky();
+      });
+    }
+
+    stickyBar.querySelectorAll('a, button:not([data-sticky-dismiss])').forEach((el) => {
+      el.addEventListener('click', () => {
+        track('sticky_pilot_click', { sample: 'general' });
+      });
+    });
   }
 })();

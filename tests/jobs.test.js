@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { handleJobs, parseCareersHtml } from '../lib/jobs.js';
 import { handleSubmission } from '../lib/submissions.js';
 
@@ -595,14 +595,17 @@ test('ACES Lens Method is showcased on homepage, all 6 service pages, and llms.t
   }
 });
 
-test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media assets, and Pilot Lab Music fix work cleanly', () => {
+test('homepage 4-tab Hero Switcher, compact Pilot Lab teaser, WebP/MP3 media, featured SLA 01, and Pilot Lab Music fix work cleanly', () => {
   const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const homeJs = readFileSync(new URL('../public/home.js', import.meta.url), 'utf8');
   const pilotsHtml = readFileSync(new URL('../public/pilots.html', import.meta.url), 'utf8');
   const pilotsJs = readFileSync(new URL('../public/pilots.js', import.meta.url), 'utf8');
 
-  // 4-tab manual Hero Switcher + VLA bounding boxes + dedicated Invoice OCR
+  // 4-tab manual Hero Switcher + VLA bounding boxes + dedicated Invoice OCR + collapsible JSONL drawers
   for (const tab of ['speech', 'video', 'image', 'finance']) {
     assert.match(indexHtml, new RegExp(`data-hero-tab="${tab}"`), `hero includes ${tab} tab`);
+    assert.match(indexHtml, new RegExp(`data-receipt-toggle[^>]*data-sample="${tab}"`), `hero ${tab} includes collapsible Lens Receipt toggle`);
+    assert.match(indexHtml, new RegExp(`data-copy-jsonl="receipt-hero-${tab}-code"`), `hero ${tab} includes Copy JSONL button`);
   }
   assert.match(indexHtml, /0:01\.8/, 'hero speech sample cites 0:01.8 pause timestamp');
   assert.match(indexHtml, /data-reveal-verdict="hero-speech"/, 'hero speech includes reveal verdict control');
@@ -611,34 +614,56 @@ test('homepage 4-tab Hero Switcher, 8 interactive Lens samples, real media asset
   const heroVideoPanel = indexHtml.match(/id="hpanel-video"[\s\S]*?<\/div>\s*<!-- Hero Tab 3/)?.[0] || '';
   assert.match(heroVideoPanel, /<img src="\/video\/ego-packing-poster\.webp"/, 'hero Video & VLA tab renders static keyframe snapshot');
   assert.doesNotMatch(heroVideoPanel, /<video\b/i, 'hero Video & VLA tab does not embed a playable video under static boxes');
-  assert.match(indexHtml, /\/images\/ocr-invoice-sample\.png/, 'homepage Image & OCR uses dedicated invoice PNG');
+  assert.match(indexHtml, /\/images\/ocr-invoice-sample\.webp/, 'homepage Image & OCR includes WebP source');
+  assert.match(indexHtml, /\/images\/ocr-invoice-sample\.png/, 'homepage Image & OCR keeps PNG fallback');
   assert.doesNotMatch(indexHtml, /ego-packing-ocr-frame\.jpg/, 'homepage Image & OCR does not reuse egocentric video frame');
 
-  // Master-Detail Specimen Stage with 8 tabs & View Lens Receipt
-  const sampleIds = [
-    ['speech', 'sample-speech', 'speech'],
-    ['image', 'sample-image', 'image-ocr'],
-    ['video', 'sample-video', 'egocentric-video'],
-    ['music', 'sample-music', 'music'],
-    ['legal', 'sample-legal', 'legal'],
-    ['medical', 'sample-medical', 'medical'],
-    ['finance', 'sample-finance', 'finance'],
-    ['agents', 'sample-agents', 'agents'],
-  ];
-  for (const [tabKey, id, scope] of sampleIds) {
-    assert.match(indexHtml, new RegExp(`data-stage-tab="${tabKey}"`), `stage selector includes ${tabKey} tab`);
-    assert.match(indexHtml, new RegExp(`id="${id}"`), `homepage includes ${id}`);
-    assert.match(indexHtml, new RegExp(`data-toggle-receipt="${id}"`), `${id} includes View Lens Receipt toggle`);
-    assert.match(indexHtml, new RegExp(`data-scope-sample="${scope}"`), `${id} maps to scope button ${scope}`);
+  // Explicit width/height and async decoding on all 4 remaining lazy content images (5th was in removed Section 02 panel)
+  const lazyImgs = indexHtml.match(/<img\b[^>]*loading="lazy"[^>]*>/g) || [];
+  assert.equal(lazyImgs.length, 4, `homepage has 4 lazy-loaded content images (got ${lazyImgs.length})`);
+  for (const img of lazyImgs) {
+    assert.match(img, /width="1280"/, `lazy image includes width="1280": ${img}`);
+    assert.match(img, /height="720"/, `lazy image includes height="720": ${img}`);
+    assert.match(img, /decoding="async"/, `lazy image includes decoding="async": ${img}`);
   }
-  assert.match(indexHtml, /Image &amp; Document OCR/, 'homepage explicitly highlights Image & Document OCR');
+
+  // MP3 precedes WAV inside homepage speech audio players
+  for (const clip of ['speech-clip-c', 'speech-clip-d']) {
+    const mp3Idx = indexHtml.indexOf(`/audio/${clip}.mp3`);
+    const wavIdx = indexHtml.indexOf(`/audio/${clip}.wav`);
+    assert.ok(mp3Idx > 0 && wavIdx > mp3Idx, `${clip}.mp3 source precedes ${clip}.wav fallback on homepage`);
+  }
+
+  // Compact Section 02 Pilot Lab teaser replaces repeated 8-tab wall
+  assert.doesNotMatch(indexHtml, /data-stage-panel=/, 'homepage removes duplicated Section 02 8-tab panel wall');
+  assert.match(indexHtml, /Every label ships with an <span class="serif">inspectable Lens Receipt\.<\/span>/, 'homepage renders compact Pilot Lab teaser heading');
+  assert.match(indexHtml, /Explore all 8 interactive deliverables in the Pilot Lab/, 'homepage links to all 8 deliverables in Pilot Lab');
+  for (const label of ['Speech', 'Image &amp; Document OCR', 'Egocentric VLA', 'Music', 'Legal', 'Medical', 'Finance', 'AI Agents']) {
+    assert.match(indexHtml, new RegExp(`<span>${label}</span>`), `Pilot Lab teaser lists ${label}`);
+  }
   assert.match(indexHtml, /name="selectedSample"/, 'homepage inquiry form carries selectedSample hidden field');
 
-  // Media assets exist on disk
+  // Featured SLA 01, scoping call card, email copy pill, and sticky pilot bar
+  assert.match(indexHtml, /sla-card--featured/, 'SLA 01 uses featured card styling');
+  assert.match(indexHtml, /Recommended first step/, 'SLA 01 includes Recommended first step pill');
+  assert.match(indexHtml, /id="pilot-scoping-call"/, 'homepage includes 15-min scoping call card');
+  assert.match(indexHtml, /data-copy-email="partners@acesintelligence\.xyz"/, 'homepage includes click-to-copy partners email pill');
+  assert.match(indexHtml, /class="sticky-pilot-bar"/, 'homepage includes upgraded sticky pilot bar');
+  assert.match(indexHtml, /data-sticky-dismiss/, 'sticky pilot bar supports session dismissal');
+  assert.match(homeJs, /data-receipt-toggle/, 'home.js wires collapsible Lens Receipt drawer');
+  assert.match(homeJs, /data-copy-jsonl/, 'home.js wires Copy JSONL button');
+  assert.match(homeJs, /data-copy-email/, 'home.js wires click-to-copy email pill');
+  assert.match(homeJs, /aces_sticky_dismissed/, 'home.js persists sticky bar dismissal');
+
+  // Media assets (both optimized and original fallbacks) exist on disk
   for (const rel of [
+    '../public/audio/speech-clip-c.mp3',
     '../public/audio/speech-clip-c.wav',
+    '../public/audio/speech-clip-d.mp3',
     '../public/audio/speech-clip-d.wav',
+    '../public/audio/music-bridge-excerpt.mp3',
     '../public/audio/music-bridge-excerpt.wav',
+    '../public/images/ocr-invoice-sample.webp',
     '../public/images/ocr-invoice-sample.png',
   ]) {
     assert.equal(existsSync(new URL(rel, import.meta.url)), true, `${rel} exists`);
@@ -820,6 +845,7 @@ test('ui-ux-pro-max accessibility and conversion upgrades (roving tabindex, erro
   const homeJs = readFileSync(new URL('../public/home.js', import.meta.url), 'utf8');
   const formsJs = readFileSync(new URL('../public/forms.js', import.meta.url), 'utf8');
   const lensHtml = readFileSync(new URL('../public/lens-method.html', import.meta.url), 'utf8');
+  const lensJs = readFileSync(new URL('../public/lens-method.js', import.meta.url), 'utf8');
 
   assert.match(indexHtml, /class="trust-bar"/, 'index.html includes compact Trust Proof Bar');
   assert.doesNotMatch(indexHtml, /☰/, 'index.html replaces Unicode hamburger with inline SVG');
@@ -827,7 +853,8 @@ test('ui-ux-pro-max accessibility and conversion upgrades (roving tabindex, erro
   assert.match(homeCss, /\.hero-tab:focus-visible/, 'home.css styles focus-visible on custom tabs and pills');
   assert.match(homeJs, /ArrowRight/, 'home.js supports ArrowRight/ArrowLeft keyboard tablist navigation');
   assert.match(homeJs, /aria-live/, 'home.js announces sample/hero tab changes via polite live region');
-  assert.match(lensHtml, /ArrowRight/, 'lens-method.html supports keyboard tablist navigation');
+  assert.match(lensHtml, /<script src="\/lens-method\.js" defer><\/script>/, 'lens-method.html loads external lens-method.js');
+  assert.match(lensJs, /ArrowRight/, 'lens-method.js supports keyboard tablist navigation');
   assert.match(formsJs, /form-error-summary/, 'forms.js renders focusable error summary');
   assert.match(formsJs, /aria-invalid/, 'forms.js marks invalid fields with aria-invalid');
 });
@@ -1014,4 +1041,76 @@ test('scoped FAQ grid, subpage skip-link/error styles, lens-method links, Satosh
   assert.match(notFoundHtml, /class="aces-header"/, '404.html includes shared header chrome');
   assert.match(notFoundHtml, /class="aces-footer"/, '404.html includes shared footer chrome');
   assert.match(notFoundHtml, /name="robots" content="noindex,follow"/, '404.html sets noindex');
+});
+
+test('site audit fixes: security/cache headers, standardized titles, 150-char meta description, trimmed homepage, and zero inline scripts', () => {
+  const vercelJson = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const globalRule = vercelJson.headers.find((r) => r.source === '/(.*)' && !r.has);
+  assert.ok(globalRule, 'vercel.json has global header rule');
+  const headerMap = new Map(globalRule.headers.map((h) => [h.key, h.value]));
+  assert.equal(headerMap.get('Strict-Transport-Security'), 'max-age=63072000; includeSubDomains; preload');
+  assert.equal(headerMap.get('X-Frame-Options'), 'DENY');
+  assert.equal(headerMap.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(headerMap.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+  assert.equal(headerMap.get('Permissions-Policy'), 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  assert.match(headerMap.get('Content-Security-Policy-Report-Only') || '', /default-src 'self'/);
+  assert.match(headerMap.get('Content-Security-Policy-Report-Only') || '', /https:\/\/cdn\.vercel-insights\.com/);
+
+  const cacheRule = vercelJson.headers.find((r) => r.source.includes('webp') && r.source.includes('mp3'));
+  assert.ok(cacheRule, 'vercel.json has static asset caching rule');
+  assert.equal(cacheRule.headers[0].key, 'Cache-Control');
+  assert.equal(cacheRule.headers[0].value, 'public, max-age=86400, stale-while-revalidate=604800');
+
+  const noindexRule = vercelJson.headers.find((r) => r.has?.some((h) => h.value === '.*\\.vercel\\.app'));
+  assert.ok(noindexRule, 'vercel.json preserves *.vercel.app noindex rule');
+  assert.ok(vercelJson.redirects.some((r) => r.source === '/privacy'), 'vercel.json preserves redirects');
+
+  const expectedTitles = {
+    'index.html': 'AI Data Annotation & Model Evaluation | ACES Intelligence',
+    'services/index.html': 'AI Data & Evaluation Services | ACES Intelligence',
+    'pilots.html': 'Interactive AI Pilot Samples | ACES Intelligence',
+    'research/index.html': 'AI Eval Research & Benchmarks | ACES Intelligence',
+    'lens-method.html': 'The ACES Lens Method: Open Eval Standard | ACES Intelligence',
+    'about.html': 'About Our Team & Specialist Bench | ACES Intelligence',
+    'security.html': 'Security, NDA & Data Handling | ACES Intelligence',
+  };
+  for (const [rel, expected] of Object.entries(expectedTitles)) {
+    const html = readFileSync(new URL(`../public/${rel}`, import.meta.url), 'utf8');
+    const actual = html.match(/<title>(.*?)<\/title>/i)[1].replaceAll('&amp;', '&');
+    assert.equal(actual, expected, `${rel} uses standardized title`);
+    assert.ok(actual.length <= 60, `${rel} title <= 60 chars (${actual.length})`);
+  }
+
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const metaDesc = indexHtml.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.equal(metaDesc.length, 150, `homepage meta description is 150 chars (got ${metaDesc.length})`);
+
+  const visibleText = indexHtml
+    .split(/<body[^>]*>/)[1]
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const wordCount = visibleText.split(' ').length;
+  assert.ok(wordCount < 3200, `homepage visible word count reduced substantially (got ${wordCount})`);
+
+  const publicDir = new URL('../public/', import.meta.url);
+  const walkHtml = (dirUrl, prefix = '') => {
+    const results = [];
+    for (const entry of readdirSync(dirUrl, { withFileTypes: true })) {
+      if (entry.isDirectory()) results.push(...walkHtml(new URL(`${entry.name}/`, dirUrl), `${prefix}${entry.name}/`));
+      else if (entry.name.endsWith('.html')) results.push(`${prefix}${entry.name}`);
+    }
+    return results;
+  };
+  for (const rel of walkHtml(publicDir)) {
+    const html = readFileSync(new URL(rel, publicDir), 'utf8');
+    for (const match of html.matchAll(/<script\b([^>]*)>/gi)) {
+      const attrs = match[1];
+      const isJsonLd = /type=["']application\/ld\+json["']/i.test(attrs);
+      const hasSrc = /\bsrc=/i.test(attrs);
+      assert.ok(isJsonLd || hasSrc, `${rel} has unexpected inline <script ${attrs}>`);
+    }
+  }
 });

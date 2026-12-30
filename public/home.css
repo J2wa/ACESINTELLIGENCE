@@ -394,7 +394,7 @@ img,svg{display:block;max-width:100%}
    PILOT REQUEST & CONTACT
    ========================================================= */
 .contact{padding:0 0 clamp(72px,8.5vw,116px);scroll-margin-top:84px}
-.contact-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-template-areas:"head form" "details form";gap:28px clamp(32px,5vw,72px);align-items:start;padding:clamp(36px,5vw,64px);border-radius:28px;background:linear-gradient(145deg,#12296e 0%,#1548ed 52%,#0c31b5 100%);color:#fff;box-shadow:0 36px 76px -36px rgba(21,72,237,.58)}
+.contact-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head form" "details form";gap:28px clamp(32px,5vw,72px);align-items:start;padding:clamp(36px,5vw,64px);border-radius:28px;background:linear-gradient(145deg,#12296e 0%,#1548ed 52%,#0c31b5 100%);color:#fff;box-shadow:0 36px 76px -36px rgba(21,72,237,.58)}
 .contact-head{grid-area:head}
 .contact-details{grid-area:details;align-self:end}
 .contact-card:before{content:'';position:absolute;z-index:-1;right:-10%;bottom:-48%;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(143,176,255,.3),transparent 62%);pointer-events:none}
@@ -874,6 +874,111 @@ img,svg{display:block;max-width:100%}
   .business-actions .btn{width:100%}
   .faq-shell #buyer-questions .ax-faq summary{padding:16px 14px;font-size:15.5px}
   .faq-shell #buyer-questions .ax-faq p{padding:0 14px 16px;font-size:14.5px}
+}
+/* =========================================================
+   Audit Upgrades: Evidence Strip, Pilot Lab Teaser,
+   Featured SLA 01, Receipt Drawer, Scoping Call & Sticky Bar
+   ========================================================= */
+.ocr-frame picture,.bento-viz-thumb picture{display:block;width:100%;height:100%}
+.scard-actions--end{justify-content:flex-end}
+
+/* Dark monospace Lens Receipt drawer + Copy JSONL */
+.receipt-drawer{margin:0;padding:0;border-radius:var(--r-sm);background:var(--ink);color:#e2e8f0;border:1px solid rgba(143,176,255,.24);font-family:var(--mono);font-size:.8125rem;overflow:hidden}
+.receipt-drawer.is-open{animation:panel-in .2s var(--ease)}
+.receipt-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);font:500 11px/1.2 var(--mono);color:#9ab8ff}
+.receipt-drawer pre{margin:0;padding:14px 16px;font:400 12px/1.52 var(--mono);overflow-x:auto;white-space:pre;color:#e2e8f0}
+.receipt-copy-btn{padding:4px 10px;border-radius:999px;border:1px solid rgba(143,176,255,.36);background:rgba(255,255,255,.06);color:#dbe6ff;font:600 11px/1.2 var(--mono);cursor:pointer;transition:background .16s,border-color .16s,color .16s;white-space:nowrap}
+.receipt-copy-btn:hover{background:rgba(255,255,255,.14);border-color:#9ab8ff;color:#fff}
+.receipt-copy-btn.is-copied{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* 4-Column Evidence Strip + Quote placeholder class */
+.trust-bar{background:#fff;border-block:1px solid var(--line);padding:18px 0}
+.trust-bar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.trust-pill{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);transition:border-color .18s,background .18s,transform .18s}
+.trust-pill:first-child{padding-left:18px}
+.trust-pill:last-child{border-right:1px solid var(--line);padding-right:18px}
+.trust-pill:hover{background:#fff;border-color:#9cb5f8;transform:translateY(-1px);border-radius:var(--r-md)}
+.trust-pill .trust-metric{font:700 20px/1.15 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.trust-pill .trust-label{font:500 12.5px/1.35 var(--sans);color:var(--muted);white-space:normal}
+.buyer-quote-strip{margin-top:16px;padding:18px 24px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.8vw,23px);line-height:1.35;color:var(--ink)}
+.buyer-quote-strip cite{display:block;margin-top:6px;font:500 12.5px/1.4 var(--sans);font-style:normal;color:var(--muted)}
+
+/* Compact Section 02 Pilot Lab Teaser */
+.pilot-lab-teaser{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4.5vw,56px);align-items:center;padding:clamp(28px,4vw,46px);border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-card)}
+.pilot-lab-teaser .kicker{margin-bottom:12px}
+.pilot-lab-teaser .h-section{margin-bottom:14px}
+.pilot-lab-teaser .lede{max-width:520px;margin-bottom:24px}
+.pilot-lab-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.pilot-lab-chips-wrap{display:grid;gap:12px}
+.pilot-lab-chips-label{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.pilot-lab-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pilot-lab-chip{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .18s,background .18s,transform .18s}
+.pilot-lab-chip:hover{background:#fff;border-color:#9cb5f8;transform:translateY(-1px)}
+.pilot-lab-chip em{grid-row:1/3;align-self:center;font-style:normal;font:600 10.5px/1 var(--mono);color:var(--blue)}
+.pilot-lab-chip span{font:700 13.5px/1.25 var(--sans);color:var(--ink)}
+.pilot-lab-chip small{font:500 11.5px/1.3 var(--sans);color:var(--muted)}
+
+/* Featured SLA 01 light-card hierarchy */
+.sla-card{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--shadow-card)}
+.sla-card:hover{background:var(--surface);border-color:#9cb5f8;box-shadow:var(--shadow-md)}
+.sla-card--featured,.sla-card.is-featured{background:var(--blue-tint);border:1.5px solid var(--blue);box-shadow:var(--shadow-console)}
+.sla-card--featured:hover,.sla-card.is-featured:hover{background:var(--blue-tint);border-color:var(--blue)}
+.sla-card .sla-num{color:var(--blue)}
+.sla-card .sla-badge{background:var(--paper);border:1px solid var(--line-2);color:var(--ink-2)}
+.sla-recommended{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--ok-soft);border:1px solid var(--ok-line);font:600 10.5px/1.2 var(--mono);letter-spacing:.02em;color:var(--ok);white-space:nowrap}
+.sla-card h3{color:var(--ink)}
+.sla-card .sla-term{color:var(--blue)}
+.sla-card .sla-desc{color:var(--muted)}
+.sla-card .sla-list{border-top:1px solid var(--line)}
+.sla-card .sla-list li{color:var(--ink-2)}
+.sla-card .sla-list li:before{background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231548ed' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/8px no-repeat}
+.sla-cta{margin-top:auto;justify-content:center;padding:12px 16px;border-radius:999px;border:1px solid transparent;font:700 13.5px/1.2 var(--sans);text-align:center;transition:background .2s,border-color .2s,color .2s,transform .18s}
+.sla-cta:hover{gap:8px;transform:translateY(-1px)}
+.sla-cta--primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 20px -10px rgba(21,72,237,.6)}
+.sla-cta--primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.sla-cta--secondary{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.sla-cta--secondary:hover{background:var(--surface-2);border-color:var(--blue);color:var(--blue)}
+
+/* Split Pilot Conversion: Scoping Call card + Click-to-Copy Email Pill */
+.scoping-call-card{margin-top:24px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);max-width:420px}
+.scoping-call-head{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.scoping-call-kicker{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9d7ff}
+.scoping-call-head strong{font-size:17px;line-height:1.25;color:#fff}
+.scoping-call-note{margin:0 0 12px;font-size:13px;line-height:1.45;color:#dbe5ff}
+.scoping-call-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#fff;color:var(--blue);font:700 13px/1.2 var(--sans);transition:background .18s,color .18s,transform .18s}
+.scoping-call-btn:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
+.email-pill-wrap{display:grid;gap:8px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);max-width:420px}
+.email-pill-wrap small{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#b8ccff}
+.email-pill{display:inline-flex;align-items:center;gap:9px;width:fit-content;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;font:600 14px/1.2 var(--mono);cursor:pointer;transition:background .18s,border-color .18s}
+.email-pill:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.email-pill.is-copied{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* Upgraded Floating Sticky Pilot Bar */
+.sticky-pilot-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120%);width:min(920px,calc(100% - 32px));min-height:56px;padding:10px 16px;border-radius:var(--r-md);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:40;visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.sticky-pilot-bar.is-visible{transform:translateX(-50%) translateY(0);visibility:visible;transition:transform .25s var(--ease),visibility 0s linear 0s}
+.sticky-pilot-copy{font:600 13.5px/1.3 var(--sans);color:var(--ink)}
+.sticky-pilot-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sticky-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 14px;border-radius:999px;border:1px solid transparent;font:700 13px/1 var(--sans);white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.sticky-dismiss{width:30px;height:30px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font:600 16px/1 var(--sans);cursor:pointer;padding:0;transition:border-color .16s,color .16s}
+.sticky-dismiss:hover{border-color:var(--ink);color:var(--ink)}
+.aces-footer{padding-bottom:92px}
+
+/* Focus rings for new controls */
+.receipt-copy-btn:focus-visible{outline:2px solid #9ab8ff;outline-offset:2px}
+.email-pill:focus-visible,.scoping-call-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sticky-btn:focus-visible,.sticky-dismiss:focus-visible,.pilot-lab-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+@media(max-width:1024px){
+  .pilot-lab-teaser{grid-template-columns:minmax(0,1fr)}
+  .trust-bar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:640px){
+  .trust-bar-grid,.pilot-lab-chips{grid-template-columns:minmax(0,1fr)}
+  .sticky-pilot-bar{bottom:12px;width:calc(100% - 20px);padding:10px 12px;gap:10px}
+  .sticky-pilot-copy{display:none}
+  .sticky-pilot-actions{width:100%;justify-content:space-between}
+  .sticky-btn{flex:1;padding:9px 10px;font-size:12.5px}
+  .aces-footer{padding-bottom:84px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
