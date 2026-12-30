@@ -23,7 +23,7 @@ for (const [code, inquiry, home = inquiry] of [
   ['speech-collection','Philippine Speech Data Collection'],
   ['rlhf','RLHF Preference Data and Response Ranking','RLHF / Preference & SFT Rewrites'],
   ['llm','Human LLM Evaluation and Benchmarking'],
-  ['annotation','AI Data Annotation in the Philippines','Image, Vision & Document OCR'],
+  ['annotation','AI Data Annotation in the Philippines'],
   ['safety','AI Red Teaming and Safety Evaluation'],
   ['music','Music AI Evaluation and Audio Annotation','Music & Audio Annotation'],
   ['robotics','Robotics Data Collection and First-Person Video','Egocentric Video & Robotics (VLA)'],
@@ -33,8 +33,10 @@ for (const [code, inquiry, home = inquiry] of [
 });
 test('legacy aliases and missing options',()=>{
   assert.equal(selection('inquiry','?service=voice'),'Speech & Voice AI Evaluation');
-  assert.equal(selection('index','?workflow=ocr'),'Image, Vision & Document OCR');
-  assert.equal(selection('index','?workflow=taglish'),'');
+  for (const key of ['ocr','image','multimodal','vlm']) {
+    assert.equal(selection('index','?workflow='+key),'Image, Vision & Document OCR');
+  }
+  assert.equal(selection('index','?workflow=taglish'),'Multilingual & Code-Switching Evaluation');
   assert.equal(selection('index','?service=constructor'),'');
 });
 

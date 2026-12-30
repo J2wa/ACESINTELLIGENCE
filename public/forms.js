@@ -76,7 +76,10 @@ if (form && status) {
   const requested = legacy.get(requestedKey) || requestedKey;
   if (select && Object.hasOwn(SERVICE_ALIASES, requested)) {
     const options = Array.from(select.options).filter(option => !option.disabled);
-    const match = options.find(o => o.value === SERVICE_ALIASES[requested])
+    // Keep legacy image links on the OCR option when the page also offers general annotation.
+    const imageOption = requested === 'vlm'
+      && options.find(o => o.value === 'Image, Vision & Document OCR');
+    const match = imageOption || options.find(o => o.value === SERVICE_ALIASES[requested])
       || options.find(o => labels.get(o.value) === requested)
       || options.find(o => (requested === 'vlm' && labels.get(o.value) === 'annotation')
         || (requested === 'annotation' && labels.get(o.value) === 'vlm'));

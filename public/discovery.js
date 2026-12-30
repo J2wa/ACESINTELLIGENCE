@@ -18,11 +18,20 @@
     window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
   }
   document.addEventListener('click', event => {
-    const link = event.target.closest?.('a[download], a[href$=".jsonl"]');
-    if (!link || link.origin !== location.origin) return;
+    const link = event.target.closest?.('a');
+    if (!link) return;
+    // Report intent only. Do not send URLs, visitor information or form fields.
+    let name;
+    if (link.hasAttribute('data-booking-cta')) name = 'booking_link_clicked';
+    else if (link.hasAttribute('data-quote')) name = 'quote_link_clicked';
+    else if (link.origin === location.origin && link.matches('a[download], a[href$=".jsonl"]')) {
+      name = 'sample_download_clicked';
+    } else return;
+    const section = location.pathname.split('/')[1];
+    const source = ['services', 'research', 'pilots', 'inquiry', 'datasets'].includes(section)
+      ? section : (section ? 'other' : 'home');
     try {
-      window.va?.('event', {name: 'sample_download_clicked',
-        data: {source_page: 'samples'}});
-    } catch { /* Analytics must never prevent downloads. */ }
+      window.va?.('event', {name, data: {source_page: source, campaign: window.acesEntry.campaign ? 'tagged' : 'direct'}});
+    } catch { /* Analytics must never prevent navigation. */ }
   });
 })();

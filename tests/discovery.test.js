@@ -177,6 +177,7 @@ test('forms alias, discovery event queue, landingPage response, and vercel.app n
         origin: root,
         protocol: 'https:',
         pathname: '/datasets/taglish-eval-sample-v1.jsonl',
+        hasAttribute: () => false, matches: selector => selector.includes('jsonl'),
       }),
     },
   });
@@ -206,3 +207,46 @@ test('forms alias, discovery event queue, landingPage response, and vercel.app n
   assert.ok(noindexRule, 'vercel.json should set X-Robots-Tag noindex, nofollow on *.vercel.app');
 });
 
+
+test('quote and scheduling events distinguish intent from acceptance and exclude sensitive fields', () => {
+  const window = {};
+  let click;
+  runInNewContext(read('/discovery.js'), {
+    window, location:{pathname:'/services/speech-ai-evaluation',search:'?utm_source=referrer&email=secret',origin:root},
+    URLSearchParams, document:{addEventListener:(_,fn)=>{click=fn;}}
+  });
+  for (const attr of ['data-quote','data-booking-cta','other']) {
+    click({target:{closest:()=>({hasAttribute:key=>key===attr,origin:'https://calendar.google.com',href:'private'})}});
+  }
+  assert.deepEqual(Array.from(window.vaq, args=>args[1].name), ['quote_link_clicked','booking_link_clicked']);
+  assert.equal(window.vaq[0][1].data.campaign,'tagged');
+  assert.doesNotMatch(JSON.stringify(window.vaq), /secret|private|referrer|calendar/);
+});
+
+test('priority search and social summaries agree with service markup and lead to real samples', () => {
+  for (const slug of ['speech-ai-evaluation','multilingual-sea-data','ai-data-annotation','llm-evaluation']) {
+    const html = page('/services/' + slug);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    for (const platform of ['og','twitter']) {
+      assert.ok(html.includes(platform + ':description" content="' + description + '"'), slug);
+      assert.ok(html.includes(platform + ':title" content="' + title + '"'), slug);
+    }
+    const service = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m=>JSON.parse(m[1])).find(s=>s['@type']==='Service');
+    assert.equal(service.description,decode(description));
+    assert.match(html,/data-quote/);
+    assert.ok(page('/pilots').includes('href="/services/' + slug + '"'));
+  }
+  assert.match(page('/services/speech-ai-evaluation'), /<option selected>Speech &amp; Voice AI Evaluation/);
+  assert.match(page('/research/speech-pause-measurement'),/speech-ai-evaluation#speech-pilot/);
+  assert.match(page('/research/taglish-code-switching-eval'),/multilingual-sea-data#svc-pilot/);
+  assert.doesNotMatch(page('/'),/15-min/);
+  assert.match(page('/'),/Book a 30-minute project call/);
+  const keys=new Set([...page('/pilots').matchAll(/class="mtab"[^>]*data-key="([^"]+)"/g)].map(m=>m[1]));
+  for (const url of urls) {
+    for (const [,key] of page(new URL(url).pathname).matchAll(/href="\/pilots#([^"]+)"/g)) {
+      assert.ok(keys.has(key) || page('/pilots').includes('id="' + key + '"'), url + ' links to missing pilot ' + key);
+    }
+  }
+});

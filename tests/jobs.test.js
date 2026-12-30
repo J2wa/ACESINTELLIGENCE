@@ -450,7 +450,7 @@ test('homepage showcases all 4 AI Pillars, Outcome Engagement Models / SLAs, upd
     assert.match(indexHtml, new RegExp(model), `index.html includes Outcome SLA model: ${model}`);
   }
   assert.match(indexHtml, /&lt;24h Manila overnight/, 'index.html highlights <24h Manila overnight SLA');
-  assert.match(llmsTxt, /Sell the outcome, not annotator hours/i, 'llms.txt includes outcome positioning');
+  assert.match(llmsTxt, /book a 30-minute project call/i, 'llms.txt directs buyers to the correct meeting duration');
   assert.match(llmsTxt, /Business Software & Agents Studio/, 'llms.txt separates Business Software & Agents Studio');
 
   // Dual-path inquiry switcher (50-Sample Pilot / Dataset Sprint vs Managed Eval Retainer / Expert Pod)
@@ -637,8 +637,8 @@ test('homepage 4-tab Hero Switcher, compact Pilot Lab teaser, WebP/MP3 media, fe
   // Compact Section 02 Pilot Lab teaser replaces repeated 8-tab wall
   assert.doesNotMatch(indexHtml, /data-stage-panel=/, 'homepage removes duplicated Section 02 8-tab panel wall');
   assert.match(indexHtml, /Every label ships with an <span class="serif">inspectable Lens Receipt\.<\/span>/, 'homepage renders compact Pilot Lab teaser heading');
-  assert.match(indexHtml, /Explore all 8 interactive deliverables in the Pilot Lab/, 'homepage links to all 8 deliverables in Pilot Lab');
-  for (const label of ['Speech', 'Image &amp; Document OCR', 'Egocentric VLA', 'Music', 'Legal', 'Medical', 'Finance', 'AI Agents']) {
+  assert.match(indexHtml, /Explore all 7 pilot samples/, 'homepage describes the seven interactive pilot tabs');
+  for (const label of ['Speech', 'Image &amp; Document OCR', 'Egocentric VLA', 'Music', 'Legal', 'Medical', 'Finance', 'LLM evaluation']) {
     assert.match(indexHtml, new RegExp(`<span>${label}</span>`), `Pilot Lab teaser lists ${label}`);
   }
   assert.match(indexHtml, /name="selectedSample"/, 'homepage inquiry form carries selectedSample hidden field');
@@ -646,7 +646,7 @@ test('homepage 4-tab Hero Switcher, compact Pilot Lab teaser, WebP/MP3 media, fe
   // Featured SLA 01, scoping call card, email copy pill, and sticky pilot bar
   assert.match(indexHtml, /sla-card--featured/, 'SLA 01 uses featured card styling');
   assert.match(indexHtml, /Recommended first step/, 'SLA 01 includes Recommended first step pill');
-  assert.match(indexHtml, /id="pilot-scoping-call"/, 'homepage includes 15-min scoping call card');
+  assert.match(indexHtml, /id="pilot-scoping-call"/, 'homepage includes 30-minute project call card');
   const bookingUrl = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ39rJnosvLEn5CUX9hbbPNNNKXtuRm7TxWxfOU-b6rAs4NLelC5IKiKNGNAFYBSoMgYnYaYWkOp';
   const bookingLinks = indexHtml.match(/<a\b[^>]*data-booking-cta[^>]*>/g) || [];
   assert.equal(bookingLinks.length, 2, 'homepage includes two booking CTA links');
@@ -976,7 +976,8 @@ test('30-day visibility plan changes, internal links, tuned service pages, selec
   // Preserve the date for unchanged substantive copy, and update changed pages.
   assert.ok(sitemapXml.includes('/security</loc><lastmod>2026-12-07</lastmod>'));
   for (const slug of serviceSlugs) {
-    assert.ok(sitemapXml.includes('/services/' + slug + '</loc><lastmod>2026-12-18</lastmod>'));
+    const modified = ['speech-ai-evaluation', 'multilingual-sea-data'].includes(slug) ? '2026-12-31' : '2026-12-18';
+    assert.ok(sitemapXml.includes('/services/' + slug + '</loc><lastmod>' + modified + '</lastmod>'));
   }
 
 

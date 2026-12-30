@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/discovery.js" defer></script>
+<script src="/discovery.js?v=20261231" defer></script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,7 +61,7 @@
         <div class="pg-actions">
           <a class="pg-btn pg-btn-primary" href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl">Download Free 27-Row JSONL</a>
           <a class="pg-btn pg-btn-ghost" href="https://github.com/J2wa/aces-eval-rubrics/blob/main/rubrics/09-taglish-code-switching.md" target="_blank" rel="noopener">Read Rubric 09 on GitHub</a>
-          <a class="pg-btn pg-btn-ghost" href="/services/multilingual-sea-data">Scope a 50-Sample Taglish Pilot</a>
+          <a class="pg-btn pg-btn-ghost" href="/services/multilingual-sea-data#svc-pilot" data-quote>Request a 50-sample Taglish quote</a>
         </div>
       </div>
     </section>
@@ -140,7 +140,7 @@ node scripts/score.mjs --strict samples/taglish-code-switching-eval-v1.jsonl</co
         <h2 id="related-speech-title">4. Related Speech Evaluation Example (Native Ear Lens)</h2>
         <p>Code-switching failures do not stop at text—voice AI and ASR pipelines frequently break prosody or drop short Tagalog/English negations at switch boundaries. Our <a href="/services/speech-ai-evaluation"><strong>Speech AI Evaluation &amp; MOS Testing</strong></a> practice runs under the same <code>native_ear</code> Lens: on our live listening pair (<strong>Clip C vs Clip D</strong>), evaluators isolate a <code>0.55s</code> mid-phrase pause at <code>0:01.8</code> and record a signed preference of <strong>−1 CMOS</strong> (Clip D preferred) alongside timestamped listening notes.</p>
         <div class="pg-actions">
-          <a class="pg-btn pg-btn-ghost" href="/services/speech-ai-evaluation">Inspect Playable Speech Pair (Clip C vs D) →</a>
+          <a class="pg-btn pg-btn-ghost" href="/services/speech-ai-evaluation">Hear our TTS listening test →</a>
           <a class="pg-btn pg-btn-ghost" href="/services/multilingual-sea-data">Explore Tagalog &amp; Taglish Data Annotation →</a>
         </div>
       </div>
@@ -148,10 +148,11 @@ node scripts/score.mjs --strict samples/taglish-code-switching-eval-v1.jsonl</co
 
     <section class="pg-sec">
       <div class="shell pg-prose">
-        <h2>5. Run a 50-Sample Taglish Evaluation Pilot</h2>
+        <h2>5. Run a 50-sample Taglish evaluation pilot</h2>
+        <p>For a chatbot release, use the same bilingual prompts to <a href="/services/llm-evaluation">compare model responses</a>. For recorded calls, start with <a href="/services/ai-data-annotation">audio annotation by speaker turn</a>.</p>
         <p>Evaluating a bilingual chatbot, voice assistant, or ASR pipeline for Philippine users? Our Quezon City evaluation team delivers a <strong>50-sample Proof Before Scale pilot in 3 business days</strong> (once inputs and rubric are accepted)—double-scored by native Taglish specialists with senior adjudication, Lens Receipts, and pipeline-ready JSONL.</p>
         <div class="pg-actions">
-          <a class="pg-btn pg-btn-primary" href="/services/multilingual-sea-data">Scope a 50-Sample Taglish Pilot</a>
+          <a class="pg-btn pg-btn-primary" href="/services/multilingual-sea-data#svc-pilot" data-quote>Request a 50-sample Taglish quote</a>
           <a class="pg-btn pg-btn-ghost" href="/datasets/taglish-eval-sample-v1.jsonl" download="taglish-eval-sample-v1.jsonl">Download Free 27-Row JSONL</a>
           <a class="pg-btn pg-btn-ghost" href="https://arxiv.org/html/2502.14911v2" target="_blank" rel="noopener">Read Batayan Paper (arXiv)</a>
         </div>

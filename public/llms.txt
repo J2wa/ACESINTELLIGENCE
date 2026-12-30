@@ -1,6 +1,11 @@
 # ACES Intelligence Philippines
 
-> AI-Native Data Collection, Annotation, Model Evaluation & Domain Verification — "Sell the outcome, not annotator hours." Headquartered in Quezon City, Metro Manila, Philippines (`acesintelligence.xyz`), founded by Joshua Dela Cruz, serving AI teams globally. Unrelated to mortgage quality-control software using a similar name.
+> ACES Intelligence is a Philippines-based team providing speech AI evaluation, multilingual data annotation and human model testing. Reviewers document decisions with timestamps, text or image evidence.
+
+## Pilot quotes and examples
+- [Request a quote](https://acesintelligence.xyz/inquiry) or [book a 30-minute project call](https://acesintelligence.xyz/book). Share a non-confidential task description, language, volume and deadline. Price and scope are confirmed before work begins.
+- [Speech evaluation](https://acesintelligence.xyz/services/speech-ai-evaluation) includes naturalness scores and paired voice comparisons. The measured pause is a demonstration, not a model benchmark.
+- [Taglish evaluation](https://acesintelligence.xyz/research/taglish-code-switching-eval) includes 27 synthetic, single-rater examples for calibration. They do not measure production accuracy.
 
 ## Four AI Pillars
 - **01 · Data Collection**: Hard-to-synthesize multimodal and real-world capture — 30fps egocentric video & VLA hand–object demonstrations, accented/code-switched speech with real acoustic noise, expert-authored adversarial seeds, and complex document corpora.
@@ -15,7 +20,7 @@
 - **Dedicated Regulated Specialist Pod**: Reserved Medical, Legal, VLM, or Speech pod under Mutual NDA and operational controls documented at `/security`.
 
 ## Key Pages
-- [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher (real-voice Speech, locked keyframe VLA bounding boxes, dedicated commercial-invoice Document OCR, Finance), Master–Detail 8-sample stage, 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
+- [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher (real-voice Speech, locked keyframe VLA bounding boxes, dedicated commercial-invoice Document OCR, Finance), links to seven interactive pilot samples, 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
 - [About & Founder](https://acesintelligence.xyz/about): Joshua Dela Cruz (Founder of ACES Intelligence, Quezon City, Metro Manila), verified nearly-10,000-row human-evaluation QA background, transparent pilot reporting standard, and Manila overnight ops.
 - [Research & Benchmarks](https://acesintelligence.xyz/research): Canonical root-domain hub for ACES Lens benchmarks, open rubrics, free JSONL sample datasets, and technical QA notes.
 - [Taglish Code-Switching Evaluation & Free Sample](https://acesintelligence.xyz/research/taglish-code-switching-eval): Open Taglish evaluation rubric (Rubric 09), free 27-row MIT sample JSONL (`/datasets/taglish-eval-sample-v1.jsonl`), and technical benchmark note referencing Batayan (`arXiv:2502.14911`).

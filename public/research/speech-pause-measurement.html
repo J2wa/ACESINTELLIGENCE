@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/discovery.js" defer></script>
+<script src="/discovery.js?v=20261231" defer></script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +50,7 @@
     <section class="pg-hero"><div class="shell">
       <span class="eyebrow">Speech evaluation  /  Methods</span>
       <h1>How to measure a 550 ms speech pause</h1><p class="pg-lede">Compare two WAV clips and verify an inserted pause with a short Python check. The example separates signal measurements from a listener’s preference.</p>
-      <div class="pg-actions"><a class="pg-btn pg-btn-primary" href="/services/speech-ai-evaluation">Explore speech evaluation →</a></div>
+      <div class="pg-actions"><a class="pg-btn pg-btn-primary" href="/services/speech-ai-evaluation#speech-pilot" data-quote>Request a 50-clip quote →</a></div>
     </div></section>
     <div class="ax-wrap ax-editorial"><section class="ax-block"><h2>Clip C contains 13,200 silent samples</h2><p>18 December 2026 · ACES Intelligence · Audio QA methods</p><p>We measured two mono, 16-bit PCM WAV files at 24,000 samples per second. Clip C contains 88,800 samples (3.70 s). Clip D contains 75,600 (3.15 s). From 1.800 s up to 2.350 s, every sample in C is zero. D has a nonzero signal in that interval.</p><p>Both clips are demonstrations of the same phrase. The comparison is useful for checking a player, a timestamp or an annotation export. It cannot estimate listener agreement, average naturalness or the quality of a speech model.</p></section>
 <section class="ax-block"><h2>Replay the same interval</h2><p><b>Clip C · Edited pause</b></p><audio controls preload="none" aria-label="Clip C" src="/audio/speech-clip-c.wav"></audio><p><a href="/audio/speech-clip-c.wav" download>Download clip C</a></p><p><b>Clip D · Continuous speech</b></p><audio controls preload="none" aria-label="Clip D" src="/audio/speech-clip-d.wav"></audio><p><a href="/audio/speech-clip-d.wav" download>Download clip D</a></p></section>
@@ -66,7 +66,7 @@ for clip in "cd":
         print(clip, wav.getnframes(), not any(window))
 # c 88800 True
 # d 75600 False</code></pre></section>
-<section class="ax-block"><h2>How to interpret the rating</h2><p>The example gives the pair a comparative mean opinion score (CMOS) of −1, favoring D. That preference is a listening judgment. The measured pause alone cannot determine a score.</p><div class="ax-links"><a href="/services/speech-ai-evaluation">See the evaluation rubric →</a><a href="/pilots#speech">Inspect the JSONL export →</a><a href="/research">Browse research →</a></div></section>
+<section class="ax-block"><h2>How to interpret the rating</h2><p>The example gives the pair a comparative mean opinion score (CMOS) of −1, favoring D. That preference is a listening judgment. The measured pause alone cannot determine a score.</p><div class="ax-links"><a href="/services/speech-ai-evaluation">See the evaluation rubric →</a><a href="/pilots#speech">Inspect the JSONL export →</a><a href="/services/ai-data-annotation">Plan an audio annotation project →</a><a href="/research">Browse research →</a></div></section>
 </div>
   </main>
 

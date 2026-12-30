@@ -199,6 +199,13 @@
     });
   });
 
+  document.querySelectorAll('[data-open-tab], #hero-cta-samples').forEach(link => {
+    link.addEventListener('click', () => {
+      const key = link.dataset.openTab || 'speech';
+      heroTabs.find(tab => tab.dataset.heroTab === key)?.click();
+    });
+  });
+
   // Reveal reviewer verdict toggles (Hero Speech)
   document.querySelectorAll('[data-reveal-verdict]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -209,7 +216,7 @@
       box.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? 'Hide reviewer verdict' : 'Reveal reviewer verdict';
-      if (open) track('sample_verdict_revealed', { sample: id });
+      if (open) track('sample_verdict_revealed', { sample: 'speech' });
     });
   });
 
@@ -232,6 +239,8 @@
         workflow: '50-Sample Pilot / Dataset Sprint',
         options: [
           'Speech & Voice AI',
+          'Multilingual & Code-Switching Evaluation',
+          'AI Data Annotation in the Philippines',
           'Philippine Speech Data Collection',
           'Human LLM Evaluation and Benchmarking',
           'AI Red Teaming and Safety Evaluation',
@@ -294,7 +303,7 @@
     document.querySelectorAll('[data-select-path]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const targetPath = trigger.getAttribute('data-select-path');
-        if (targetPath) setPath(targetPath);
+        if (targetPath && targetPath !== currentPath) setPath(targetPath);
       });
     });
 
