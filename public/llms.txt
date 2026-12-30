@@ -22,6 +22,7 @@
 ## Key Pages
 - [Homepage](https://acesintelligence.xyz/): Interactive 4-tab hero switcher (real-voice Speech, locked keyframe VLA bounding boxes, dedicated commercial-invoice Document OCR, Finance), links to seven interactive pilot samples, 4 AI Pillars, Outcome SLAs, specialist bench, and pilot inquiry.
 - [About & Founder](https://acesintelligence.xyz/about): Joshua Dela Cruz (Founder of ACES Intelligence, Quezon City, Metro Manila), verified nearly-10,000-row human-evaluation QA background, transparent pilot reporting standard, and Manila overnight ops.
+- [Clinical note annotation and QA](https://acesintelligence.xyz/research/clinical-note-annotation) Interactive synthetic handoff, seven reference decisions, privacy safeguards and proposed 50-case pilot checks.
 - [Why Hire Medical Domain Experts from ACES Intelligence?](https://acesintelligence.xyz/research/medical-domain-experts-philippines) Clinical note review example, Philippine health workforce research and privacy safeguards.
 - [Research & Benchmarks](https://acesintelligence.xyz/research): Canonical root-domain hub for ACES Lens benchmarks, open rubrics, free JSONL sample datasets, and technical QA notes.
 - [Taglish Code-Switching Evaluation & Free Sample](https://acesintelligence.xyz/research/taglish-code-switching-eval): Open Taglish evaluation rubric (Rubric 09), free 27-row MIT sample JSONL (`/datasets/taglish-eval-sample-v1.jsonl`), and technical benchmark note referencing Batayan (`arXiv:2502.14911`).
