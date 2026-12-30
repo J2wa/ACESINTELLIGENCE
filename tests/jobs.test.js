@@ -647,6 +647,19 @@ test('homepage 4-tab Hero Switcher, compact Pilot Lab teaser, WebP/MP3 media, fe
   assert.match(indexHtml, /sla-card--featured/, 'SLA 01 uses featured card styling');
   assert.match(indexHtml, /Recommended first step/, 'SLA 01 includes Recommended first step pill');
   assert.match(indexHtml, /id="pilot-scoping-call"/, 'homepage includes 15-min scoping call card');
+  const bookingUrl = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ39rJnosvLEn5CUX9hbbPNNNKXtuRm7TxWxfOU-b6rAs4NLelC5IKiKNGNAFYBSoMgYnYaYWkOp';
+  const bookingLinks = indexHtml.match(/<a\b[^>]*data-booking-cta[^>]*>/g) || [];
+  assert.equal(bookingLinks.length, 2, 'homepage includes two booking CTA links');
+  for (const link of bookingLinks) {
+    assert.ok(link.includes(`href="${bookingUrl}"`), `booking CTA uses Google Calendar URL: ${link}`);
+    assert.match(link, /target="_blank"/, `booking CTA opens in new tab: ${link}`);
+    assert.match(link, /rel="noopener"/, `booking CTA includes rel="noopener": ${link}`);
+  }
+  const vercelJson = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const bookRedirect = vercelJson.redirects.find((r) => r.source === '/book');
+  assert.ok(bookRedirect, 'vercel.json defines /book redirect');
+  assert.equal(bookRedirect.destination, bookingUrl, '/book redirects to Google Calendar URL');
+  assert.equal(bookRedirect.permanent, false, '/book redirect is temporary');
   assert.match(indexHtml, /data-copy-email="partners@acesintelligence\.xyz"/, 'homepage includes click-to-copy partners email pill');
   assert.match(indexHtml, /class="sticky-pilot-bar"/, 'homepage includes upgraded sticky pilot bar');
   assert.match(indexHtml, /data-sticky-dismiss/, 'sticky pilot bar supports session dismissal');

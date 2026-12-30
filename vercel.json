@@ -48,6 +48,11 @@
       "source": "/terms.html",
       "destination": "/legal#terms",
       "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ39rJnosvLEn5CUX9hbbPNNNKXtuRm7TxWxfOU-b6rAs4NLelC5IKiKNGNAFYBSoMgYnYaYWkOp",
+      "permanent": false
     }
   ],
   "headers": [
