@@ -199,7 +199,7 @@
     });
   });
 
-  document.querySelectorAll('[data-open-tab], #hero-cta-samples').forEach(link => {
+  document.querySelectorAll('[data-open-tab]').forEach(link => {
     link.addEventListener('click', () => {
       const key = link.dataset.openTab || 'speech';
       heroTabs.find(tab => tab.dataset.heroTab === key)?.click();

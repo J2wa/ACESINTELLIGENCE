@@ -70,11 +70,8 @@ img,svg{display:block;max-width:100%}
 .bloom.one{width:min(58vw,820px);aspect-ratio:1;right:-10vw;top:-16vw;background:radial-gradient(circle,#9ec0ff 0%,rgba(158,192,255,.32) 45%,transparent 70%);opacity:.72}
 .bloom.two{width:min(40vw,560px);aspect-ratio:1;left:-12vw;bottom:-18vw;background:radial-gradient(circle,#d8e8ff 0%,transparent 68%);opacity:.85;animation-delay:-3s}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,5vw,72px);align-items:center}
-.hero h1{margin-bottom:22px;font-size:clamp(36px,4.05vw,58px);line-height:1.08}
-.hero-copy .kicker .serif{font:inherit;color:inherit}
-.hero-copy .lede a,.speech-note-inline a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.hero-copy .quote-note{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
-.hero-copy .hero-stats{margin-top:22px}
+.hero h1{margin-bottom:22px}
+.speech-note-inline a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #sample-demo{scroll-margin-top:80px}
 .hero-console-foot a{display:inline-flex;align-items:center;min-height:44px}
 .hero h1 .serif{display:block;font-size:1.06em;line-height:1.04;padding-right:.06em;margin-top:.02em}
