@@ -113,3 +113,7 @@ input::file-selector-button:hover{background:var(--blue);color:#fff}
   .reveal{animation:none}
   *{transition-duration:.001ms!important}
 }
+
+/* Keep the quote instructions below the fixed navigation on deep links. */
+.form-main #quote{scroll-margin-top:84px}
+#quote-heading{overflow-wrap:anywhere}

@@ -32,9 +32,9 @@
 <link rel="stylesheet" href="/home.css?v=20261231">
 <link rel="stylesheet" href="/chrome.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/aces-logo.js" defer></script><script src="/chrome.js" defer></script>
-<script src="/home.js?v=20261231" defer></script>
+<script src="/home.js?v=20261231b" defer></script>
 <link rel="stylesheet" href="/ecosystem-frame.css">
-<script src="/forms.js?v=20261231" defer></script>
+<script src="/forms.js?v=20261231b" defer></script>
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 <meta property="og:image" content="https://acesintelligence.xyz/share/home.png">
 <meta property="og:image:width" content="1200">
@@ -346,7 +346,7 @@
         <p class="kicker reveal"><span class="idx">01</span> Featured services</p>
         <h2 id="services-title" class="h-section reveal" style="--delay:.06s">AI data annotation and <span class="serif">model evaluation services</span></h2>
       </div>
-      <p class="lede reveal" style="--delay:.12s">Start with a sample or <a href="/services">compare all 13 services</a>, including <a href="/services/speech-data-collection">speech collection</a>, <a href="/services/rlhf-evaluation">RLHF</a> and <a href="/services/llm-evaluation">LLM evaluation</a>.</p>
+      <p class="lede reveal" style="--delay:.12s">Start with a sample or <a href="/services">compare all 15 services</a>, including <a href="/services/speech-data-collection">speech collection</a>, <a href="/services/rlhf-evaluation">RLHF</a> and <a href="/services/llm-evaluation">LLM evaluation</a>.</p>
     </div>
 
     <!-- Modalities strip -->
@@ -482,11 +482,11 @@
           <li><strong>Text</strong> · Original prompts, written responses, and document collections</li>
         </ul>
         <div class="service-links" style="display:flex;flex-wrap:wrap;gap:12px 18px;">
-          <a class="link-arrow" href="/inquiry?service=data-collection#aces-form">Request data collection</a>
-          <a class="link-arrow" href="/services/speech-data-collection">Speech Data Collection</a>
-          <a class="link-arrow" href="/services/robotics-data-collection">Robotics Data Collection</a>
+          <a class="link-arrow" href="/inquiry?service=data-collection#quote">Request data collection</a>
+          <a class="link-arrow" href="/services/speech-data-collection">Tagalog speech data collection</a>
+          <a class="link-arrow" href="/services/robotics-data-collection">Egocentric video data collection</a>
           <a class="link-arrow" href="/services/egocentric-video-vla">Egocentric Video &amp; VLA</a>
-          <a class="link-arrow" href="/services/multilingual-sea-data">Multilingual SEA Data</a>
+          <a class="link-arrow" href="/services/multilingual-sea-data">Multilingual data annotation</a>
           <a class="link-arrow" href="/pilots#video">Interactive Samples</a>
         </div>
       </article>
@@ -497,14 +497,16 @@
           <span class="service-num">02</span>
         </div>
         <h3>AI-Assisted Annotation</h3>
-        <p>Model-pre-labeled datasets verified through human structured-disagreement adjudication—surfacing perception drift, OCR swaps, and rubric gaps before scale.</p>
+        <p>We check AI-generated labels against the original recording, document or image. Reviewers correct errors and flag cases where your instructions need clarification.</p>
         <ul class="ticks">
           <li>VLM chart, dense OCR &amp; GUI agent trajectory grounding</li>
           <li>SFT expert rewrites, RLHF preference data &amp; rationale audits</li>
           <li>Guaranteed IAA calibration &amp; pipeline-ready JSONL delivery</li>
         </ul>
         <div class="service-links" style="display:flex;flex-wrap:wrap;gap:12px 18px;">
-          <a class="link-arrow" href="/services/ai-data-annotation">AI Data Annotation in the Philippines</a>
+          <a class="link-arrow" href="/services/ai-data-annotation">AI data annotation in the Philippines</a>
+          <a class="link-arrow" href="/services/ai-data-annotation#audio-annotation">Audio annotation outsourcing</a>
+          <a class="link-arrow" href="/services/ai-training-data-outsourcing">AI training data outsourcing</a>
           <a class="link-arrow" href="/services/vlm-evaluation">Document OCR &amp; VLM Evaluation</a>
         </div>
       </article>
@@ -515,15 +517,16 @@
           <span class="service-num">03</span>
         </div>
         <h3>Managed Model Evaluation</h3>
-        <p>Continuous pre-release evaluation and release gating—so model checkpoints pushed at end-of-day US/EU return with scorecards and fix packs by morning.</p>
+        <p>Our reviewers compare model versions using the same test cases. Your team can see which responses improved and which still need attention.</p>
         <ul class="ticks">
           <li>Continuous pre-release hallucination &amp; safety certification</li>
           <li>Playable MOS/CMOS speech prosody &amp; multilingual QA</li>
           <li>Regression scorecards &amp; fix packs on a &lt;24h Manila overnight SLA</li>
         </ul>
         <div class="service-links" style="display:flex;flex-wrap:wrap;gap:12px 18px;">
-          <a class="link-arrow" href="/services/speech-ai-evaluation">Speech &amp; Model Evaluation</a>
-          <a class="link-arrow" href="/services/llm-evaluation">LLM Evaluation</a>
+          <a class="link-arrow" href="/services/speech-ai-evaluation">TTS evaluation services</a>
+          <a class="link-arrow" href="/services/llm-evaluation">Human AI model evaluation services</a>
+          <a class="link-arrow" href="/services/human-in-the-loop-ai">Human-in-the-loop AI services</a>
           <a class="link-arrow" href="/services/ai-red-teaming">AI Red Teaming &amp; Safety</a>
           <a class="link-arrow" href="/services/music-ai-evaluation">Music AI Evaluation</a>
         </div>
@@ -871,6 +874,9 @@
               <option>Speech &amp; Voice AI</option>
               <option>Multilingual &amp; Code-Switching Evaluation</option>
               <option>AI Data Annotation in the Philippines</option>
+              <option>Audio Annotation Outsourcing</option>
+              <option>AI Training Data Outsourcing</option>
+              <option>Human-in-the-Loop AI Services</option>
               <option>Philippine Speech Data Collection</option>
               <option>Human LLM Evaluation and Benchmarking</option>
               <option>AI Red Teaming and Safety Evaluation</option>

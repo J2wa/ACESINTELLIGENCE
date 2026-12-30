@@ -16,14 +16,16 @@
   <url><loc>https://acesintelligence.xyz/ecosystem</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://acesintelligence.xyz/inquiry</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/legal</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://acesintelligence.xyz/services/speech-data-collection</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://acesintelligence.xyz/services/rlhf-evaluation</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://acesintelligence.xyz/services/speech-data-collection</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://acesintelligence.xyz/services/rlhf-evaluation</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/services/llm-evaluation</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/services/ai-data-annotation</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/services/ai-red-teaming</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://acesintelligence.xyz/services/music-ai-evaluation</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://acesintelligence.xyz/services/robotics-data-collection</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://acesintelligence.xyz/services/robotics-data-collection</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/services</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://acesintelligence.xyz/datasets</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://acesintelligence.xyz/research/speech-pause-measurement</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://acesintelligence.xyz/services/ai-training-data-outsourcing</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://acesintelligence.xyz/services/human-in-the-loop-ai</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

@@ -1,7 +1,9 @@
 https://acesintelligence.xyz/services
 https://acesintelligence.xyz/services/ai-data-annotation
 https://acesintelligence.xyz/services/ai-red-teaming
+https://acesintelligence.xyz/services/ai-training-data-outsourcing
 https://acesintelligence.xyz/services/egocentric-video-vla
+https://acesintelligence.xyz/services/human-in-the-loop-ai
 https://acesintelligence.xyz/services/legal-ai-evaluation
 https://acesintelligence.xyz/services/llm-evaluation
 https://acesintelligence.xyz/services/medical-ai-evaluation

@@ -15,6 +15,9 @@ if (form && status) {
     'rlhf': 'RLHF Preference Data and Response Ranking',
     'llm': 'Human LLM Evaluation and Benchmarking',
     'annotation': 'AI Data Annotation in the Philippines',
+    'audio-annotation': 'Audio Annotation Outsourcing',
+    'outsourcing': 'AI Training Data Outsourcing',
+    'hitl': 'Human-in-the-Loop AI Services',
     'safety': 'AI Red Teaming and Safety Evaluation',
     'music': 'Music AI Evaluation and Audio Annotation',
     'robotics': 'Robotics Data Collection and First-Person Video',
@@ -87,6 +90,18 @@ if (form && status) {
       select.value = match.value;
       if (workflowInput && !workflowInput.value) workflowInput.value = requested;
     }
+  }
+
+  // Show the full selection even when the native mobile dropdown clips its label.
+  const quoteHeading = document.getElementById('quote-heading');
+  if (quoteHeading && select && form.dataset?.kind === 'inquiry') {
+    const defaultHeading = quoteHeading.textContent;
+    const showService = () => {
+      quoteHeading.textContent = select.value ? 'Request a quote for ' + select.value : defaultHeading;
+    };
+    showService();
+    select.addEventListener('change', showService);
+    form.addEventListener('reset', () => { quoteHeading.textContent = defaultHeading; });
   }
 
   function serviceCode() {

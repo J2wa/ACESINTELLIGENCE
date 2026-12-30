@@ -14,7 +14,7 @@ const decode = text => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
   .replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
 test('canonical documents, previews, FAQ text and inbound links agree with the sitemap', () => {
-  assert.ok(urls.length >= 26);
+  assert.ok(urls.length >= 28);
   assert.equal(new Set(urls).size, urls.length);
   const previews = new Set(), inbound = new Set(), titles = new Set(), summaries = new Set();
   for (const url of urls) {
@@ -111,14 +111,14 @@ test('the two text sitemaps partition the XML entries once and are advertised', 
   assert.deepEqual(sitemapLines.sort(),[...files,'/sitemap.xml'].map(f=>'Sitemap: '+root+f).sort());
 });
 
-test('homepage links directly to all 13 canonical services and pilots links to matching offers', () => {
+test('homepage links directly to all 15 canonical services and pilots links to matching offers', () => {
   const home = page('/');
   const homeLinks = new Set([...home.matchAll(/<a\b[^>]*href="([^"]+)"/g)]
     .map(([, href]) => new URL(href, root + '/').pathname));
   const servicePaths = urls
     .map((u) => new URL(u).pathname)
     .filter((p) => p.startsWith('/services/'));
-  assert.equal(servicePaths.length, 13);
+  assert.equal(servicePaths.length, 15);
   for (const sp of servicePaths) {
     assert.ok(homeLinks.has(sp), `Homepage missing direct link to ${sp}`);
   }
@@ -224,7 +224,8 @@ test('quote and scheduling events distinguish intent from acceptance and exclude
 });
 
 test('priority search and social summaries agree with service markup and lead to real samples', () => {
-  for (const slug of ['speech-ai-evaluation','multilingual-sea-data','ai-data-annotation','llm-evaluation']) {
+  for (const slug of ['speech-ai-evaluation','multilingual-sea-data','ai-data-annotation','llm-evaluation',
+    'ai-training-data-outsourcing','human-in-the-loop-ai']) {
     const html = page('/services/' + slug);
     const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
@@ -249,4 +250,17 @@ test('priority search and social summaries agree with service markup and lead to
       assert.ok(keys.has(key) || page('/pilots').includes('id="' + key + '"'), url + ' links to missing pilot ' + key);
     }
   }
+});
+
+test('the service directory lists each canonical offer once and links to audio annotation', () => {
+  const directory = page('/services');
+  const list = [...directory.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json).mainEntity)
+    .find(entity => entity?.['@type'] === 'ItemList');
+  const services = urls.filter(url => url.startsWith(root + '/services/'));
+  assert.equal(list.numberOfItems, services.length);
+  assert.deepEqual(list.itemListElement.map(item => item.url).sort(), services.sort());
+  list.itemListElement.forEach((item, i) => assert.equal(item.position, i + 1));
+  assert.ok(directory.includes('href="/services/ai-data-annotation#audio-annotation"'));
+  assert.ok(page('/services/ai-data-annotation').includes('id="audio-annotation"'));
 });
